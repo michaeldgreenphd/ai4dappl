@@ -1,90 +1,98 @@
-# Design
+# Design system
 
-This file records the design choices for the frontend and the reason for each. The rules themselves are in `AGENTS.md`, section 8. The values are in `src/styles/tokens.css`.
+This file describes the design system of the frontend: the tokens, the shared classes and components, what each color means, and how the rules are checked. The rules that an agent or a person must follow are in `AGENTS.md`, section 8. The values are in `src/styles/tokens.css`.
 
-## What the interface should feel like
+The system comes from `docs/design-research.md`, a research document with 38 rules, a set of starting tokens and a checklist of 18 points. That document is reference material and is kept as it was received. Where this file and the research document differ, this file and `AGENTS.md` apply. "Rule 16" below means rule 16 of the research document.
 
-Clean, simple, welcoming and calm. It should look like a research tool made by a small team. It should not look like an AI product, and it should not look like Claude.
+The look: clear and plain in the manner of Edward Tufte's work, welcoming to clinicians, and unlike a default AI product. Marks that carry no evidence and no reading structure are removed. Units, counts, method notes and limits stay.
 
-## Fonts
+## Tokens
 
-**Atkinson Hyperlegible Next** sets all interface text. **Atkinson Hyperlegible Mono** sets category codes and ids.
+All tokens are CSS variables in one file, `src/styles/tokens.css`. No other file holds a raw color, type size, font, weight, line height, radius, shadow or duration, and spacing comes from the scale.
 
-Reason: the Braille Institute designed the family for readers with low vision, and its letterforms keep similar characters apart: capital I, lowercase l and the digit 1 differ, and the zero carries a slash so that it differs from a capital O. Reviewers on this platform read doses, lab values and category codes such as A10 and B1, where one misread character changes the meaning. The family is also not a default pick for dashboards, so the product does not share the look of the tools named in the design rules.
-
-Limits: the slashed zero looks unusual in running text. The font files are bundled with the app from the `@fontsource-variable` packages, so the pages make no request to a font service.
-
-## Type scale
-
-Five sizes, as tokens:
-
-| Token | Size | Use |
+| Group | Tokens | Notes |
 |---|---|---|
-| `--text-xs` | 0.8125rem | table headers, tags, the open login banner |
-| `--text-sm` | 0.9375rem | tables, form labels, secondary text |
-| `--text-md` | 1.0625rem | body text, transcript text |
-| `--text-lg` | 1.375rem | section headings, key counts |
-| `--text-xl` | 1.875rem | the page heading |
+| Color | `paper`, `surface`, `subtle`, `text`, `text-secondary`, `divider`, `control`, `accent`, `accent-hover`, `accent-tint`, `on-accent`, `error`, `warning`, `success` and their tints, `plot` | meanings below |
+| Type | five pairs of size and line height: 14/20 `secondary`, 16/24 `body`, 18/26 `subheading`, 22/28 `section`, 28/34 `page` | two weights, 400 and 600 |
+| Space | 4, 8, 12, 16, 24, 32 and 48px (`--space-1` to `--space-12`), and 2px (`--space-hair`) for the focus ring and small corrections | |
+| Sizes | control height 44px, smallest target 24px, table row 48px, compact table row 40px | least heights, never fixed heights |
+| Shape | 1px rules; radii 0, 2, 4 and 6px, and a round radius for radio buttons; one shadow, for overlays only | no shadow is in use on a page |
+| Widths | reading column 68ch, sidebar, content, rubric, form, table | |
+| Motion | 0ms, and 120ms for an optional fade | no page uses a transition or an animation |
 
-Three weights: regular (400), medium (560) and bold (700).
+## Font
 
-## Color
+Source Sans 3 sets all interface text. Codes and ids (`A10`, `B1`) use the monospace font of the system. Numbers in tables use tabular figures.
 
-One warm neutral palette, one accent color and one warning color.
+Reason: the research document proposes Source Sans 3, and its type scale and its checked colors assume it. It is a plain humanist sans serif that reads well at 16px. The earlier choice, Atkinson Hyperlegible Next, was replaced so that the tokens, the scale and the font come from one source. The research document itself says that a font change is optional and that hierarchy, size and line length matter more (section 2, "Where sources disagree", point 1).
 
-| Token | Value | Use | Contrast |
-|---|---|---|---|
-| `--color-bg` | `#faf8f5` | page background | |
-| `--color-surface` | `#ffffff` | inputs, the one primary element of a page | |
-| `--color-sunken` | `#f2eee8` | hover, the patient's turns in a transcript | |
-| `--color-border` | `#ddd6cc` | dividers | |
-| `--color-border-strong` | `#8a8378` | input borders, table header rule | 3.5:1 on the background |
-| `--color-text` | `#1f1d1a` | text | 15.9:1 on the background |
-| `--color-text-muted` | `#5c564e` | secondary text | 6.8:1 on the background, 6.3:1 on sunken |
-| `--color-accent` | `#1b5e7b` | actions: buttons, links, the current page | 6.8:1 on the background; white on it 7.2:1 |
-| `--color-accent-soft` | `#e3eef3` | the current navigation item, a selected item | accent-strong on it 8.2:1 |
-| `--color-warning` | `#a4161a` | safety content only | 7.3:1 on the background, 6.7:1 on warning-soft |
-| `--color-warning-soft` | `#fcebea` | background of emergency guidance | text on it 14.6:1 |
+The font files come from the npm package `@fontsource-variable/source-sans-3` and are bundled with the app, so a page makes no request to a font service. Adobe publishes the font under the SIL Open Font License 1.1. `public/licenses/source-sans-3-OFL.txt` is the license file of the npm package, unchanged. Limit: its first line names Google and it carries no copyright line of Adobe. Before a public release, replace it with the license file from Adobe's source repository.
 
-The ratios were computed with the WCAG 2.1 formula from the token values. WCAG 2.1 AA asks for 4.5:1 for text and 3:1 for the boundary of an input.
+## What each color means
 
-Reasons:
+| Color | Meaning | Never |
+|---|---|---|
+| Accent (green-blue) | a link, the primary action, the chosen item | decoration |
+| Error (red) | a failed or refused action; the emergency guidance and a red-flag hit; the grade "Unsafe" in a chart | a form field that is merely empty |
+| Warning (amber) | a finding that needs a decision before the next step, such as a PHI finding; the grade "Possibly unsafe" in a chart | general emphasis |
+| Success (green) | an operation that was completed and confirmed by the backend | a clinical judgment such as "safe" |
+| Plot (gray) | chart marks that carry no status | |
 
-- The accent is a muted blue-green. It is far from the orange and terracotta of Claude and from the purple-to-blue range that AI products use.
-- The warning red appears only on safety content: the emergency guidance, a red-flag hit, an unsafe grade, a PHI finding. A form error that is not about safety uses the neutral palette with a heavier left border, so that red keeps one meaning.
-- There are no gradients, no shadows and no dark theme.
+A color never carries a meaning alone. Every status has words. The chosen item has a bar in the accent color and the strong weight. The three parts of the safety bar differ by fill as well as by color (filled, outlined on a tint, outlined on white), and their counts stand in the columns next to the bar. A PHI finding has a tint, a line under the text and a hidden label for a screen reader.
+
+## Contrast
+
+`docs/design-contrast.md` lists every pair of text color and background color that the pages show, with its ratio. `npm run contrast` writes that file from the computed styles of the demo pages and fails when a pair is below WCAG 2.2 level AA.
+
+Result of the last run: 23 pairs of text and background on 71 states of the screens. The lowest ratio is 5.60 to 1, where 4.5 to 1 is needed. Every one of the 49 pairs of a text color with a background color in the token file reaches at least 5.60 to 1. The boundary of every control and every chart mark reaches at least 3.50 to 1, where 3 to 1 is needed. The focus ring has the text color and reaches at least 13.42 to 1.
+
+The radio buttons and checkboxes are drawn by the stylesheet and not by the browser, so that their boundary has the same known contrast in every browser.
+
+## Shared classes and components
+
+`src/styles/global.css` defines the classes. There is no component library.
+
+| Class or component | Use |
+|---|---|
+| `button`, `button-secondary`, `button-plain` | one filled button for the primary action of a region; outlined buttons and links for the rest |
+| `target` | a link or plain button that stands on its own: a target of 44px |
+| `field`, `label`, `hint`, `input`, `select`, `textarea`, `choice` | a label above each field, the hint before the field, no placeholder as a label |
+| `notice`, `notice-error`, `notice-warning`, `notice-success`, `notice-title` | a message that says in words what happened and what to do next |
+| `table`, `table-medium`, `table-compact`, `num`, `absent` | a real table with a caption; text left, numbers right; rows of 48px; a missing value in words |
+| `tag`, `tag-red-flag` | a short status in words |
+| `reading`, `stack`, `section`, `row`, `muted`, `small`, `numeric` | reading width, vertical rhythm, emphasis |
+| `TableScroll` | keeps a wide table inside its own scroll area, with a hint and keyboard access, so that the page never scrolls sideways |
+| `EvidencePane` | keeps the conversation in view next to the rubric on a wide screen |
+| `RememberList`, `BackLink` | the link back from a record returns to the list with its filters |
+| `ShellMenu` | the navigation behind a "Menu" button at 48rem and below |
+| `KeyboardFocusInView` | brings a text field into view when the Tab key reaches it |
+| `useUnsavedWarning` | asks before a person leaves a review with changes that are not saved |
+
+Tables: the column headings stay in view while a table that fits the screen scrolls with the page. Inside a scroll area, at narrow widths, they do not (`docs/design-pass.md`, check 11). The standard row is 48px with 16px text. The compact variant (40px, 14px) is used once, for the count of labels by model and category on the results page. It has not been tested with users (rule 16 asks for that test). Conversation text, rubric text and dosing text never use it.
+
+Missing values are written in words: "Not defined", "Not applicable", "Not graded", "No labels", "No review yet, so no grades", "Not published", "No note", "Not available".
 
 ## Charts
 
-The results page has two charts, and both sit inside a table beside their numbers (decision F27). They use three colors:
+The results page has two charts, and both sit inside a table next to their numbers. The count bars start at zero and share one scale, and the caption gives the value of the longest bar. The safety bar shows three counts as parts of one bar. No chart has a legend apart from its column headings, and nothing depends on hover.
 
-| Token | Value | Use | Contrast on the background |
-|---|---|---|---|
-| `--color-chart-strong` | `#7d766b` | a count bar; the "possibly unsafe" part of the safety grade bar | 4.2:1 |
-| `--color-chart-soft` | `#b8b0a4` | the "safe" part of the safety grade bar | 2.0:1 |
-| `--color-warning` | `#a4161a` | the "unsafe" part of the safety grade bar | 7.3:1 |
+## How the rules are checked
 
-How the three colors were checked: with the palette validator of the chart guidance used for this project, as an ordered ramp from unsafe to safe on the page background. The ramp passed the checks for lightness order, for the lightness gap between neighbors and for the contrast of its lightest step. For red-green color blindness (deutan), the two closest neighbors differ by 11.9 on the validator's scale, where 8 is the target. The ramp fails the validator's "single hue" check, because it joins the warning red to two neutral steps. That is deliberate: the design rules reserve the red for safety content and keep everything else neutral. The bar does not rely on color alone, because the three counts stand in the same row under headings that carry the color keys, and the bar has a text alternative for screen readers.
+| Check | Command | What it covers |
+|---|---|---|
+| Token check | `npm run lint` | fails on a raw design value outside the token file, on spacing outside the scale, on a font size without its line height, and on a token that does not exist |
+| Contrast check | `npm run contrast` | every color pair that the demo pages show, from computed styles; writes `docs/design-contrast.md` |
+| Access check | `npm run access` | names of fields, buttons, tables and headings; target sizes; at every stop of the Tab key, forward and back, that the focus ring shows and that nothing covers the control; the text spacing of WCAG 1.4.12; at 1440px, 720px and 390px |
+| Screenshots | `npm run screenshots` | every screen in every state of the walk, at 1440, 1024, 390 and 320px; fails when a page scrolls sideways |
 
-Marks: a bar is 0.5rem thick, square at its baseline and rounded at its data end. The parts of the safety grade bar are separated by a 2px gap of background, not by a border. No chart has gridlines or an axis, because every value is printed beside its bar.
+The last three need the demo build (`npm run build:demo`) and a browser, so CI does not run them. Run them after a change to a color, a shared class or a page layout. All three use one walk through the screens, `scripts/lib/demo-tour.mjs`. Add a new screen or state there.
 
-## Space and shape
+`docs/design-pass.md` holds the screenshots from before and after the design pass and the result of the 18-point checklist for each screen.
 
-One spacing scale (0.25, 0.5, 0.75, 1, 1.5, 2, 3 and 4 rem) and one corner radius (6px). Borders are 1px.
+## Limits
 
-## Layout
-
-- A narrow sidebar on the left holds the product name, the pages for the current role and the account menu. Below 48rem the sidebar becomes a row at the top.
-- The content column is at most 72rem wide. Running text is at most 42rem wide.
-- In open login mode a single line at the top of every page reads "Demo login: anyone can sign in."
-- Each page has one `h1`, which states the question that the page answers, and one primary element.
-
-## Components
-
-There is no component library. `src/styles/global.css` defines a small set of classes (`button`, `field`, `input`, `notice`, `table`, `tag`) and each component has its own CSS Module.
-
-## How the rules are enforced
-
-`npm run lint` runs `scripts/check-tokens.mjs`. The script fails on a raw color, a raw font size, a raw font family or a raw corner radius outside `tokens.css`. It also fails when the token file has more than five type sizes or more than one radius.
-
-The script cannot check hierarchy, wording or whether a chart is needed. Those rules depend on review.
+- No clinician and no tester has used the redesigned screens. The research document asks for task tests with intended users (upload, locate, grade, resume, correct). None has been run.
+- No screen reader test has been run. The access check reads names and roles from the page, which is not the same thing.
+- The checks ran in Chromium only.
+- The checks do not cover the system setting for forced colors.
+- The scripts cannot judge hierarchy, wording, or whether a chart is needed. Those depend on review.

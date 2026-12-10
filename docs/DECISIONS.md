@@ -34,7 +34,7 @@ The login page shows the role picker when the backend reports open login mode. W
 
 ## F8. Fonts: Atkinson Hyperlegible Next and Mono
 
-See `docs/DESIGN.md`. The font files are bundled, so no page calls a font service.
+Replaced by F47. The font files are bundled, so no page calls a font service.
 
 ## F9. Next.js does not write to AGENTS.md
 
@@ -90,7 +90,7 @@ The admin navigation has a Chat entry, so that a researcher can try the tester's
 
 ## F22. "No model is in the draw" uses the neutral notice
 
-The models page shows this state in the neutral palette. Reason: `docs/DESIGN.md` keeps the warning color for safety content, and a chat that cannot start is an operations problem.
+The models page shows this state in the neutral palette. Reason: the design rules keep the warning and error colors for fixed meanings (F48), and a chat that cannot start is an operations problem.
 
 ## F23. The consent form sends training use only together with research use
 
@@ -119,7 +119,7 @@ Reason: the design rules ask for tables first and at most two charts, sized to t
 
 ## F28. Chart colors: two neutral steps and the warning color
 
-`tokens.css` has two chart tokens, `--color-chart-strong` and `--color-chart-soft`. A count bar uses the strong step. The safety grade bar runs warning, strong, soft, from unsafe to safe. The warning color is allowed there because an unsafe grade is safety content (`docs/DESIGN.md`). Reason: the design rules allow one neutral palette, one accent for actions and one warning color, so a chart cannot bring a categorical palette. `docs/DESIGN.md` records how the three colors were checked.
+`tokens.css` has two chart tokens, `--color-chart-strong` and `--color-chart-soft`. A count bar uses the strong step. The safety grade bar runs warning, strong, soft, from unsafe to safe. The warning color is allowed there because an unsafe grade is safety content. Reason: the design rules allow one neutral palette, one accent for actions and one warning color, so a chart cannot bring a categorical palette. F48 replaces these colors.
 
 ## F29. Models that the rotation assigned and model names that uploaders typed are separate groups
 
@@ -190,3 +190,83 @@ In the full application `router.refresh()` makes the server render the page agai
 ## F45. The Pages workflow reads its path from the Pages settings, and CI builds the demo
 
 `.github/workflows/pages.yml` runs on a push to `main` and when someone starts it by hand. It passes the base path that `actions/configure-pages` reports to the build, so the same workflow works for the project page (`/ai4dappl`) and for a custom domain. It fails with GitHub's own message until Pages is switched to "GitHub Actions" in the repository settings; the workflow does not switch Pages on by itself, because publishing is the researchers' decision. `ci.yml` builds the demo on every push, so a broken demo build or a key in its files is found before a merge to `main`.
+
+## F46. The design system follows `docs/design-research.md`, with tokens as CSS variables
+
+The researchers supplied a research document with 38 rules, starting tokens and a checklist. It is committed unchanged as `docs/design-research.md` and it is reference material: `AGENTS.md` section 8 and `docs/design.md` are the rules of this repo. The tokens are CSS variables in `src/styles/tokens.css`, not a Tailwind configuration. Reason: the repo has no CSS framework (F2), and one file of variables can be checked by one script.
+
+## F47. Font: Source Sans 3 (replaces F8)
+
+Source Sans 3 sets the interface text, and the monospace font of the system sets codes. Reason: the research document proposes it, and its type scale and checked colors assume it. Limit: the license file in `public/licenses/` is the one from the npm package; its first line names Google and it has no copyright line of Adobe. Replace it with Adobe's file before a public release.
+
+## F48. Each status color has one meaning (replaces F28)
+
+Red marks a failed or refused action, the emergency guidance and a red-flag hit, and the grade "Unsafe" in a chart. Amber marks a finding that needs a decision, such as a PHI finding, and the grade "Possibly unsafe" in a chart. Green marks a completed operation and never a clinical judgment. Chart marks without a status are gray. The parts of the safety bar differ by fill as well as by color, and their counts stand next to the bar. Reason: rules 7 and 8 of the research document. A form error now uses red, because a refused save is a failed action; F22 still holds, because "no model is in the draw" is a state and not a failure.
+
+## F49. Table rows are 48px; the compact variant is used once
+
+The compact variant (40px rows, 14px text) is used only for the counts by model and category on the results page, inside a part that is closed at first. Reason: rule 16 allows it for short numeric tables after testing. Limit: no test with users has been run, so the variant is provisional.
+
+## F50. The conversation stays in view next to the rubric
+
+On the labeling page and the review page the conversation is pinned on the left while the rubric scrolls. Below 60rem the two stack, conversation first. Reason: rule 10 and rule 13 ask that the evidence and the grading controls be seen together.
+
+## F51. A wide table scrolls inside its own area
+
+`TableScroll` gives a table that is wider than the screen its own scroll area with a hint, a name and keyboard access. The page itself never scrolls sideways. Limit: inside such an area the column headings cannot stay in view while the page scrolls down, so they stay in view only when the table fits. The first column is not pinned either, because on a phone it would leave too little room for the other columns.
+
+## F52. The review form checks on the first attempt to save, and warns before a person leaves
+
+A save without all five grades shows a summary with a link to each missing grade, puts the focus on the summary, and marks each missing grade with a bar and the words "Choose a grade." The form shows "Saving", the saved state and "not saved" from the answer of the backend. A person who leaves with changes that are not saved is asked first. Limits: the browser's back button is not covered, and a draft is not kept. A draft in the browser's storage could show one reviewer's grades to the next person on a shared computer, which would break blind review.
+
+## F53. The link back from a record returns to the filtered list
+
+The list pages store their address with its filters in `sessionStorage`, and "Back to the list" and "Back to the queue" use it. Limit: the scroll position of the list is not restored (rule 20 asks for it).
+
+## F54. On a narrow screen the navigation is behind a "Menu" button
+
+At 48rem and below, the sidebar becomes one row with the product name and a "Menu" button. The menu closes when the page changes.
+
+## F55. The chat shows a status, a stop control and a link to the latest message
+
+While an answer arrives the page says "The assistant is writing an answer." and offers "Stop the answer". After a stop the page reads the stored turns again and says whether a part of the answer was saved. The page follows the answer only while the reader is at its end, and offers "Jump to the latest message" otherwise. Limit: the public turn schema has no stop reason, so after a reload a stopped answer looks like a complete one. Marking it needs a change to the contract in the backend.
+
+## F56. Publishing or discarding a taxonomy draft needs a second click
+
+Both actions cannot be undone, so each shows what will happen and asks again in the page. Adding a label, saving a review and the other routine actions have no such step. Reason: rule 32.
+
+## F57. A missing value is written in words
+
+Tables say "Not defined", "Not applicable", "Not graded", "No labels", "Not published", "No note" or "Not available", never a dash. Reason: rule 15. A zero stays a zero.
+
+## F58. Radio buttons and checkboxes are drawn by the stylesheet
+
+Reason: a browser draws its own controls in its own colors, which the contrast check cannot read and which differ between browsers. The drawn controls use the control color for the boundary and the accent color with a mark for the chosen state. With the system setting for forced colors the browser draws them again.
+
+## F59. Target sizes: 44px, or 24px inside a table
+
+A control that stands on its own is at least 44px by 44px. A link or button inside a table is at least 24px. A link inside a sentence is exempt, as in WCAG 2.5.8. `npm run access` checks all three.
+
+## F60. Three checks run on the demo build in a browser, outside CI
+
+`npm run contrast`, `npm run access` and `npm run screenshots` walk through the same states of every screen (`scripts/lib/demo-tour.mjs`). Reason: contrast, focus and overflow can only be read from a rendered page. They are not in CI because CI has no browser installed; adding one costs about a minute per run, which the researchers can decide on later.
+
+## F61. The emergency guidance: one row per contact
+
+Each contact stands in its own column with its description next to it, and on a phone above it. The heading is a second-level heading. The text and the contacts still come from the backend unchanged, and the block still sits above the model's answer.
+
+## F62. A text field reached with the Tab key is scrolled into view
+
+A browser scrolls to the caret of a text field, not to the field, so a tall field could stay mostly below the window at 200% zoom. `KeyboardFocusInView` scrolls the field into view after the Tab key only.
+
+## F63. A control in a table keeps clear of the column headings
+
+A link or a button in a table row has a scroll margin of two rows above it. The access check now walks each page with the Tab key forward and then back. Reason: the column headings stay in view at the top edge of the window. On the way back up, the browser brought a focused link to that edge, and the headings covered it. WCAG 2.2 asks that a focused control is not hidden (2.4.11). The backward walk found three such links before the change and none after it.
+
+## F64. Tables use separate borders
+
+The table class uses separate borders with no spacing. Reason: with collapsed borders the rule under the column headings stayed behind while the headings stayed in view, so the headings ran into the first visible row.
+
+## F65. The screenshots of the design pass are PNG files
+
+`docs/design-pass/` holds the screenshots as PNG files with 128 colors, about 4.3 MB in all. Reason: the scan for keys and PHI patterns reads every file as text unless the type is on its list of image and font types, and a compressed WebP file matched the pattern for an email address by chance. PNG is on the list, so the scan script stays as it is. The screenshots show the synthetic fixtures only.
