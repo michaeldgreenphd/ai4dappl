@@ -21,6 +21,8 @@ Node 22 and npm are required. Run every command from the repo root.
 | Lint, type check and token check | `npm run lint` |
 | Regenerate the API client | `npm run generate:api` |
 | Production build | `npm run build` (refuses to build against a backend in open login mode) |
+| Static demo for GitHub Pages | `npm run build:demo` (writes `out/`; needs no backend and no keys; checks the built files for keys) |
+| Capture the demo fixtures again | `npm run demo:fixtures` (runs the backend in this process with the mock provider; needs `ai4dappl-backend` next to this repo) |
 | Scan for keys and PHI patterns | `npm run scan` |
 
 The frontend reads the backend address from the `BACKEND_URL` environment variable (default `http://localhost:8000`). `docs/LOCAL_DEV.md` shows how to run both repos together.
@@ -40,16 +42,20 @@ src/
       review/           review queue and the grading form
       chat/             consent screen, the chat page and the page for changing consent
     api/[...path]/      proxy: forwards /api/* to the backend, cookies included
+    **/screen.tsx       the body of a page; page.tsx (server) and page.demo.tsx (demo) both call it
   api/
     schema.d.ts         generated from the backend's openapi.json; do not edit
     client.ts           the typed client for code that runs in the browser
     server.ts           the typed client for server components
+  demo/                 the demo build only: mock backend, synthetic fixtures, scripted chat replies
   components/           shared interface components
   lib/                  small helpers (session, stream reading, formatting)
   styles/               tokens.css and global.css
 tests/                  component tests (Vitest, Testing Library)
 e2e/                    the Playwright test (login, upload, label, review, export)
-scripts/                generate-api, check-auth-mode, check-tokens, check-secrets-phi
+scripts/                generate-api, check-auth-mode, check-tokens, check-secrets-phi,
+                        build-demo, check-demo-bundle, check-full-build, capture_demo_fixtures.py
+.github/workflows/      ci.yml (checks), pages.yml (publishes the demo from main)
 docs/                   PLAN, PROGRESS, DECISIONS, DESIGN, LOCAL_DEV
 ```
 
@@ -70,7 +76,7 @@ The backend supplies two pieces of text that this repo only displays: the consen
 4. **Model identity stays hidden.** Testers and clinicians must never learn which model wrote an answer. Do not render, log or embed a model name, a provider or a model config id on any page outside `/admin`. The chat, labeling and review pages use only the public schemas, which do not contain these fields.
 5. **Stop and ask first.** Stop and ask the researchers before you spend more than $2 on live model calls, deploy anywhere, make a repo public or add an outside service account.
 6. **One contract, changed in one place.** Change the API contract only in the backend. Then regenerate the client here and update both repos in the same piece of work.
-7. **No duplicated rules.** Do not reimplement a rule that the backend enforces (parsing, the PHI check, direction on two-sided categories, consent, agreement statistics). Call the backend and show its answer.
+7. **No duplicated rules.** Do not reimplement a rule that the backend enforces (parsing, the PHI check, direction on two-sided categories, consent, agreement statistics). Call the backend and show its answer. The one exception is the mock backend of the static demo (see "The static demo" below).
 
 ### Login and the open login banner
 
@@ -81,6 +87,21 @@ The backend supplies two pieces of text that this repo only displays: the consen
 ### Every chat screen
 
 Every chat screen states in one line that this is a research tool and not a clinical service.
+
+### The static demo
+
+`npm run build:demo` writes a static site for GitHub Pages. It has no backend. A mock backend in `src/demo/backend.ts` runs in the browser, answers the typed client from synthetic fixtures and keeps changes in `localStorage`. `docs/DECISIONS.md` (F33 to F45) gives the reasons and the limits.
+
+- The demo build uses only the route files that end in `.demo.tsx`. A new page needs three files: `screen.tsx` (the body), `page.tsx` (calls `serverScreen`) and `page.demo.tsx` (renders `DemoScreen`). Add the screen to `src/demo/screens.ts`.
+- The mock backend is the one place in this repo that repeats backend rules. It is an exception to hard rule 7 and it exists in the demo build only. Do not copy a rule from it into a page.
+- The route table of the mock backend takes its types from `src/api/schema.d.ts`. After a contract change, regenerate the client, run `npm run demo:fixtures` and fix the type errors.
+- Do not edit `src/demo/fixtures.ts` or `src/demo/fixturesAdmin.ts` by hand. The capture script writes them from the backend's synthetic seed file. Hard rule 1 covers them.
+- Keep the mock backend out of the full application. Shared code loads it only through `demoFetch` in `src/api/client.ts`. `npm run build` checks the result (`scripts/check-full-build.mjs`) and refuses `DEMO_MODE=true`.
+- The demo gets no backend address, no key and no secret. `scripts/check-demo-bundle.mjs` stops the demo build when it finds one. Do not remove it from `build-demo.mjs`.
+- The demo keeps the protections of hard rule 3 in the interface: consent before the first chat message, the emergency guidance above the reply, and no save past a PHI finding without the uploader's choice.
+- Every demo page shows "Demo: synthetic data only" with the reset control. The chat page says that the replies are scripted.
+- A component that changes data calls `useRefresh()` from `src/lib/refresh.ts`, not `router.refresh()`. The demo screens read their data again on that call.
+- The demo is not a blind review setting: anyone can sign in as an admin, and the admin fixtures hold made-up model names.
 
 ## 5. How to work
 
@@ -98,6 +119,7 @@ Every chat screen states in one line that this is a research tool and not a clin
 - `npm test` passes.
 - `npm run lint` passes.
 - The change works end to end against the backend running with the mock provider, and `npm run e2e` passes.
+- `npm run build:demo` passes, and a page that changed still works in the demo.
 - The client is regenerated if the contract changed.
 - Docs are updated, including `docs/PROGRESS.md`.
 

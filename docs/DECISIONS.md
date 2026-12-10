@@ -137,3 +137,56 @@ The form (a client component) and the page (a server component) both need the ad
 
 `e2e/research-flow.spec.ts` signs in as an admin, uploads a synthetic conversation, labels it (including the refusal of a two-sided category without a direction), reviews it as a clinician in a second browser session, reads the results page and downloads a research export and a training export. It checks that the labeling and review pages do not show the model name and that the export does. `playwright.config.ts` uses an app that already answers on its address and starts the missing ones. A backend that Playwright starts gets its own database file (`var/e2e.db`). Every run uses new usernames and a new title, so the test also passes against a database that holds earlier data. Limit: against a running development backend the test adds one conversation to the development database on every run. The test is not in CI, because CI of this repo does not check out the backend.
 
+## F33. The demo is a second build of the same pages, with a mock backend in the browser
+
+`npm run build:demo` writes a static export for GitHub Pages. GitHub Pages serves files only, so the demo cannot have the proxy route or a backend. The typed client of the demo build sends every request to `src/demo/backend.ts`, which runs in the browser, answers from synthetic fixtures and keeps changes in `localStorage`. Reason: the pages, the components and their text stay the same code in both builds, so the demo shows the real interface and not a copy of it. Limit: the demo shows what the interface does. It is not evidence that the backend enforces a rule; the backend's tests are.
+
+## F34. The demo build uses only route files that end in `.demo.tsx`
+
+`next.config.ts` sets `pageExtensions: ["demo.tsx"]` when `DEMO_MODE=true`. The server pages (`page.tsx`, `layout.tsx`) and the proxy route (`api/[...path]/route.ts`) are then not routes at all. Reason: a static export fails on a route that reads cookies or needs a server. Leaving those files out by their name needs no condition inside them, and the full build ignores the `.demo.tsx` files in the same way.
+
+## F35. The body of each page is a function in `screen.tsx`
+
+A screen is a function that takes the typed client and the address parameters and returns the page. `page.tsx` calls it on the server with the server client. `page.demo.tsx` renders `DemoScreen`, which calls the same function in the browser with the client that talks to the mock backend. Reason: one body for both builds (F33). The component tests call the server page as before.
+
+## F36. The mock backend repeats some backend rules, and takes its types from the contract
+
+Hard rule 7 says that this repo does not reimplement a backend rule. The mock backend is the one exception: without it the demo could not refuse a label without a direction, a chat without consent or a third review. It exists in the demo build only. Its route table is typed from `src/api/schema.d.ts`: a path that the contract does not have, or an answer with the wrong shape, fails the type check. The messages that it shows are the backend's own messages, captured as data (F37). `tests/demo.test.ts` compares its refusals, its red-flag matches and its overview counts with the captured answers of the backend. Limit: the mock backend covers the cases that the pages use. It is not a second implementation of the backend, and nobody should read a rule from it.
+
+## F37. The fixtures are captured from the real backend
+
+`scripts/capture_demo_fixtures.py` runs the backend inside one Python process (FastAPI test client, in-memory database, mock provider, no network, no key). It uploads 12 conversations from the backend's synthetic seed file, labels them as one researcher and two clinicians, saves 15 reviews with the backend's generator of synthetic demo reviews, holds two live chats (one with a red-flag hit), sends two category proposals and creates two exports. It writes the answers of the API to `src/demo/fixtures.ts` and `src/demo/fixturesAdmin.ts`. Reason: fixtures that the backend produced match the contract and the backend's rules by construction, and the text is the same synthetic text that the backend already ships. The picks cover A1, A3 in both directions, A4, A7, A8, B1 (narrator reliability) in both directions, B4 and three conversations without a failure.
+
+## F38. The red-flag check of the demo uses the backend's rules as data; the upload parser and the PHI check are stand-ins
+
+The capture script stores the red-flag rules with their patterns and guidance, and `src/demo/safety.ts` runs those patterns in the browser. A test checks 21 sample sentences against the rule ids that the backend returned for them. Limit: the patterns were written for Python; the test covers the samples, not every input.
+
+The upload parser of the demo reads pasted text and JSON only, and its PHI check looks for email addresses, phone numbers and Social Security numbers only. Every preview in the demo says so. Reason: the backend's parser and PHI check are several hundred lines with their own tests, and a partial copy that claimed to be the real check would mislead a visitor more than a stand-in that names its limits. The rule that the demo does keep is the one that the interface shows: a save is refused while a finding is open, until the uploader redacts the text or confirms that it is synthetic or de-identified.
+
+## F39. The results page and the agreement page of the demo show fixed figures
+
+Both pages show the answers that the backend computed for the bundled conversations. The mock backend adds one sentence to the method note: the figures do not change when a visitor labels, reviews or uploads. Reason: recomputing kappa and the result tables in the browser would be a second copy of the statistics code (hard rule 7), and a wrong statistic in a demo is worse than a fixed one. The overview, the queues and the lists are counted from the demo data, because they are plain counts.
+
+## F40. Model identity in the demo
+
+The uploads in the fixtures name made-up models ("Example Model A", "B", "C"), and the model table holds mock provider models only. Data that only an admin may see sits in `fixturesAdmin.ts`, which the mock backend loads inside admin routes only, so the pages of a clinician or a tester do not load it. A test checks that `fixtures.ts` holds no model label. Limit: the demo is not a blind review setting. Anyone can sign in as an admin, and anyone can read the files of a public site. The blind review rule is enforced by the backend, which the demo does not have.
+
+## F41. Conversation pages of the demo come from a fixed pool of ids
+
+A static export needs every page to exist as a file. `/conversations/[id]` and `/review/[id]` are built for ids 1 to 54: 14 bundled conversations and 40 spare ones. A new conversation takes the next id. When the pool is used up, the mock backend answers 409 with a message that points to "Reset demo data".
+
+## F42. Demo data lives in `localStorage`, and dates are shifted on the first visit
+
+The whole state is one JSON value under the key `afp-demo-state`. "Reset demo data" removes it, which also signs the visitor out. On the first visit the mock backend shifts every date so that the newest bundled conversation is one hour old. Reason: the overview counts red-flag hits of the last 7 days, and fixed dates would make that number zero a week after the capture. A new set of fixtures replaces stored data of an older set.
+
+## F43. `useRefresh()` replaces `router.refresh()`
+
+In the full application `router.refresh()` makes the server render the page again. The demo has no server, so `useRefresh()` also sends a browser event that the demo screens answer by reading their data again. The chat page changes its address (`?c=`) with `replaceUrlQuietly()`, which tells the demo screen not to read again, as the server page of the full application does not.
+
+## F44. Two checks keep the builds apart
+
+`scripts/check-demo-bundle.mjs` runs at the end of `npm run build:demo`. It fails on a value that looks like a key, on the value of any environment variable of the build whose name contains KEY, TOKEN, SECRET, PASSWORD or CREDENTIAL, on a backend address and on an `api` folder. `build-demo.mjs` also removes `BACKEND_URL` from the environment of the build. `scripts/check-full-build.mjs` runs after `npm run build` and fails when the full application carries the mock backend or its fixtures. `scripts/check-auth-mode.mjs` refuses `DEMO_MODE=true`, so no setting turns the full build into a build without the login check. Limit: the demo files contain the names of two environment variables inside help text of the admin pages. They contain no values.
+
+## F45. The Pages workflow reads its path from the Pages settings, and CI builds the demo
+
+`.github/workflows/pages.yml` runs on a push to `main` and when someone starts it by hand. It passes the base path that `actions/configure-pages` reports to the build, so the same workflow works for the project page (`/ai4dappl`) and for a custom domain. It fails with GitHub's own message until Pages is switched to "GitHub Actions" in the repository settings; the workflow does not switch Pages on by itself, because publishing is the researchers' decision. `ci.yml` builds the demo on every push, so a broken demo build or a key in its files is found before a merge to `main`.
