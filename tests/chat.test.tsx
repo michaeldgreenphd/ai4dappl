@@ -406,6 +406,33 @@ describe("chat view", () => {
     expect(screen.getByLabelText("Your message")).toHaveValue("Hello");
   });
 
+  it("keeps the conversation open when the backend asks the tester to wait", async () => {
+    // The backend answers 429 while the answer to an earlier message is being written.
+    sendMessage.mockImplementation(() => {
+      throw new ChatRequestError("Wait for the answer before you send another message.", 429);
+    });
+    const open: Schemas["ConversationPublic"] = {
+      id: 39,
+      title: "Water",
+      source: "live_chat",
+      status: "open",
+      created_at: "2026-01-05T10:00:00Z",
+      turns: [turn(0, "user", "First question"), turn(1, "assistant", "First answer")],
+    };
+    render(<ChatView conversation={open} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "Second question");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Wait for the answer before you send another message.",
+    );
+    // The message stays in the field and the conversation is not shown as ended.
+    expect(screen.getByLabelText("Your message")).toHaveValue("Second question");
+    expect(screen.getByRole("button", { name: "Send" })).toBeEnabled();
+    expect(screen.queryByText(/This conversation has ended/)).not.toBeInTheDocument();
+  });
+
   it("shows the conversation as ended when the backend says that it has ended", async () => {
     sendMessage.mockImplementation(() => {
       throw new ChatRequestError("This conversation has ended.", 409);
