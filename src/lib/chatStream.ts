@@ -6,7 +6,7 @@
  * piece by piece. The event types come from the generated schema, and the
  * path is checked against it.
  */
-import { errorMessage, type Schemas } from "@/api/client";
+import { backendFetch, errorMessage, type Schemas } from "@/api/client";
 import type { paths } from "@/api/schema";
 
 export type ChatEvent =
@@ -16,8 +16,7 @@ export type ChatEvent =
   | Schemas["ChatEventDone"]
   | Schemas["ChatEventError"];
 
-const MESSAGES_PATH =
-  "/api/v1/chat/conversations/{conversation_id}/messages" satisfies keyof paths;
+const MESSAGES_PATH = "/api/v1/chat/conversations/{conversation_id}/messages" satisfies keyof paths;
 
 /* The backend refused the message before the stream started. */
 export class ChatRequestError extends Error {
@@ -58,7 +57,7 @@ export async function* sendMessage(
   signal?: AbortSignal,
 ): AsyncGenerator<ChatEvent> {
   const url = MESSAGES_PATH.replace("{conversation_id}", String(conversationId));
-  const response = await fetch(url, {
+  const response = await backendFetch(url, {
     method: "POST",
     headers: { "content-type": "application/json", accept: "text/event-stream" },
     body: JSON.stringify({ text } satisfies Schemas["ChatMessageIn"]),

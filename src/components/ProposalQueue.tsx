@@ -1,10 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
 import { plural } from "@/lib/format";
+import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ProposalQueue.module.css";
 
@@ -33,7 +33,7 @@ export function ProposalQueue({
   pending: Schemas["ProposalAdmin"][];
   versions: Versions;
 }) {
-  const router = useRouter();
+  const refresh = useRefresh();
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [names, setNames] = useState<Record<number, string>>({});
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +48,7 @@ export function ProposalQueue({
         setError(errorMessage(result.error, failure));
         return;
       }
-      router.refresh();
+      refresh();
     } catch {
       setError(`${failure} The backend cannot be reached.`);
     } finally {

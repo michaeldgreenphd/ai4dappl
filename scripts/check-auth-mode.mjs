@@ -9,6 +9,18 @@
 // skip it (AGENTS.md, hard rule 3).
 
 export async function checkAuthMode({ env = process.env, fetchImpl = fetch } = {}) {
+  // The static demo has its own command. Keeping DEMO_MODE out of this build
+  // means that no setting turns the full application into a build that skips
+  // the login check.
+  if (env.DEMO_MODE === "true") {
+    return {
+      ok: false,
+      message:
+        "Refusing to build: DEMO_MODE=true belongs to `npm run build:demo`, which writes the " +
+        "static demo with synthetic data.\n`npm run build` builds the full application and " +
+        "keeps its login check. Unset DEMO_MODE, or run `npm run build:demo`.",
+    };
+  }
   const url = env.BACKEND_URL ?? "http://localhost:8000";
   const appEnv = env.APP_ENV ?? "production";
   if (appEnv === "development" || appEnv === "test") {
@@ -32,7 +44,7 @@ export async function checkAuthMode({ env = process.env, fetchImpl = fetch } = {
       message:
         `Refusing to build for production: cannot read the login mode from ${url} ` +
         `(${error instanceof Error ? error.message : String(error)}).\n` +
-        "Start the backend and set BACKEND_URL, or set APP_ENV=development for a demo build.",
+        "Start the backend and set BACKEND_URL, or set APP_ENV=development for a local development build.",
     };
   }
   if (meta.open_login || meta.auth_mode === "open") {
@@ -41,7 +53,7 @@ export async function checkAuthMode({ env = process.env, fetchImpl = fetch } = {
       message:
         `Refusing to build for production: the backend at ${url} is in open login mode ` +
         "(AUTH_MODE=open), where anyone can sign in.\n" +
-        "Configure real accounts on the backend, or set APP_ENV=development for a demo build.",
+        "Configure real accounts on the backend, or set APP_ENV=development for a local development build.",
     };
   }
   return { ok: true, message: `Backend login mode is "${meta.auth_mode}". Building for production.` };

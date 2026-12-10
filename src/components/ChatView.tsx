@@ -7,6 +7,7 @@ import { api, errorMessage, type Schemas } from "@/api/client";
 import { EmergencyGuidance } from "@/components/EmergencyGuidance";
 import { ChatRequestError, sendMessage } from "@/lib/chatStream";
 import { dateTime } from "@/lib/format";
+import { replaceUrlQuietly } from "@/lib/demo";
 
 import styles from "./ChatView.module.css";
 
@@ -55,7 +56,7 @@ export function ChatView({ conversation, earlier }: Props) {
     }
     setConversationId(result.data.id);
     // Keep the address in step, so that a reload shows this conversation.
-    window.history.replaceState(null, "", `/chat?c=${result.data.id}`);
+    replaceUrlQuietly(`/chat?c=${result.data.id}`);
     return result.data.id;
   }
 

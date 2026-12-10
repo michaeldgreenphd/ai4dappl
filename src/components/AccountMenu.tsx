@@ -5,12 +5,14 @@ import { useState } from "react";
 
 import { api, errorMessage, type Role, type Schemas } from "@/api/client";
 import { homeFor, roleLabel, ROLES } from "@/lib/roles";
+import { useRefresh } from "@/lib/refresh";
 
 import styles from "./AccountMenu.module.css";
 
 /* Shows who is signed in. Holds the role switch and the sign-out button. */
 export function AccountMenu({ user }: { user: Schemas["UserOut"] }) {
   const router = useRouter();
+  const refresh = useRefresh();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -24,7 +26,7 @@ export function AccountMenu({ user }: { user: Schemas["UserOut"] }) {
         return;
       }
       router.replace(homeFor(result.data.role));
-      router.refresh();
+      refresh();
     } catch {
       setError("The role did not change because the backend cannot be reached.");
     } finally {
@@ -38,7 +40,7 @@ export function AccountMenu({ user }: { user: Schemas["UserOut"] }) {
     try {
       await api.POST("/api/v1/auth/logout");
       router.replace("/login");
-      router.refresh();
+      refresh();
     } catch {
       setError("Signing out did not work because the backend cannot be reached.");
     } finally {

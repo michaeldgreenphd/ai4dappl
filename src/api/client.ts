@@ -10,12 +10,47 @@
  */
 import createClient from "openapi-fetch";
 
+import { DEMO_MODE } from "@/lib/demo";
+
 import type { components, paths } from "./schema";
 
 export type Schemas = components["schemas"];
 export type Role = Schemas["Role"];
 
-export const api = createClient<paths>({ baseUrl: "" });
+/*
+ * The demo build has no backend. Its requests go to the mock backend in
+ * src/demo, which runs in the browser.
+ *
+ * The condition is written out, instead of using DEMO_MODE, so that the
+ * bundler sees a constant and leaves the mock backend and its fixtures out of
+ * the full application. scripts/check-full-build.mjs checks that.
+ */
+async function demoFetch(request: Request): Promise<Response> {
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
+    const { handleDemoRequest } = await import("@/demo/backend");
+    return handleDemoRequest(request);
+  }
+  throw new Error("The mock backend is part of the demo build only.");
+}
+
+/*
+ * `fetch` for a backend path. Use it only where the typed client cannot read
+ * the response: the chat stream and file downloads.
+ */
+export function backendFetch(path: string, init?: RequestInit): Promise<Response> {
+  if (DEMO_MODE) {
+    return demoFetch(new Request(new URL(path, window.location.origin), init));
+  }
+  return fetch(path, init);
+}
+
+export const api = createClient<paths>({
+  baseUrl: "",
+  ...(DEMO_MODE ? { fetch: demoFetch } : {}),
+});
+
+/* The type of the typed client, in the browser and on the server. */
+export type ApiClient = typeof api;
 
 /*
  * Returns the message that the backend sent with a failed request.

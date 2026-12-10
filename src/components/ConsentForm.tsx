@@ -1,9 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
+import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ConsentForm.module.css";
 
@@ -23,7 +23,7 @@ export function ConsentForm({
   status: Schemas["ConsentStatus"];
   mode: "first" | "change";
 }) {
-  const router = useRouter();
+  const refresh = useRefresh();
   const document = status.document;
   const recorded = status.recorded;
   const sameVersion = recorded?.version === document.version;
@@ -56,10 +56,10 @@ export function ConsentForm({
       }
       if (mode === "first") {
         // The server page now finds the consent and shows the chat.
-        router.refresh();
+        refresh();
       } else {
         setSaved(true);
-        router.refresh();
+        refresh();
       }
     } catch {
       setError("Your answer was not saved because the backend cannot be reached.");

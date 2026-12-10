@@ -7,11 +7,14 @@
     "dev": "next dev",
     "prebuild": "node scripts/check-auth-mode.mjs",
     "build": "next build",
+    "postbuild": "node scripts/check-full-build.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
     "start": "next start",
     "lint": "eslint . && tsc --noEmit && node scripts/check-tokens.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
     "generate:api": "node scripts/generate-api.mjs",
+    "demo:fixtures": "cd ../ai4dappl-backend && PYTHONPATH=. uv run python ../ai4dappl/scripts/capture_demo_fixtures.py",
     "scan": "node scripts/check-secrets-phi.mjs"
   },
   "engines": {

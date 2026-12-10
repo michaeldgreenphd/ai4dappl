@@ -1,9 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 import { api, errorMessage } from "@/api/client";
+import { useRefresh } from "@/lib/refresh";
 
 import styles from "./SystemPromptForm.module.css";
 
@@ -12,7 +12,7 @@ import styles from "./SystemPromptForm.module.css";
  * stores the text as the next version and uses it for new conversations.
  */
 export function SystemPromptForm({ current }: { current: string }) {
-  const router = useRouter();
+  const refresh = useRefresh();
   const [text, setText] = useState(current);
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +35,7 @@ export function SystemPromptForm({ current }: { current: string }) {
       }
       setSaved(result.data.version);
       setNote("");
-      router.refresh();
+      refresh();
     } catch {
       setError("The new version was not saved because the backend cannot be reached.");
     } finally {

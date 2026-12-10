@@ -1,10 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
 import { percent, plural } from "@/lib/format";
+import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ModelRotation.module.css";
 
@@ -47,7 +47,7 @@ function status(model: Model): string {
  * call. This component shows those answers and sends the changes.
  */
 export function ModelRotation({ models }: { models: Model[] }) {
-  const router = useRouter();
+  const refresh = useRefresh();
   const [weights, setWeights] = useState<Record<number, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -69,7 +69,7 @@ export function ModelRotation({ models }: { models: Model[] }) {
         delete next[model.id];
         return next;
       });
-      router.refresh();
+      refresh();
     } catch {
       setError(`${failure} The backend cannot be reached.`);
     } finally {
@@ -192,7 +192,7 @@ export function ModelRotation({ models }: { models: Model[] }) {
 
 /* The form that adds a model. A key is never typed here, only the name of its variable. */
 export function AddModelForm() {
-  const router = useRouter();
+  const refresh = useRefresh();
   const [provider, setProvider] = useState<Provider>("mock");
   const [label, setLabel] = useState("");
   const [modelName, setModelName] = useState("");
@@ -235,7 +235,7 @@ export function AddModelForm() {
       setBaseUrl("");
       setWeight("1");
       setActive(false);
-      router.refresh();
+      refresh();
     } catch {
       setError("The model was not added because the backend cannot be reached.");
     } finally {

@@ -5,6 +5,7 @@ import { type FormEvent, useState } from "react";
 
 import { api, errorMessage, type Role } from "@/api/client";
 import { homeFor, ROLES } from "@/lib/roles";
+import { useRefresh } from "@/lib/refresh";
 
 import styles from "./LoginForm.module.css";
 
@@ -14,6 +15,7 @@ import styles from "./LoginForm.module.css";
  */
 export function LoginForm({ showRolePicker }: { showRolePicker: boolean }) {
   const router = useRouter();
+  const refresh = useRefresh();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<Role>("admin");
@@ -33,7 +35,7 @@ export function LoginForm({ showRolePicker }: { showRolePicker: boolean }) {
         return;
       }
       router.replace(homeFor(result.data.role));
-      router.refresh();
+      refresh();
     } catch {
       setError("The login did not work because the backend cannot be reached.");
     } finally {

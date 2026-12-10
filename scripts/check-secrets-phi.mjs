@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-const SECRET_PATTERNS = {
+export const SECRET_PATTERNS = {
   "Anthropic API key": /sk-ant-[A-Za-z0-9_-]{20,}/g,
   "OpenAI API key": /\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}/g,
   "Google API key": /\bAIza[0-9A-Za-z_-]{35}\b/g,

@@ -1,12 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
-import { downloadHref } from "@/lib/exports";
 import { plural } from "@/lib/format";
+import { useRefresh } from "@/lib/refresh";
 
+import { ExportDownloadLink } from "./ExportDownloadLink";
 import styles from "./ExportForm.module.css";
 
 type Kind = Schemas["ExportKind"];
@@ -34,7 +34,7 @@ const SOURCES: { value: Source; label: string }[] = [
  * rules allow; this form only sends the kind and the filters.
  */
 export function ExportForm() {
-  const router = useRouter();
+  const refresh = useRefresh();
   const [kind, setKind] = useState<Kind>("research");
   const [sources, setSources] = useState<Source[]>(["uploaded", "live_chat"]);
   const [reviewedOnly, setReviewedOnly] = useState(false);
@@ -73,11 +73,11 @@ export function ExportForm() {
       }
       if (result.data.status !== "completed") {
         setError(result.data.error ?? "The export was not created.");
-        router.refresh();
+        refresh();
         return;
       }
       setCreated(result.data);
-      router.refresh();
+      refresh();
     } catch {
       setError("The export was not created because the backend cannot be reached.");
     } finally {
@@ -144,9 +144,7 @@ export function ExportForm() {
           Export {created.id} was created with {created.record_count}{" "}
           {plural(created.record_count, "conversation", "conversations")}.{" "}
           {created.record_count > 0 && (
-            <a href={downloadHref(created.id)} download>
-              Download export {created.id}
-            </a>
+            <ExportDownloadLink jobId={created.id}>Download export {created.id}</ExportDownloadLink>
           )}
         </p>
       )}

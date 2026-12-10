@@ -23,7 +23,8 @@ function isCurrent(pathname: string, href: string, items: NavItem[]): boolean {
 }
 
 export function NavLinks({ items }: { items: NavItem[] }) {
-  const pathname = usePathname() ?? "";
+  // The demo build serves every page with a trailing slash.
+  const pathname = (usePathname() ?? "").replace(/\/$/, "") || "/";
   return (
     <ul className={styles.navList}>
       {items.map((item) => (

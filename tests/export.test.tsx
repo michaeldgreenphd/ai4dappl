@@ -185,7 +185,7 @@ describe("export page", () => {
         api_token_configured: false,
       },
     });
-    render(await ExportPage());
+    render(await ExportPage({}));
 
     expect(
       screen.getByRole("heading", {
@@ -214,14 +214,14 @@ describe("export page", () => {
     serverGet.mockResolvedValue({
       data: { jobs: [], api_token_configured: false },
     });
-    render(await ExportPage());
+    render(await ExportPage({}));
     expect(screen.getByText(/This is switched off/)).toBeInTheDocument();
     expect(screen.getByText("No export has been created yet.")).toBeInTheDocument();
 
     serverGet.mockResolvedValue({
       data: { jobs: [], api_token_configured: true },
     });
-    render(await ExportPage());
+    render(await ExportPage({}));
     expect(screen.getByText(/with the export token that is set on the server/)).toBeInTheDocument();
   });
 
@@ -238,7 +238,7 @@ describe("export page", () => {
         api_token_configured: false,
       },
     });
-    render(await ExportPage());
+    render(await ExportPage({}));
 
     const row = bodyRow(0);
     expect(row).toHaveTextContent("Failed. The export file could not be written.");
@@ -247,7 +247,7 @@ describe("export page", () => {
 
   it("shows a plain message when the exports cannot be loaded", async () => {
     serverGet.mockResolvedValue({ data: undefined });
-    render(await ExportPage());
+    render(await ExportPage({}));
     expect(screen.getByRole("alert")).toHaveTextContent("The exports could not be loaded.");
   });
 });
