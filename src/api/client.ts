@@ -25,6 +25,12 @@ export function errorMessage(error: unknown, fallback: string): string {
   if (typeof error === "string" && error.trim() !== "") {
     return error;
   }
+  if (error !== null && typeof error === "object" && "message" in error) {
+    const message = (error as { message: unknown }).message;
+    if (typeof message === "string" && message.trim() !== "") {
+      return message;
+    }
+  }
   if (error !== null && typeof error === "object" && "detail" in error) {
     const detail = (error as { detail: unknown }).detail;
     if (typeof detail === "string" && detail.trim() !== "") {

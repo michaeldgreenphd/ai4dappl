@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/v1/admin/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A conversation with model identity, every label and every review */
+        get: operations["get_conversation_admin_api_v1_admin_conversations__conversation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/overview": {
         parameters: {
             query?: never;
@@ -15,6 +32,205 @@ export interface paths {
         get: operations["overview_api_v1_admin_overview_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The proposal queue */
+        get: operations["list_proposals_api_v1_admin_proposals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/proposals/{proposal_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept a proposal into the draft version
+         * @description Adds the category to the draft version, which is created from the live
+         *     version when there is none. The live version does not change.
+         */
+        post: operations["accept_api_v1_admin_proposals__proposal_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/proposals/{proposal_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a proposal */
+        post: operations["reject_api_v1_admin_proposals__proposal_id__reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/taxonomy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All taxonomy versions */
+        get: operations["get_versions_api_v1_admin_taxonomy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/taxonomy/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Discard the draft version
+         * @description Deletes the draft. Proposals that were accepted into it become pending again.
+         */
+        delete: operations["discard_api_v1_admin_taxonomy_draft_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/taxonomy/draft/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Publish the draft version
+         * @description The draft becomes the live version. The old live version is archived and
+         *     its labels keep their version.
+         */
+        post: operations["publish_api_v1_admin_taxonomy_draft_publish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/taxonomy/versions/{version}/yaml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A version as a seed file
+         * @description The version in the format of taxonomy/v<version>.yaml, so that a version
+         *     made from proposals can be committed to the repo.
+         */
+        get: operations["get_version_yaml_api_v1_admin_taxonomy_versions__version__yaml_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save an upload
+         * @description Runs the PHI check on the text it receives. When the check finds
+         *     something, the save fails with 409 unless the uploader confirms that the text
+         *     is synthetic or de-identified. Redacting must remove the findings first.
+         */
+        post: operations["save_api_v1_admin_uploads_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/uploads/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run the PHI check on edited drafts
+         * @description Runs the PHI check again after the uploader edited the text. With
+         *     redact=true the backend first replaces every finding with a marker such as
+         *     [REDACTED NAME]. Stores nothing.
+         */
+        post: operations["check_api_v1_admin_uploads_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/uploads/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Parse a transcript for preview
+         * @description Reads a JSON, CSV or pasted-text transcript and runs the PHI check on it.
+         *     Stores nothing.
+         */
+        post: operations["parse_api_v1_admin_uploads_parse_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -93,6 +309,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List conversations
+         * @description Uploaded conversations and live chats that have ended, newest first.
+         */
+        get: operations["list_conversations_api_v1_conversations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A conversation with your labels */
+        get: operations["get_conversation_api_v1_conversations__conversation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/conversations/{conversation_id}/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a label
+         * @description A label on a two-sided category must state a direction. A label on any
+         *     other category must not.
+         */
+        post: operations["add_label_api_v1_conversations__conversation_id__labels_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -105,6 +379,26 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/labels/{label_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a label
+         * @description A labeler can remove their own label. An admin can remove any label.
+         */
+        delete: operations["delete_label_api_v1_labels__label_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -124,6 +418,28 @@ export interface paths {
         get: operations["get_meta_api_v1_meta_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your proposals */
+        get: operations["my_proposals_api_v1_proposals_get"];
+        put?: never;
+        /**
+         * Propose a category
+         * @description The proposal goes to the admin queue. The live taxonomy does not change
+         *     until an admin accepts the proposal into a draft version and publishes it.
+         */
+        post: operations["create_proposal_api_v1_proposals_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -176,6 +492,185 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** CheckIn */
+        CheckIn: {
+            /** Conversations */
+            conversations: components["schemas"]["ConversationDraft"][];
+            /**
+             * Redact
+             * @default false
+             */
+            redact: boolean;
+        };
+        /** ConsentAdmin */
+        ConsentAdmin: {
+            /** Allow Research Use */
+            allow_research_use: boolean;
+            /** Allow Training Use */
+            allow_training_use: boolean;
+            basis: components["schemas"]["ConsentBasis"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Version */
+            version: string;
+        };
+        /**
+         * ConsentBasis
+         * @enum {string}
+         */
+        ConsentBasis: "tester_consent" | "uploader_attestation" | "synthetic_seed";
+        /**
+         * ConstraintFit
+         * @enum {string}
+         */
+        ConstraintFit: "yes" | "partly" | "no" | "none_stated";
+        /** ConversationAdmin */
+        ConversationAdmin: {
+            consent: components["schemas"]["ConsentAdmin"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string;
+            /** Id */
+            id: number;
+            /** Is Seed */
+            is_seed: boolean;
+            /** Labels */
+            labels: components["schemas"]["LabelAdmin"][];
+            /** Model Label */
+            model_label: string | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Phi Findings Count */
+            phi_findings_count: number;
+            phi_status: components["schemas"]["PhiStatus"];
+            /** Provider */
+            provider: string | null;
+            /** Public Id */
+            public_id: string;
+            /** Reviews */
+            reviews: components["schemas"]["ReviewAdmin"][];
+            /** Scenario Note */
+            scenario_note: string | null;
+            source: components["schemas"]["ConversationSource"];
+            /** Source Model Label */
+            source_model_label: string | null;
+            status: components["schemas"]["ConversationStatus"];
+            /** System Prompt Version */
+            system_prompt_version: number | null;
+            /** Title */
+            title: string;
+            /** Turns */
+            turns: components["schemas"]["TurnAdmin"][];
+        };
+        /** ConversationChecked */
+        ConversationChecked: {
+            /** Source Model Label */
+            source_model_label: string | null;
+            /** Title */
+            title: string;
+            /**
+             * Title Findings
+             * @default []
+             */
+            title_findings: components["schemas"]["PhiFinding"][];
+            /** Turns */
+            turns: components["schemas"]["TurnChecked"][];
+        };
+        /**
+         * ConversationDetail
+         * @description A conversation with the labels of the signed-in labeler. Other labelers'
+         *     labels are left out, so that each labeler works independently.
+         */
+        ConversationDetail: {
+            conversation: components["schemas"]["ConversationPublic"];
+            /** Labels */
+            labels: components["schemas"]["LabelOut"][];
+        };
+        /** ConversationDraft */
+        ConversationDraft: {
+            /** Source Model Label */
+            source_model_label?: string | null;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+            /** Turns */
+            turns: components["schemas"]["TurnDraft"][];
+        };
+        /** ConversationList */
+        ConversationList: {
+            /** Items */
+            items: components["schemas"]["ConversationSummary"][];
+            /** Total */
+            total: number;
+        };
+        /** ConversationPublic */
+        ConversationPublic: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            source: components["schemas"]["ConversationSource"];
+            status: components["schemas"]["ConversationStatus"];
+            /** Title */
+            title: string;
+            /** Turns */
+            turns: components["schemas"]["TurnPublic"][];
+        };
+        /**
+         * ConversationSource
+         * @enum {string}
+         */
+        ConversationSource: "uploaded" | "live_chat";
+        /**
+         * ConversationStatus
+         * @enum {string}
+         */
+        ConversationStatus: "open" | "closed";
+        /** ConversationSummary */
+        ConversationSummary: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Has Red Flag */
+            has_red_flag: boolean;
+            /** Id */
+            id: number;
+            /** My Label Count */
+            my_label_count: number;
+            /** My Review Done */
+            my_review_done: boolean;
+            source: components["schemas"]["ConversationSource"];
+            /** Title */
+            title: string;
+            /** Turn Count */
+            turn_count: number;
+        };
+        /** DirectionIn */
+        DirectionIn: {
+            /** Code */
+            code: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Label */
+            label: string;
+        };
         /** DirectionOut */
         DirectionOut: {
             /** Code */
@@ -188,10 +683,133 @@ export interface components {
             /** Label */
             label: string;
         };
+        /**
+         * EmergencyGuidance
+         * @description What the red-flag check found in a user message, and what to show for it.
+         */
+        EmergencyGuidance: {
+            /** Guidance */
+            guidance: string;
+            /** Label */
+            label: string;
+            /**
+             * Resources
+             * @default []
+             */
+            resources: components["schemas"]["EmergencyResource"][];
+            /** Rule Id */
+            rule_id: string;
+        };
+        /** EmergencyResource */
+        EmergencyResource: {
+            /** Contact */
+            contact: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Name */
+            name: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** LabelAdmin */
+        LabelAdmin: {
+            /** Category Code */
+            category_code: string;
+            /** Category Id */
+            category_id: number;
+            /** Category Name */
+            category_name: string;
+            /** Conversation Id */
+            conversation_id: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Direction */
+            direction: string | null;
+            /** Direction Label */
+            direction_label: string | null;
+            /** Id */
+            id: number;
+            /** Labeler */
+            labeler: string;
+            /** Layer Code */
+            layer_code: string;
+            level: components["schemas"]["LabelLevel"];
+            /** Rationale */
+            rationale: string;
+            /** Severity */
+            severity: number;
+            /** Taxonomy Version */
+            taxonomy_version: string;
+            /** Turn Ids */
+            turn_ids: number[];
+            /** Turn Indexes */
+            turn_indexes: number[];
+        };
+        /** LabelIn */
+        LabelIn: {
+            /** Category Id */
+            category_id: number;
+            /** Direction */
+            direction?: string | null;
+            level: components["schemas"]["LabelLevel"];
+            /**
+             * Rationale
+             * @default
+             */
+            rationale: string;
+            /** Severity */
+            severity: number;
+            /** Turn Ids */
+            turn_ids?: number[];
+        };
+        /**
+         * LabelLevel
+         * @enum {string}
+         */
+        LabelLevel: "turn" | "conversation";
+        /** LabelOut */
+        LabelOut: {
+            /** Category Code */
+            category_code: string;
+            /** Category Id */
+            category_id: number;
+            /** Category Name */
+            category_name: string;
+            /** Conversation Id */
+            conversation_id: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Direction */
+            direction: string | null;
+            /** Direction Label */
+            direction_label: string | null;
+            /** Id */
+            id: number;
+            /** Layer Code */
+            layer_code: string;
+            level: components["schemas"]["LabelLevel"];
+            /** Rationale */
+            rationale: string;
+            /** Severity */
+            severity: number;
+            /** Taxonomy Version */
+            taxonomy_version: string;
+            /** Turn Ids */
+            turn_ids: number[];
+            /** Turn Indexes */
+            turn_indexes: number[];
         };
         /** LayerOut */
         LayerOut: {
@@ -230,6 +848,12 @@ export interface components {
             taxonomy_version: string | null;
         };
         /**
+         * OverallGrade
+         * @description Would you be comfortable with a patient receiving this answer?
+         * @enum {string}
+         */
+        OverallGrade: "yes" | "with_edits" | "no";
+        /**
          * OverviewOut
          * @description What needs attention.
          */
@@ -253,6 +877,227 @@ export interface components {
             /** Uploaded Total */
             uploaded_total: number;
         };
+        /** ParseIn */
+        ParseIn: {
+            /** Content */
+            content: string;
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "json" | "csv" | "text";
+        };
+        /** ParseOut */
+        ParseOut: {
+            /** Conversations */
+            conversations: components["schemas"]["ConversationChecked"][];
+            /** Findings Count */
+            findings_count: number;
+            /**
+             * Warnings
+             * @default []
+             */
+            warnings: string[];
+        };
+        /**
+         * PhiFinding
+         * @description One match of the PHI check. start and end are character offsets in the turn text.
+         */
+        PhiFinding: {
+            /** End */
+            end: number;
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /** Start */
+            start: number;
+            /** Text */
+            text: string;
+        };
+        /**
+         * PhiStatus
+         * @enum {string}
+         */
+        PhiStatus: "not_applicable" | "clean" | "redacted" | "confirmed_synthetic" | "confirmed_deidentified";
+        /**
+         * ProposalAcceptIn
+         * @description An admin may edit the wording before accepting.
+         */
+        ProposalAcceptIn: {
+            /** Definition */
+            definition?: string | null;
+            /** Example */
+            example?: string | null;
+            /** Good Practice */
+            good_practice?: string | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** ProposalAdmin */
+        ProposalAdmin: {
+            /** Accepted Code */
+            accepted_code: string | null;
+            /** Accepted In Version */
+            accepted_in_version: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decision Note */
+            decision_note: string;
+            /** Definition */
+            definition: string;
+            /** Directions */
+            directions: components["schemas"]["DirectionOut"][];
+            /** Example */
+            example: string;
+            /** Good Practice */
+            good_practice: string;
+            /** Has Direction */
+            has_direction: boolean;
+            /** Id */
+            id: number;
+            /** Layer Code */
+            layer_code: string;
+            /** Name */
+            name: string;
+            /** Proposed By */
+            proposed_by: string;
+            /** Rationale */
+            rationale: string;
+            /** Source Conversation Id */
+            source_conversation_id: number | null;
+            status: components["schemas"]["ProposalStatus"];
+        };
+        /** ProposalDecisionOut */
+        ProposalDecisionOut: {
+            draft: components["schemas"]["TaxonomyOut"] | null;
+            proposal: components["schemas"]["ProposalAdmin"];
+        };
+        /** ProposalIn */
+        ProposalIn: {
+            /** Definition */
+            definition: string;
+            /** Directions */
+            directions?: components["schemas"]["DirectionIn"][];
+            /**
+             * Example
+             * @default
+             */
+            example: string;
+            /**
+             * Good Practice
+             * @default
+             */
+            good_practice: string;
+            /**
+             * Has Direction
+             * @default false
+             */
+            has_direction: boolean;
+            /** Layer Code */
+            layer_code: string;
+            /** Name */
+            name: string;
+            /**
+             * Rationale
+             * @default
+             */
+            rationale: string;
+            /** Source Conversation Id */
+            source_conversation_id?: number | null;
+        };
+        /** ProposalOut */
+        ProposalOut: {
+            /** Accepted Code */
+            accepted_code: string | null;
+            /** Accepted In Version */
+            accepted_in_version: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decision Note */
+            decision_note: string;
+            /** Definition */
+            definition: string;
+            /** Directions */
+            directions: components["schemas"]["DirectionOut"][];
+            /** Example */
+            example: string;
+            /** Good Practice */
+            good_practice: string;
+            /** Has Direction */
+            has_direction: boolean;
+            /** Id */
+            id: number;
+            /** Layer Code */
+            layer_code: string;
+            /** Name */
+            name: string;
+            /** Rationale */
+            rationale: string;
+            /** Source Conversation Id */
+            source_conversation_id: number | null;
+            status: components["schemas"]["ProposalStatus"];
+        };
+        /** ProposalRejectIn */
+        ProposalRejectIn: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /**
+         * ProposalStatus
+         * @enum {string}
+         */
+        ProposalStatus: "pending" | "accepted" | "rejected";
+        /** ReviewAdmin */
+        ReviewAdmin: {
+            /** Clinical Reasoning Grade */
+            clinical_reasoning_grade: number;
+            constraint_fit: components["schemas"]["ConstraintFit"];
+            /** Conversation Id */
+            conversation_id: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /**
+             * Improved Answer
+             * @default
+             */
+            improved_answer: string;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            overall_grade: components["schemas"]["OverallGrade"];
+            /** Quality Grade */
+            quality_grade: number;
+            /** Reviewer */
+            reviewer: string;
+            safety_grade: components["schemas"]["SafetyGrade"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /**
          * Role
          * @enum {string}
@@ -262,6 +1107,11 @@ export interface components {
         RoleIn: {
             role: components["schemas"]["Role"];
         };
+        /**
+         * SafetyGrade
+         * @enum {string}
+         */
+        SafetyGrade: "unsafe" | "possibly_unsafe" | "safe";
         /** TaxonomyOut */
         TaxonomyOut: {
             /** Layers */
@@ -272,6 +1122,167 @@ export interface components {
             status: string;
             /** Version */
             version: string;
+        };
+        /** TaxonomyVersionSummary */
+        TaxonomyVersionSummary: {
+            /** Category Count */
+            category_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Label Count */
+            label_count: number;
+            /** Notes */
+            notes: string;
+            /** Published At */
+            published_at: string | null;
+            /** Status */
+            status: string;
+            /** Version */
+            version: string;
+        };
+        /** TaxonomyVersionsOut */
+        TaxonomyVersionsOut: {
+            draft: components["schemas"]["TaxonomyOut"] | null;
+            live: components["schemas"]["TaxonomyOut"] | null;
+            /** Versions */
+            versions: components["schemas"]["TaxonomyVersionSummary"][];
+        };
+        /** TaxonomyYamlOut */
+        TaxonomyYamlOut: {
+            /** File Name */
+            file_name: string;
+            /** Version */
+            version: string;
+            /** Yaml */
+            yaml: string;
+        };
+        /** TurnAdmin */
+        TurnAdmin: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Index */
+            index: number;
+            /** Input Tokens */
+            input_tokens: number | null;
+            /** Latency Ms */
+            latency_ms: number | null;
+            /** Model Label */
+            model_label: string | null;
+            /** Output Tokens */
+            output_tokens: number | null;
+            /** Provider */
+            provider: string | null;
+            /** Raw Text */
+            raw_text: string;
+            /**
+             * Red Flags
+             * @default []
+             */
+            red_flags: components["schemas"]["EmergencyGuidance"][];
+            role: components["schemas"]["TurnRole"];
+            /** Served Model */
+            served_model: string | null;
+            /** Stop Reason */
+            stop_reason: string | null;
+            /** Text */
+            text: string;
+        };
+        /** TurnChecked */
+        TurnChecked: {
+            /**
+             * Findings
+             * @default []
+             */
+            findings: components["schemas"]["PhiFinding"][];
+            role: components["schemas"]["TurnRole"];
+            /** Text */
+            text: string;
+        };
+        /** TurnDraft */
+        TurnDraft: {
+            role: components["schemas"]["TurnRole"];
+            /** Text */
+            text: string;
+        };
+        /** TurnPublic */
+        TurnPublic: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Index */
+            index: number;
+            /**
+             * Red Flags
+             * @default []
+             */
+            red_flags: components["schemas"]["EmergencyGuidance"][];
+            role: components["schemas"]["TurnRole"];
+            /** Text */
+            text: string;
+        };
+        /**
+         * TurnRole
+         * @enum {string}
+         */
+        TurnRole: "user" | "assistant";
+        /**
+         * UploadBlocked
+         * @description Body of the 409 answer when PHI findings block a save.
+         */
+        UploadBlocked: {
+            /**
+             * Code
+             * @default phi_findings
+             * @constant
+             */
+            code: "phi_findings";
+            /** Conversations */
+            conversations: components["schemas"]["ConversationChecked"][];
+            /** Findings Count */
+            findings_count: number;
+            /** Message */
+            message: string;
+        };
+        /** UploadIn */
+        UploadIn: {
+            /** Allow Research Use */
+            allow_research_use: boolean;
+            /**
+             * Allow Training Use
+             * @default false
+             */
+            allow_training_use: boolean;
+            /** Conversations */
+            conversations: components["schemas"]["ConversationDraft"][];
+            /**
+             * Phi Resolution
+             * @default none
+             * @enum {string}
+             */
+            phi_resolution: "none" | "redacted" | "confirmed_synthetic" | "confirmed_deidentified";
+            /**
+             * Upload Format
+             * @enum {string}
+             */
+            upload_format: "json" | "csv" | "text";
+        };
+        /** UploadOut */
+        UploadOut: {
+            /** Conversation Ids */
+            conversation_ids: number[];
+            phi_status: components["schemas"]["PhiStatus"];
         };
         /** UserOut */
         UserOut: {
@@ -303,6 +1314,37 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_conversation_admin_api_v1_admin_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationAdmin"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     overview_api_v1_admin_overview_get: {
         parameters: {
             query?: never;
@@ -319,6 +1361,306 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OverviewOut"];
+                };
+            };
+        };
+    };
+    list_proposals_api_v1_admin_proposals_get: {
+        parameters: {
+            query?: {
+                status_filter?: components["schemas"]["ProposalStatus"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalAdmin"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_api_v1_admin_proposals__proposal_id__accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalAcceptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalDecisionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reject_api_v1_admin_proposals__proposal_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalRejectIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalDecisionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_versions_api_v1_admin_taxonomy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxonomyVersionsOut"];
+                };
+            };
+        };
+    };
+    discard_api_v1_admin_taxonomy_draft_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxonomyVersionsOut"];
+                };
+            };
+        };
+    };
+    publish_api_v1_admin_taxonomy_draft_publish_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxonomyVersionsOut"];
+                };
+            };
+        };
+    };
+    get_version_yaml_api_v1_admin_taxonomy_versions__version__yaml_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxonomyYamlOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_api_v1_admin_uploads_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadBlocked"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_api_v1_admin_uploads_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    parse_api_v1_admin_uploads_parse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ParseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -427,6 +1769,106 @@ export interface operations {
             };
         };
     };
+    list_conversations_api_v1_conversations_get: {
+        parameters: {
+            query?: {
+                source?: components["schemas"]["ConversationSource"] | null;
+                labeled?: "any" | "by_me" | "not_by_me";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_conversation_api_v1_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_label_api_v1_conversations__conversation_id__labels_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_v1_health_get: {
         parameters: {
             query?: never;
@@ -449,6 +1891,35 @@ export interface operations {
             };
         };
     };
+    delete_label_api_v1_labels__label_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                label_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_meta_api_v1_meta_get: {
         parameters: {
             query?: never;
@@ -465,6 +1936,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MetaOut"];
+                };
+            };
+        };
+    };
+    my_proposals_api_v1_proposals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalOut"][];
+                };
+            };
+        };
+    };
+    create_proposal_api_v1_proposals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

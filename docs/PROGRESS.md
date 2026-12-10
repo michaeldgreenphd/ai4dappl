@@ -17,15 +17,26 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 - Checks: ESLint, type check, the token check, the scan for keys and PHI patterns, and the production build guard for open login.
 - Stand-in pages for `/review` and `/chat` until M3 and M4.
 
+### M2. Upload and labeling
+- Upload page in three steps: paste or choose a transcript (pasted text, JSON, CSV); check the preview that the backend parsed, with editable titles, speakers and text; resolve the PHI check and save. The findings of the PHI check are marked in the preview. The uploader redacts them or confirms that the text is synthetic or de-identified. A save that the backend blocks (409) shows the backend's findings.
+- Conversation list with filters (all, not labeled by you, labeled by you; source).
+- Labeling view: the conversation on the left, the taxonomy on the right grouped by layer. A label points to the whole conversation, to one turn or to two turns. A two-sided category shows its directions, and the backend's message appears when a direction is missing.
+- Taxonomy reference page with the reader's own proposals, and the form for proposing a category.
+- Admin taxonomy page: the proposal queue (accept with an optional new name and note, or reject), the draft version (publish or discard), and the list of versions with a download of each version as a seed file.
+- The overview links its counts to the conversations and the proposals.
+
 ## Tested
 
-15 component and script tests pass (`npm test`): the login form (fields, one button, role picker below the button, default role, chosen role, backend error message), the production build guard, the token check and the scan.
+23 component and script tests pass (`npm test`): the login form (fields, one button, role picker below the button, default role, chosen role, backend error message); the labeling view (conversation and taxonomy by layer, labels listed and marked on their turns, no model name in the page, a label on two turns with a direction, the backend's message when the direction is missing, a label on the whole conversation, at most two selected turns, removing a label); the production build guard, the token check and the scan.
 
-Checked by hand in a browser against the backend with the seed data: login, the overview, the role switch, sign out, and the redirects for a signed-out user and for a clinician who opens `/admin`.
+Checked in a browser with Playwright scripts against the backend with the seed data, with no console errors apart from the expected 401, 409 and 422 responses:
+- M1: login, the overview, the role switch, sign out, and the redirects for a signed-out user and for a clinician who opens `/admin`.
+- M2: an upload of two synthetic conversations with a phone number and an email address (both marked, the save blocked, redaction, save); labels on two turns with and without a direction; the conversation list filter; a proposal sent by a clinician, accepted and published by an admin, and the download of the new version. The page source of the labeling view did not contain the chatbot name that the upload gave.
+
+These browser checks were scripts run by hand. The Playwright test in `e2e/` comes with M5.
 
 ## Left
 
-- M2: upload with preview and PHI resolution, conversation list, labeling view, category proposals, taxonomy page.
 - M3: consent screen, chat page, models page.
 - M4: review queue, grading form, agreement table.
 - M5: results page, export page, the end-to-end test.

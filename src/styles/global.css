@@ -121,6 +121,11 @@ code,
   margin-top: var(--space-6);
 }
 
+/* A further section of a page, set apart from the one above. */
+.section {
+  margin-top: var(--space-7);
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

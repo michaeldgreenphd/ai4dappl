@@ -47,3 +47,20 @@ See `docs/DESIGN.md`. The font files are bundled, so no page calls a font servic
 ## F11. Review and chat have short stand-in pages until their milestones
 
 After login a clinician lands on `/review` and a tester on `/chat`. Until M3 and M4 build these pages, each shows its heading and one line that names the milestone. Reason: a login that ends on a missing page would look like a defect.
+
+## F12. The taxonomy has a reference page and a separate admin page
+
+`/taxonomy` shows the live version to admins and clinicians and lists the reader's own proposals. `/admin/taxonomy` holds the proposal queue, the draft version and the list of versions. The plan had one admin page for both. Reason: a clinician needs the definitions while labeling and cannot open `/admin`, and a page that answers "what does each category mean?" and "which proposals need a decision?" does two jobs.
+
+## F13. The selected turns decide whether a label is for a turn or for the conversation
+
+The labeling view sends `level: "turn"` when one or two turns are selected and `level: "conversation"` when none is. There is no separate control for the level. A third selection replaces the oldest one, because a label points to at most two turns. The backend checks the level and the turns in every case.
+
+## F14. The labeling view does not check the direction itself
+
+A two-sided category shows its directions, but the form does not block a label without one. It sends the label and shows the backend's message. Reason: the backend owns the rule (AGENTS.md, hard rule 7), and one message in one place cannot drift. The form does check that a severity is chosen, because the severity is a required field of the request and not a taxonomy rule.
+
+## F15. The upload page keeps the uploader's edits in the browser until the save
+
+The preview is editable (title, speaker, text, leaving a conversation out). After an edit the page asks the backend to check again before it shows a result of the PHI check. The save route checks the text again whatever the page did.
+

@@ -34,8 +34,9 @@ src/
   app/
     login/              the login page
     (app)/              every signed-in page, inside the app shell
-      admin/            overview, upload, taxonomy, models, results, export
+      admin/            overview, upload, proposal queue, models, results, export
       conversations/    conversation list and the labeling view
+      taxonomy/         the category reference and the proposal form
       review/           review queue and the grading form
       chat/             consent screen and the chat page
     api/[...path]/      proxy: forwards /api/* to the backend, cookies included

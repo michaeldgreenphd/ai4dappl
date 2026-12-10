@@ -24,8 +24,18 @@ export function homeFor(role: Role): string {
 /* `about` is the one-line description shown on the admin overview. */
 export type NavItem = { href: string; label: string; about?: string };
 
-const ADMIN_NAV: NavItem[] = [{ href: "/admin", label: "Overview" }];
-const CLINICIAN_NAV: NavItem[] = [{ href: "/review", label: "Review" }];
+const ADMIN_NAV: NavItem[] = [
+  { href: "/admin", label: "Overview" },
+  { href: "/admin/upload", label: "Upload", about: "Add conversations from a transcript." },
+  { href: "/conversations", label: "Conversations", about: "Label conversations." },
+  { href: "/review", label: "Review", about: "Grade conversations without seeing the model." },
+  { href: "/admin/taxonomy", label: "Taxonomy", about: "Decide on proposals and versions." },
+];
+const CLINICIAN_NAV: NavItem[] = [
+  { href: "/review", label: "Review" },
+  { href: "/conversations", label: "Conversations" },
+  { href: "/taxonomy", label: "Taxonomy" },
+];
 const TESTER_NAV: NavItem[] = [{ href: "/chat", label: "Chat" }];
 
 export function navFor(role: Role): NavItem[] {

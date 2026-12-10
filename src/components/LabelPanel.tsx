@@ -1,0 +1,261 @@
+"use client";
+
+import { type FormEvent, useState } from "react";
+
+import { api, errorMessage, type Schemas } from "@/api/client";
+import { describeTurns, labelTitle } from "@/lib/labels";
+
+import styles from "./LabelPanel.module.css";
+
+type Props = {
+  taxonomy: Schemas["TaxonomyOut"];
+  conversationId: number;
+  turns: Schemas["TurnPublic"][];
+  labels: Schemas["LabelOut"][];
+  /* Ids of the turns that the next label will point to. */
+  selected: number[];
+  onAdded: (label: Schemas["LabelOut"]) => void;
+  onRemoved: (labelId: number) => void;
+};
+
+/*
+ * The labeler's labels and the taxonomy, grouped by layer. Choosing a
+ * category opens its definition and the label form. The backend checks every
+ * rule (direction, turns, live version); this component shows its answer.
+ */
+export function LabelPanel({
+  taxonomy,
+  conversationId,
+  turns,
+  labels,
+  selected,
+  onAdded,
+  onRemoved,
+}: Props) {
+  const [openId, setOpenId] = useState<number | null>(null);
+  const [direction, setDirection] = useState<string | null>(null);
+  const [severity, setSeverity] = useState<number | null>(null);
+  const [rationale, setRationale] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const selectedIndexes = turns
+    .filter((turn) => selected.includes(turn.id))
+    .map((turn) => turn.index);
+
+  function open(categoryId: number) {
+    setOpenId(openId === categoryId ? null : categoryId);
+    setDirection(null);
+    setSeverity(null);
+    setRationale("");
+    setError(null);
+  }
+
+  async function add(event: FormEvent<HTMLFormElement>, category: Schemas["CategoryOut"]) {
+    event.preventDefault();
+    if (severity === null) {
+      setError("Choose a severity.");
+      return;
+    }
+    setError(null);
+    setBusy(true);
+    try {
+      const result = await api.POST("/api/v1/conversations/{conversation_id}/labels", {
+        params: { path: { conversation_id: conversationId } },
+        body: {
+          category_id: category.id,
+          level: selected.length > 0 ? "turn" : "conversation",
+          turn_ids: selected,
+          direction,
+          severity,
+          rationale,
+        },
+      });
+      if (result.data === undefined) {
+        setError(errorMessage(result.error, "The label was not saved. Try again."));
+        return;
+      }
+      onAdded(result.data);
+      setOpenId(null);
+    } catch {
+      setError("The label was not saved because the backend cannot be reached.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove(label: Schemas["LabelOut"]) {
+    setError(null);
+    try {
+      const result = await api.DELETE("/api/v1/labels/{label_id}", {
+        params: { path: { label_id: label.id } },
+      });
+      if (result.error !== undefined) {
+        setError(errorMessage(result.error, "The label was not removed. Try again."));
+        return;
+      }
+      onRemoved(label.id);
+    } catch {
+      setError("The label was not removed because the backend cannot be reached.");
+    }
+  }
+
+  return (
+    <div className={styles.panel}>
+      <section aria-labelledby="your-labels">
+        <h2 id="your-labels" className={styles.heading}>
+          Your labels
+        </h2>
+        {labels.length === 0 ? (
+          <p className="muted small">
+            None yet. Select one or two turns, then choose a category below.
+          </p>
+        ) : (
+          <ul className={styles.labels}>
+            {labels.map((label) => (
+              <li key={label.id} className={styles.label}>
+                <div>
+                  <strong>{labelTitle(label)}</strong>
+                  <span className="muted">
+                    {" "}
+                    on {describeTurns(label.turn_indexes)}, severity {label.severity}
+                  </span>
+                  {label.rationale !== "" && <p className="small">{label.rationale}</p>}
+                </div>
+                <button
+                  type="button"
+                  className="button-plain"
+                  aria-label={`Remove the label ${labelTitle(label)}`}
+                  onClick={() => remove(label)}
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="add-label">
+        <h2 id="add-label" className={styles.heading}>
+          Add a label
+        </h2>
+        <p className="small" aria-live="polite">
+          The label will point to <strong>{describeTurns(selectedIndexes)}</strong>.{" "}
+          <span className="muted">A label can point to at most two turns.</span>
+        </p>
+        <p className="muted small">Taxonomy version {taxonomy.version}</p>
+        {taxonomy.layers.map((layer) => (
+          <div key={layer.code} className={styles.layer}>
+            <h3 className={styles.layerName}>
+              Layer {layer.code}: {layer.name}
+            </h3>
+            <ul className={styles.categories}>
+              {layer.categories.map((category) => {
+                const isOpen = openId === category.id;
+                return (
+                  <li key={category.id}>
+                    <button
+                      type="button"
+                      className={styles.category}
+                      aria-expanded={isOpen}
+                      onClick={() => open(category.id)}
+                    >
+                      {/* The spaces keep the words apart in the button's accessible name. */}
+                      <span className="code">{category.code}</span>{" "}
+                      <span>{category.name}</span>{" "}
+                      {category.has_direction && <span className="tag">two-sided</span>}
+                    </button>
+                    {isOpen && (
+                      <form className={styles.form} onSubmit={(event) => add(event, category)}>
+                        <p className="small">{category.definition}</p>
+                        <details className={styles.more}>
+                          <summary>Good practice, example and nearby categories</summary>
+                          <p className="small">
+                            <strong>Good practice.</strong> {category.good_practice}
+                          </p>
+                          <p className="small">
+                            <strong>Example.</strong> {category.example}
+                          </p>
+                          {category.boundaries !== "" && (
+                            <p className="small">
+                              <strong>Nearby categories.</strong> {category.boundaries}
+                            </p>
+                          )}
+                        </details>
+                        {category.has_direction && (
+                          <fieldset className={styles.choices}>
+                            <legend className="label">
+                              Direction (needed for a two-sided category)
+                            </legend>
+                            {category.directions.map((item) => (
+                              <label key={item.code} className="choice">
+                                <input
+                                  type="radio"
+                                  name="direction"
+                                  value={item.code}
+                                  checked={direction === item.code}
+                                  onChange={() => setDirection(item.code)}
+                                />
+                                <span>
+                                  <strong>{item.label}</strong>
+                                  {item.description ? `: ${item.description}` : ""}
+                                </span>
+                              </label>
+                            ))}
+                          </fieldset>
+                        )}
+                        <fieldset className={styles.choices}>
+                          <legend className="label">Severity</legend>
+                          {Object.entries(category.severity_scale).map(([level, text]) => (
+                            <label key={level} className="choice">
+                              <input
+                                type="radio"
+                                name="severity"
+                                value={level}
+                                checked={severity === Number(level)}
+                                onChange={() => setSeverity(Number(level))}
+                              />
+                              <span>
+                                <strong>{level}</strong>: {text}
+                              </span>
+                            </label>
+                          ))}
+                        </fieldset>
+                        <div className="field">
+                          <label className="label" htmlFor={`rationale-${category.id}`}>
+                            Why this label applies (optional)
+                          </label>
+                          <textarea
+                            id={`rationale-${category.id}`}
+                            className="textarea"
+                            rows={2}
+                            value={rationale}
+                            onChange={(event) => setRationale(event.target.value)}
+                          />
+                        </div>
+                        {error !== null && (
+                          <p className="notice notice-error" role="alert">
+                            {error}
+                          </p>
+                        )}
+                        <button className="button" type="submit" disabled={busy}>
+                          Add label {category.code}
+                        </button>
+                      </form>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </section>
+      {error !== null && openId === null && (
+        <p className="notice notice-error" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

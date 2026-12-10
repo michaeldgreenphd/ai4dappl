@@ -60,6 +60,8 @@ export default async function AdminOverviewPage() {
         "uploaded conversation has no labels yet",
         "uploaded conversations have no labels yet",
       ),
+      href: "/conversations?source=uploaded",
+      action: "Open the conversations",
     },
     {
       count: data.pending_proposals,
@@ -68,6 +70,8 @@ export default async function AdminOverviewPage() {
         "category proposal is waiting for a decision",
         "category proposals are waiting for a decision",
       ),
+      href: "/admin/taxonomy",
+      action: "Open the proposals",
     },
   ];
   const sections = navFor("admin").filter((item) => item.href !== "/admin");
