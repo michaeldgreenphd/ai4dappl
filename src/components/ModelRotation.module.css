@@ -1,16 +1,13 @@
-.number {
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
 .model {
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-strong);
 }
 
+/* The provider and the model name, as metadata under the name. */
 .detail {
   display: block;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
   font-weight: var(--weight-regular);
 }
 
@@ -21,12 +18,11 @@
 }
 
 .weightInput {
-  width: calc(var(--space-8) + var(--space-5));
+  width: calc(var(--space-12) + var(--space-8));
 }
 
 .status {
-  max-width: var(--width-form);
-  font-size: var(--text-sm);
+  min-width: calc(4 * var(--space-12));
 }
 
 .action {

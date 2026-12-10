@@ -9,7 +9,7 @@ export function LoginScreen({ openLogin }: { openLogin: boolean }) {
     <>
       {openLogin && <OpenLoginBanner />}
       <main className={styles.page}>
-        <h1 className={styles.name}>AI for People</h1>
+        <h1>AI for People</h1>
         <p className={styles.purpose}>
           A research tool for studying how AI chatbots answer health questions.
         </p>

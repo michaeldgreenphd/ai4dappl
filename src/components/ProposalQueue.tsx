@@ -38,9 +38,12 @@ export function ProposalQueue({
   const [names, setNames] = useState<Record<number, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /* The action that waits for a second click, because it cannot be undone. */
+  const [confirming, setConfirming] = useState<"publish" | "discard" | null>(null);
 
   async function act(action: () => Promise<{ error?: unknown }>, failure: string) {
     setError(null);
+    setConfirming(null);
     setBusy(true);
     try {
       const result = await action();
@@ -148,9 +151,7 @@ export function ProposalQueue({
                     id={`name-${proposal.id}`}
                     className="input"
                     value={names[proposal.id] ?? proposal.name}
-                    onChange={(event) =>
-                      setNames({ ...names, [proposal.id]: event.target.value })
-                    }
+                    onChange={(event) => setNames({ ...names, [proposal.id]: event.target.value })}
                   />
                 </div>
                 <div className="field">
@@ -161,9 +162,7 @@ export function ProposalQueue({
                     id={`note-${proposal.id}`}
                     className="input"
                     value={notes[proposal.id] ?? ""}
-                    onChange={(event) =>
-                      setNotes({ ...notes, [proposal.id]: event.target.value })
-                    }
+                    onChange={(event) => setNotes({ ...notes, [proposal.id]: event.target.value })}
                   />
                 </div>
               </div>
@@ -199,25 +198,82 @@ export function ProposalQueue({
           </p>
         ) : (
           <>
-            <p>
+            <p className="reading">
               Draft version {versions.draft.version} adds {added.length}{" "}
-              {plural(added.length, "category", "categories")} to version{" "}
-              {versions.live?.version}: {added.join("; ")}. Labelers keep using version{" "}
-              {versions.live?.version} until you publish the draft.
+              {plural(added.length, "category", "categories")} to version {versions.live?.version}:{" "}
+              {added.join("; ")}. Labelers keep using version {versions.live?.version} until you
+              publish the draft.
             </p>
-            <p className="row">
-              <button type="button" className="button" disabled={busy} onClick={publish}>
-                Publish version {versions.draft.version}
-              </button>
-              <button
-                type="button"
-                className="button button-secondary"
-                disabled={busy}
-                onClick={discard}
-              >
-                Discard the draft
-              </button>
-            </p>
+            {confirming === null && (
+              <>
+                <p>
+                  <button
+                    type="button"
+                    className="button"
+                    disabled={busy}
+                    onClick={() => setConfirming("publish")}
+                  >
+                    Publish version {versions.draft.version}
+                  </button>
+                </p>
+                <p>
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    disabled={busy}
+                    onClick={() => setConfirming("discard")}
+                  >
+                    Discard the draft
+                  </button>
+                </p>
+              </>
+            )}
+            {confirming === "publish" && (
+              <div className={`notice ${styles.confirm}`} role="group" aria-label="Confirm">
+                <p>
+                  <strong>Publish version {versions.draft.version}?</strong> It becomes the live
+                  version, and new labels use it. A published version cannot be changed.
+                </p>
+                <p className="row">
+                  <button type="button" className="button" disabled={busy} onClick={publish}>
+                    Publish version {versions.draft.version} now
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={() => setConfirming(null)}
+                  >
+                    Do not publish
+                  </button>
+                </p>
+              </div>
+            )}
+            {confirming === "discard" && (
+              <div className={`notice ${styles.confirm}`} role="group" aria-label="Confirm">
+                <p>
+                  <strong>Discard draft version {versions.draft.version}?</strong> The draft and the{" "}
+                  {added.length} {plural(added.length, "category", "categories")} that it adds are
+                  removed. The live version stays as it is.
+                </p>
+                <p className="row">
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    disabled={busy}
+                    onClick={discard}
+                  >
+                    Discard the draft now
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={() => setConfirming(null)}
+                  >
+                    Keep the draft
+                  </button>
+                </p>
+              </div>
+            )}
           </>
         )}
       </section>

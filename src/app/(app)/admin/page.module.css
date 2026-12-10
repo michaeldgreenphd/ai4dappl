@@ -1,9 +1,13 @@
+/*
+ * The list of work that waits: each count sits in one column, so that the
+ * counts can be compared, and the sentence next to it says what is counted.
+ */
 .attention {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   column-gap: var(--space-4);
-  max-width: var(--width-measure);
-  border-top: var(--border-strong);
+  max-width: var(--width-reading);
+  border-top: var(--border-control);
 }
 
 .attention li {
@@ -16,14 +20,14 @@
 }
 
 .count {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-strong);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
+/* Nothing waits here. The row stays, so that a zero is seen as a zero. */
 .none {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .none .count {
@@ -31,24 +35,31 @@
 }
 
 .context {
-  max-width: var(--width-measure);
+  max-width: var(--width-reading);
   margin-top: var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
 }
 
 .sections {
-  margin-top: var(--space-7);
+  margin-top: var(--space-12);
 }
 
 .sectionsHeading {
-  font-size: var(--text-md);
+  font-size: var(--text-subheading);
+  line-height: var(--leading-subheading);
 }
 
 .sectionList {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
+  max-width: var(--width-reading);
+  margin-top: var(--space-2);
+}
+
+/* The link of a row is a target of full height. */
+.sectionList a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
 }

@@ -51,8 +51,11 @@ export function AccountMenu({ user }: { user: Schemas["UserOut"] }) {
   return (
     <details className={styles.account}>
       <summary className={styles.summary}>
-        <span className={styles.name}>{user.username}</span>
-        <span className={styles.role}>{roleLabel(user.role)}</span>
+        <span className={styles.who}>
+          <span className="visually-hidden">Account: </span>
+          <span className={styles.name}>{user.username}</span>
+          <span className={styles.role}>{roleLabel(user.role)}</span>
+        </span>
       </summary>
       <div className={styles.panel}>
         <div className="field">

@@ -6,33 +6,18 @@
 
 .submit {
   margin-top: var(--space-2);
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-3);
-  font-size: var(--text-md);
 }
 
+/* The role picker of open login: three radio buttons in one row. */
 .roles {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
+  gap: 0 var(--space-6);
 }
 
 .rolesLegend {
   float: left;
-  margin-right: var(--space-4);
-}
-
-.role {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  cursor: pointer;
-}
-
-.role input {
-  margin: 0;
-  accent-color: var(--color-accent);
+  margin-right: var(--space-6);
+  color: var(--color-text-secondary);
 }

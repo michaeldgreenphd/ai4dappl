@@ -1,15 +1,8 @@
-.name {
-  font-weight: var(--weight-regular);
-  font-variant-numeric: tabular-nums;
-}
-
 .note {
-  max-width: var(--width-measure);
-  margin-top: var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  max-width: var(--width-reading);
+  color: var(--color-text-secondary);
 }
 
 .text {
-  max-width: var(--width-measure);
+  max-width: var(--width-reading);
 }

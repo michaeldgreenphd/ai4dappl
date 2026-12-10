@@ -7,15 +7,32 @@ import { percent, plural } from "@/lib/format";
 import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ModelRotation.module.css";
+import { TableScroll } from "./TableScroll";
 
 type Model = Schemas["ModelConfigOut"];
 type Provider = Schemas["Provider"];
 
 const PROVIDERS: { value: Provider; label: string; modelHint: string }[] = [
-  { value: "mock", label: "Mock (canned test answers)", modelHint: "careful or brief" },
-  { value: "anthropic", label: "Anthropic", modelHint: "The model ID from the provider" },
-  { value: "openai", label: "OpenAI", modelHint: "The model ID from the provider" },
-  { value: "google", label: "Google", modelHint: "The model ID from the provider" },
+  {
+    value: "mock",
+    label: "Mock (canned test answers)",
+    modelHint: "careful or brief",
+  },
+  {
+    value: "anthropic",
+    label: "Anthropic",
+    modelHint: "The model ID from the provider",
+  },
+  {
+    value: "openai",
+    label: "OpenAI",
+    modelHint: "The model ID from the provider",
+  },
+  {
+    value: "google",
+    label: "Google",
+    modelHint: "The model ID from the provider",
+  },
   {
     value: "openai_compatible",
     label: "OpenAI-compatible (Ollama, vLLM, OpenRouter)",
@@ -102,90 +119,94 @@ export function ModelRotation({ models }: { models: Model[] }) {
           {error}
         </p>
       )}
-      <table className="table">
-        <caption className="visually-hidden">Models in the rotation</caption>
-        <thead>
-          <tr>
-            <th scope="col">Model</th>
-            <th scope="col" className={styles.number}>
-              Share of new conversations
-            </th>
-            <th scope="col">Weight</th>
-            <th scope="col">Status</th>
-            <th scope="col" className={styles.number}>
-              Conversations so far
-            </th>
-            <th scope="col">
-              <span className="visually-hidden">Switch on or off</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {models.map((model) => {
-            const draft = weights[model.id];
-            const changed = draft !== undefined && draft.trim() !== "" && Number(draft) !== model.weight;
-            return (
-              <tr key={model.id}>
-                <th scope="row" className={styles.model}>
-                  {model.label}
-                  <span className={styles.detail}>
-                    {providerLabel(model.provider)}, {model.model_name}
-                  </span>
-                </th>
-                <td className={styles.number}>{percent(model.share)}</td>
-                <td>
-                  <form className={styles.weight} onSubmit={(event) => saveWeight(event, model)}>
-                    <label className="visually-hidden" htmlFor={`weight-${model.id}`}>
-                      Weight of {model.label}
-                    </label>
-                    <input
-                      id={`weight-${model.id}`}
-                      className={`input ${styles.weightInput}`}
-                      inputMode="decimal"
-                      value={draft ?? String(model.weight)}
-                      onChange={(event) =>
-                        setWeights((current) => ({ ...current, [model.id]: event.target.value }))
+      <TableScroll label="Models in the rotation" wide>
+        <table className="table table-medium">
+          <caption>
+            {models.length} {plural(models.length, "model", "models")}, {drawn.length} in the draw.
+            A share is the weight of a model divided by the sum of the weights of the models in the
+            draw. A conversation that has started keeps its model.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Status</th>
+              <th scope="col">Weight</th>
+              <th scope="col" className="num">
+                Share of new conversations
+              </th>
+              <th scope="col" className="num">
+                Conversations so far
+              </th>
+              <th scope="col">
+                <span className="visually-hidden">Switch on or off</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {models.map((model) => {
+              const draft = weights[model.id];
+              const changed =
+                draft !== undefined && draft.trim() !== "" && Number(draft) !== model.weight;
+              return (
+                <tr key={model.id}>
+                  <th scope="row" className={styles.model}>
+                    {model.label}
+                    <span className={styles.detail}>
+                      {providerLabel(model.provider)}, {model.model_name}
+                    </span>
+                  </th>
+                  <td className={styles.status}>{status(model)}</td>
+                  <td>
+                    <form className={styles.weight} onSubmit={(event) => saveWeight(event, model)}>
+                      <label className="visually-hidden" htmlFor={`weight-${model.id}`}>
+                        Weight of {model.label}
+                      </label>
+                      <input
+                        id={`weight-${model.id}`}
+                        className={`input ${styles.weightInput}`}
+                        inputMode="decimal"
+                        value={draft ?? String(model.weight)}
+                        onChange={(event) =>
+                          setWeights((current) => ({
+                            ...current,
+                            [model.id]: event.target.value,
+                          }))
+                        }
+                      />
+                      {changed && (
+                        <button className="button button-secondary" type="submit" disabled={busy}>
+                          Save
+                        </button>
+                      )}
+                    </form>
+                  </td>
+                  <td className="num">{percent(model.share)}</td>
+                  <td className="num">{model.conversation_count}</td>
+                  <td className={styles.action}>
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      disabled={busy}
+                      onClick={() =>
+                        change(
+                          model,
+                          { is_active: !model.is_active },
+                          model.is_active
+                            ? `${model.label} was not switched off.`
+                            : `${model.label} was not switched on.`,
+                        )
                       }
-                    />
-                    {changed && (
-                      <button className="button button-secondary" type="submit" disabled={busy}>
-                        Save
-                      </button>
-                    )}
-                  </form>
-                </td>
-                <td className={styles.status}>{status(model)}</td>
-                <td className={styles.number}>{model.conversation_count}</td>
-                <td className={styles.action}>
-                  <button
-                    type="button"
-                    className="button button-secondary"
-                    disabled={busy}
-                    onClick={() =>
-                      change(
-                        model,
-                        { is_active: !model.is_active },
-                        model.is_active
-                          ? `${model.label} was not switched off.`
-                          : `${model.label} was not switched on.`,
-                      )
-                    }
-                  >
-                    {model.is_active ? "Switch off" : "Switch on"}
-                    <span className="visually-hidden"> {model.label}</span>
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className="muted small">
-        {drawn.length} of {models.length} {plural(models.length, "model", "models")}{" "}
-        {plural(drawn.length, "is", "are")} in the draw. A share is the weight of a model divided
-        by the sum of the weights of the models in the draw. A conversation that has started keeps
-        its model.
-      </p>
+                    >
+                      {model.is_active ? "Switch off" : "Switch on"}
+                      <span className="visually-hidden"> {model.label}</span>
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </TableScroll>
     </div>
   );
 }
@@ -251,7 +272,7 @@ export function AddModelForm() {
         </label>
         <select
           id="model-provider"
-          className="input"
+          className="select"
           value={provider}
           onChange={(event) => setProvider(event.target.value as Provider)}
         >
@@ -363,8 +384,8 @@ export function AddModelForm() {
         </p>
       )}
       {added !== null && (
-        <p className="notice" role="status">
-          {added} was added.
+        <p className="notice notice-success" role="status">
+          <span className="notice-title">Added.</span> {added} was added.
         </p>
       )}
       <div>

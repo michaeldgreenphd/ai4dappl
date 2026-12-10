@@ -54,7 +54,7 @@ export function Transcript({ turns, labels = [], selected = [], onToggle }: Prop
             </div>
             {turn.red_flags?.map((flag) => (
               <p key={flag.rule_id} className={styles.flag}>
-                <span className="tag tag-warning">Red-flag check</span> {flag.label}
+                <span className="tag tag-red-flag">Red-flag check</span> {flag.label}
               </p>
             ))}
             <p className={styles.text}>{turn.text}</p>

@@ -1,9 +1,28 @@
 .header {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-8);
 }
 
 .lead {
-  max-width: var(--width-measure);
+  max-width: var(--width-reading);
   margin-top: var(--space-2);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
+}
+
+/* The record that the page is about, inside the lead. */
+.lead strong {
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+/* Each link stands on its own, so it is a target of full height. */
+.actions a,
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
 }

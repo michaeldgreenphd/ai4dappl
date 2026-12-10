@@ -34,12 +34,7 @@ export function DownloadYaml({ version }: { version: string }) {
       <button type="button" className="button-plain" onClick={download}>
         Download v{version}.yaml
       </button>
-      {error !== null && (
-        <span role="alert" className="small">
-          {" "}
-          {error}
-        </span>
-      )}
+      {error !== null && <span role="alert"> Not downloaded. {error}</span>}
     </>
   );
 }

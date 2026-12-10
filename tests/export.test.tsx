@@ -216,7 +216,7 @@ describe("export page", () => {
     });
     render(await ExportPage({}));
     expect(screen.getByText(/This is switched off/)).toBeInTheDocument();
-    expect(screen.getByText("No export has been created yet.")).toBeInTheDocument();
+    expect(screen.getByText(/No export has been created yet/)).toBeInTheDocument();
 
     serverGet.mockResolvedValue({
       data: { jobs: [], api_token_configured: true },

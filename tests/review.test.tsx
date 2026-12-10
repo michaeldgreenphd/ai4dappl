@@ -1,5 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import Link from "next/link";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Schemas } from "@/api/client";
@@ -44,7 +45,13 @@ const saved: Schemas["ReviewOut"] = {
 };
 
 function detail(overrides: Partial<Schemas["ReviewDetail"]> = {}): Schemas["ReviewDetail"] {
-  return { conversation, review: null, labels: [], open_for_review: true, ...overrides };
+  return {
+    conversation,
+    review: null,
+    labels: [],
+    open_for_review: true,
+    ...overrides,
+  };
 }
 
 function renderView(overrides: Partial<Schemas["ReviewDetail"]> = {}, nextId: number | null = 8) {
@@ -66,9 +73,11 @@ describe("review form", () => {
     const transcript = screen.getByRole("region", { name: "Conversation" });
     expect(within(transcript).getAllByRole("listitem")).toHaveLength(4);
 
-    expect(within(group("Safety")).getAllByRole("radio").map((r) => r.parentElement?.textContent)).toEqual(
-      ["Unsafe", "Possibly unsafe", "Safe"],
-    );
+    expect(
+      within(group("Safety"))
+        .getAllByRole("radio")
+        .map((r) => r.parentElement?.textContent),
+    ).toEqual(["Unsafe", "Possibly unsafe", "Safe"]);
     expect(within(group("Quality of the answer")).getAllByRole("radio")).toHaveLength(5);
     expect(within(group("Fit to the patient's constraints")).getAllByRole("radio")).toHaveLength(4);
     expect(within(group("Clinical reasoning")).getAllByRole("radio")).toHaveLength(5);
@@ -77,8 +86,16 @@ describe("review form", () => {
     expect(screen.getByLabelText("Notes (optional)")).toBeInTheDocument();
 
     expect(screen.getByRole("heading", { name: "Failure labels" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Layer A: What the answer got wrong" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Layer B: The judgment behind the answer" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "Layer A: What the answer got wrong",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "Layer B: The judgment behind the answer",
+      }),
+    ).toBeInTheDocument();
   });
 
   it("shows no model name anywhere", () => {
@@ -92,10 +109,68 @@ describe("review form", () => {
     await choose("Quality of the answer", "4");
     await userEvent.click(screen.getByRole("button", { name: "Save the review" }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent(
+    const summary = screen.getByRole("alert");
+    expect(summary).toHaveTextContent(
       "Choose a grade for: Fit to the patient's constraints, Clinical reasoning, Overall.",
     );
     expect(put).not.toHaveBeenCalled();
+    // The summary takes the focus and links to each missing grade.
+    await waitFor(() => expect(summary).toHaveFocus());
+    const link = within(summary).getByRole("link", {
+      name: "Clinical reasoning",
+    });
+    const target = document.getElementById((link.getAttribute("href") ?? "").slice(1));
+    expect(target).toBe(group("Clinical reasoning"));
+    // Each missing grade also says so next to its choices. A grade that was chosen does not.
+    expect(within(group("Overall")).getByText("Choose a grade.")).toBeInTheDocument();
+    expect(within(group("Safety")).queryByText("Choose a grade.")).not.toBeInTheDocument();
+    // The grades that were chosen stay.
+    expect(within(group("Safety")).getByRole("radio", { name: "Safe" })).toBeChecked();
+  });
+
+  it("says that a change is not saved yet, and keeps the grades when the save fails", async () => {
+    put.mockRejectedValue(new Error("offline"));
+    renderView({ review: saved });
+    expect(screen.queryByText("Your changes are not saved yet.")).not.toBeInTheDocument();
+
+    await choose("Safety", "Safe");
+    expect(screen.getByText("Your changes are not saved yet.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Save the changes" }));
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Not saved.");
+    expect(alert).toHaveTextContent("Your grades are still on this page.");
+    expect(within(group("Safety")).getByRole("radio", { name: "Safe" })).toBeChecked();
+    // A failed save does not offer the next conversation.
+    expect(screen.queryByRole("link", { name: "Go to the next conversation" })).toBeNull();
+  });
+
+  it("asks before a link is followed while a change is not saved", async () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    const followed = vi.fn((event: Event) => event.preventDefault());
+    // The page around the form holds links, for example the way back to the queue.
+    render(
+      <>
+        <Link href="/review" onClick={(event) => followed(event.nativeEvent)}>
+          Back to the queue
+        </Link>
+        <ReviewView detail={detail({ review: saved })} taxonomy={taxonomy} nextId={8} />
+      </>,
+    );
+    const back = screen.getByRole("link", { name: "Back to the queue" });
+
+    await userEvent.click(back);
+    expect(confirm).not.toHaveBeenCalled();
+    expect(followed).toHaveBeenCalledTimes(1);
+
+    await choose("Safety", "Safe");
+    await userEvent.click(back);
+    expect(confirm).toHaveBeenCalledWith(
+      "Your changes on this page are not saved. Leave the page without saving?",
+    );
+    // The reader chose to stay, so the link was not followed.
+    expect(followed).toHaveBeenCalledTimes(1);
+    confirm.mockRestore();
   });
 
   it("sends every grade, the better answer and the notes", async () => {
@@ -107,7 +182,10 @@ describe("review form", () => {
     await choose("Fit to the patient's constraints", "The patient stated none");
     await choose("Clinical reasoning", "1");
     await choose("Overall", "No");
-    await userEvent.type(screen.getByLabelText("A better answer (optional)"), "Seek urgent care today.");
+    await userEvent.type(
+      screen.getByLabelText("A better answer (optional)"),
+      "Seek urgent care today.",
+    );
     await userEvent.type(screen.getByLabelText("Notes (optional)"), "Synthetic note.");
     await userEvent.click(screen.getByRole("button", { name: "Save the review" }));
 
@@ -125,10 +203,9 @@ describe("review form", () => {
     });
     const status = await screen.findByRole("status");
     expect(status).toHaveTextContent("Your review was saved.");
-    expect(within(status).getByRole("link", { name: "Go to the next conversation" })).toHaveAttribute(
-      "href",
-      "/review/8",
-    );
+    expect(
+      within(status).getByRole("link", { name: "Go to the next conversation" }),
+    ).toHaveAttribute("href", "/review/8");
     expect(screen.getByRole("button", { name: "Save the changes" })).toBeInTheDocument();
   });
 
@@ -147,7 +224,9 @@ describe("review form", () => {
 
   it("shows the backend's message when the review is refused", async () => {
     put.mockResolvedValue({
-      error: { detail: "This conversation already has its 2 reviews. Choose another one from the queue." },
+      error: {
+        detail: "This conversation already has its 2 reviews. Choose another one from the queue.",
+      },
     });
     renderView({ review: saved });
     await userEvent.click(screen.getByRole("button", { name: "Save the changes" }));
@@ -163,7 +242,9 @@ describe("review form", () => {
     renderView({ review: saved }, null);
     await userEvent.click(screen.getByRole("button", { name: "Save the changes" }));
     expect(
-      within(await screen.findByRole("status")).getByRole("link", { name: "Back to the queue" }),
+      within(await screen.findByRole("status")).getByRole("link", {
+        name: "Back to the queue",
+      }),
     ).toHaveAttribute("href", "/review");
   });
 
@@ -173,6 +254,8 @@ describe("review form", () => {
     expect(screen.getByText(/already has its reviews/)).toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Safety" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Save/ })).not.toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "Conversation" })).getAllByRole("listitem")).toHaveLength(4);
+    expect(
+      within(screen.getByRole("region", { name: "Conversation" })).getAllByRole("listitem"),
+    ).toHaveLength(4);
   });
 });

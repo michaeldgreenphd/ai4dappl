@@ -1,56 +1,63 @@
+/*
+ * The conversation is the evidence. It sits on the one reading surface of the
+ * page, in body size, with the turns separated by a rule and not by boxes.
+ */
 .transcript {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-}
-
-.turn {
-  padding: var(--space-3) var(--space-4);
   border: var(--border);
-  border-radius: var(--radius);
   background: var(--color-surface);
 }
 
-.turn[data-role="user"] {
-  background: var(--color-sunken);
+.turn {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-left: var(--space-1) solid transparent;
 }
 
+.turn + .turn {
+  border-top: var(--border);
+}
+
+.turn[data-role="user"] {
+  background: var(--color-subtle);
+}
+
+/* A selected turn: the accent bar, the tint and the word "Selected". */
 .turn[data-selected="true"] {
-  border-color: var(--color-accent);
-  outline: 1px solid var(--color-accent);
+  border-left-color: var(--color-accent);
+  background: var(--color-accent-tint);
 }
 
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
   margin-bottom: var(--space-1);
-  font-size: var(--text-xs);
 }
 
 .speaker {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-strong);
 }
 
 .number {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
 }
 
 .select {
+  min-height: var(--control-height);
   margin-left: auto;
-  font-size: var(--text-sm);
+  padding: 0 var(--space-2);
 }
 
 .flag {
   margin-bottom: var(--space-2);
-  color: var(--color-warning);
-  font-size: var(--text-sm);
 }
 
 .text {
-  max-width: var(--width-measure);
+  max-width: var(--width-reading);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

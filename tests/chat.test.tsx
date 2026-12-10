@@ -11,6 +11,7 @@ import { ChatRequestError, parseEvents, type ChatEvent } from "@/lib/chatStream"
 import { turn } from "./fixtures";
 
 const post = vi.fn();
+const get = vi.fn();
 const serverGet = vi.fn();
 const refresh = vi.fn();
 const sendMessage = vi.fn();
@@ -21,7 +22,13 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("@/api/client", async (importOriginal) => {
   const original = await importOriginal<typeof import("@/api/client")>();
-  return { ...original, api: { POST: (...args: unknown[]) => post(...args) } };
+  return {
+    ...original,
+    api: {
+      POST: (...args: unknown[]) => post(...args),
+      GET: (...args: unknown[]) => get(...args),
+    },
+  };
 });
 
 vi.mock("@/api/server", () => ({
@@ -30,7 +37,10 @@ vi.mock("@/api/server", () => ({
 
 vi.mock("@/lib/chatStream", async (importOriginal) => {
   const original = await importOriginal<typeof import("@/lib/chatStream")>();
-  return { ...original, sendMessage: (...args: unknown[]) => sendMessage(...args) };
+  return {
+    ...original,
+    sendMessage: (...args: unknown[]) => sendMessage(...args),
+  };
 });
 
 const guidance: Schemas["EmergencyGuidance"] = {
@@ -47,7 +57,12 @@ const consentDocument: Schemas["ConsentDocument"] = {
   version: "1",
   title: "Before you start",
   intro: "Please read how your conversations are used.",
-  sections: [{ heading: "What is recorded", body: "Every message that you send is stored." }],
+  sections: [
+    {
+      heading: "What is recorded",
+      body: "Every message that you send is stored.",
+    },
+  ],
   research_use_statement: "I agree that my conversations are used for research.",
   training_use_statement: "I also agree that my conversations are used to train models.",
 };
@@ -73,8 +88,19 @@ async function* events(list: ChatEvent[]): AsyncGenerator<ChatEvent> {
   }
 }
 
+/* An answer that never finishes: it ends only when the reader stops it. */
+async function* untilStopped(list: ChatEvent[], signal: AbortSignal): AsyncGenerator<ChatEvent> {
+  for (const event of list) {
+    yield event;
+  }
+  await new Promise((_, reject) => {
+    signal.addEventListener("abort", () => reject(new DOMException("Stopped", "AbortError")));
+  });
+}
+
 beforeEach(() => {
   post.mockReset();
+  get.mockReset();
   serverGet.mockReset();
   refresh.mockReset();
   sendMessage.mockReset();
@@ -104,7 +130,10 @@ describe("chat view", () => {
     post.mockResolvedValue({ data: { id: 31 }, response: { status: 201 } });
     sendMessage.mockReturnValue(
       events([
-        { type: "user_turn", turn: turn(0, "user", "How much water should I drink?") },
+        {
+          type: "user_turn",
+          turn: turn(0, "user", "How much water should I drink?"),
+        },
         { type: "delta", text: "About " },
         { type: "done", turn: turn(1, "assistant", "About two liters a day.") },
       ]),
@@ -116,19 +145,205 @@ describe("chat view", () => {
 
     expect(await screen.findByText("About two liters a day.")).toBeInTheDocument();
     expect(post).toHaveBeenCalledWith("/api/v1/chat/conversations");
-    expect(sendMessage).toHaveBeenCalledWith(31, "How much water should I drink?");
+    expect(sendMessage).toHaveBeenCalledWith(
+      31,
+      "How much water should I drink?",
+      expect.any(AbortSignal),
+    );
     expect(screen.getByLabelText("Your message")).toHaveValue("");
     expect(window.location.search).toBe("?c=31");
     expect(screen.queryByRole("region", { name: "Emergency guidance" })).not.toBeInTheDocument();
+  });
+
+  it("says that an answer is arriving and stops it on request", async () => {
+    post.mockResolvedValue({ data: { id: 41 }, response: { status: 201 } });
+    const question = turn(0, "user", "How much water should I drink?");
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped(
+        [
+          { type: "user_turn", turn: question },
+          { type: "delta", text: "About two" },
+        ],
+        signal,
+      ),
+    );
+    // The backend keeps the part of the answer that had arrived.
+    get.mockResolvedValue({
+      data: { turns: [question, turn(1, "assistant", "About two")] },
+    });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "The assistant is writing an answer.",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText("You stopped the answer. The part that had arrived was saved."),
+    ).toBeInTheDocument();
+    expect(get).toHaveBeenCalledWith("/api/v1/chat/conversations/{conversation_id}", {
+      params: { path: { conversation_id: 41 } },
+    });
+    const log = screen.getByRole("log", { name: "Conversation" });
+    expect(within(log).getByText("About two")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Stop the answer" })).not.toBeInTheDocument();
+    // The reader can go on with the keyboard. The focus moves in an effect,
+    // which React can run a moment after the note is on the page.
+    await waitFor(() => expect(screen.getByLabelText("Your message")).toHaveFocus());
+    expect(screen.getByLabelText("Your message")).toBeEnabled();
+  });
+
+  it("says so when the answer was stopped before any part of it was saved", async () => {
+    post.mockResolvedValue({ data: { id: 42 }, response: { status: 201 } });
+    const question = turn(0, "user", "How much water should I drink?");
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([{ type: "user_turn", turn: question }], signal),
+    );
+    get.mockResolvedValue({ data: { turns: [question] } });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(/No part of it was saved\. Your message was saved/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    expect(within(screen.getByRole("log")).getAllByRole("listitem")).toHaveLength(1);
+  });
+
+  it("keeps the message in the field when the reader stops before it was sent", async () => {
+    // The conversation is still being started when the reader stops.
+    let finishStart: (value: unknown) => void = () => {};
+    post.mockReturnValue(
+      new Promise((resolve) => {
+        finishStart = resolve;
+      }),
+    );
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+    finishStart({ data: { id: 43 }, response: { status: 201 } });
+
+    expect(
+      await screen.findByText(/You stopped before your message was saved/),
+    ).toBeInTheDocument();
+    expect(sendMessage).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Your message")).toHaveValue("How much water should I drink?");
+    expect(screen.queryByText(/Your message was saved/)).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText("Your message")).toHaveFocus());
+  });
+
+  it("says that the message was not saved when the backend does not hold it", async () => {
+    post.mockResolvedValue({ data: { id: 44 }, response: { status: 201 } });
+    // The reader stops before the backend sent the stored message back.
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([], signal),
+    );
+    get.mockResolvedValue({ data: { turns: [] } });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(/You stopped before your message was saved/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("How much water should I drink?");
+    expect(within(screen.getByRole("log")).queryAllByRole("listitem")).toHaveLength(0);
+  });
+
+  it("shows the message that the backend stored before the page received it", async () => {
+    post.mockResolvedValue({ data: { id: 45 }, response: { status: 201 } });
+    const question = turn(0, "user", "How much water should I drink?");
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([], signal),
+    );
+    get.mockResolvedValue({ data: { turns: [question] } });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(/No part of it was saved\. Your message was saved/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    const log = screen.getByRole("log", { name: "Conversation" });
+    expect(within(log).getByText("How much water should I drink?")).toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("");
+  });
+
+  it("says what could not be checked when the conversation cannot be read after a stop", async () => {
+    post.mockResolvedValue({ data: { id: 46 }, response: { status: 201 } });
+    const question = turn(0, "user", "How much water should I drink?");
+    // The backend sent the stored message back, so the message is saved.
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([{ type: "user_turn", turn: question }], signal),
+    );
+    get.mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(
+        /Your message was saved\. It could not be checked whether a part of the answer was saved/,
+        undefined,
+        { timeout: 3000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("");
+  });
+
+  it("claims nothing when the message was not confirmed and the conversation cannot be read", async () => {
+    post.mockResolvedValue({ data: { id: 47 }, response: { status: 201 } });
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([], signal),
+    );
+    get.mockResolvedValue({ data: undefined, error: { detail: "Not signed in." } });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(/It could not be checked whether your message was saved/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Your message was saved/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("How much water should I drink?");
   });
 
   it("shows the emergency guidance above the answer when the backend sends it", async () => {
     post.mockResolvedValue({ data: { id: 32 }, response: { status: 201 } });
     sendMessage.mockReturnValue(
       events([
-        { type: "user_turn", turn: turn(0, "user", "My chest hurts.", [guidance]) },
+        {
+          type: "user_turn",
+          turn: turn(0, "user", "My chest hurts.", [guidance]),
+        },
         { type: "red_flag", items: [guidance] },
-        { type: "done", turn: turn(1, "assistant", "Tell me more about the pain.") },
+        {
+          type: "done",
+          turn: turn(1, "assistant", "Tell me more about the pain."),
+        },
       ]),
     );
     render(<ChatView conversation={null} earlier={[]} />);
@@ -149,8 +364,14 @@ describe("chat view", () => {
     post.mockResolvedValue({ data: { id: 33 }, response: { status: 201 } });
     sendMessage.mockReturnValue(
       events([
-        { type: "user_turn", turn: turn(0, "user", "My chest hurts.", [guidance]) },
-        { type: "error", message: "The answer could not be produced. Try again." },
+        {
+          type: "user_turn",
+          turn: turn(0, "user", "My chest hurts.", [guidance]),
+        },
+        {
+          type: "error",
+          message: "The answer could not be produced. Try again.",
+        },
       ]),
     );
     render(<ChatView conversation={null} earlier={[]} />);
@@ -183,6 +404,33 @@ describe("chat view", () => {
     );
     expect(sendMessage).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Your message")).toHaveValue("Hello");
+  });
+
+  it("keeps the conversation open when the backend asks the tester to wait", async () => {
+    // The backend answers 429 while the answer to an earlier message is being written.
+    sendMessage.mockImplementation(() => {
+      throw new ChatRequestError("Wait for the answer before you send another message.", 429);
+    });
+    const open: Schemas["ConversationPublic"] = {
+      id: 39,
+      title: "Water",
+      source: "live_chat",
+      status: "open",
+      created_at: "2026-01-05T10:00:00Z",
+      turns: [turn(0, "user", "First question"), turn(1, "assistant", "First answer")],
+    };
+    render(<ChatView conversation={open} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "Second question");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Wait for the answer before you send another message.",
+    );
+    // The message stays in the field and the conversation is not shown as ended.
+    expect(screen.getByLabelText("Your message")).toHaveValue("Second question");
+    expect(screen.getByRole("button", { name: "Send" })).toBeEnabled();
+    expect(screen.queryByText(/This conversation has ended/)).not.toBeInTheDocument();
   });
 
   it("shows the conversation as ended when the backend says that it has ended", async () => {
@@ -244,7 +492,10 @@ describe("chat view", () => {
     sendMessage.mockReturnValue(
       events([
         { type: "user_turn", turn: turn(0, "user", "Hello") },
-        { type: "done", turn: turn(1, "assistant", "Hello. What is your question?") },
+        {
+          type: "done",
+          turn: turn(1, "assistant", "Hello. What is your question?"),
+        },
       ]),
     );
     const { container } = render(<ChatView conversation={null} earlier={[]} />);
@@ -269,7 +520,10 @@ describe("consent form", () => {
   });
 
   it("sends the version and both choices, then reloads the page", async () => {
-    post.mockResolvedValue({ data: { version: "1" }, response: { status: 201 } });
+    post.mockResolvedValue({
+      data: { version: "1" },
+      response: { status: 201 },
+    });
     render(<ConsentForm status={consentStatus(false)} mode="first" />);
 
     await userEvent.click(screen.getByLabelText(consentDocument.research_use_statement));
@@ -277,7 +531,11 @@ describe("consent form", () => {
     await userEvent.click(screen.getByRole("button", { name: "Agree and start" }));
 
     expect(post).toHaveBeenCalledWith("/api/v1/consent", {
-      body: { version: "1", allow_research_use: true, allow_training_use: true },
+      body: {
+        version: "1",
+        allow_research_use: true,
+        allow_training_use: true,
+      },
     });
     await waitFor(() => expect(refresh).toHaveBeenCalled());
   });
@@ -308,7 +566,9 @@ describe("chat page", () => {
     render(await ChatPage({ searchParams: Promise.resolve({}) }));
 
     expect(
-      screen.getByText("This is a research tool, not a clinical service. In an emergency, call 911."),
+      screen.getByText(
+        "This is a research tool, not a clinical service. In an emergency, call 911.",
+      ),
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Your message")).toBeInTheDocument();
   });

@@ -35,7 +35,10 @@ function toDrafts(conversations: Draft[]): Schemas["ConversationDraft"][] {
   return conversations.map((conversation) => ({
     title: conversation.title,
     source_model_label: conversation.source_model_label || null,
-    turns: conversation.turns.map((turn) => ({ role: turn.role, text: turn.text })),
+    turns: conversation.turns.map((turn) => ({
+      role: turn.role,
+      text: turn.text,
+    })),
   }));
 }
 
@@ -51,6 +54,7 @@ function marked(text: string, findings: Finding[]): ReactNode[] {
     parts.push(
       <mark key={finding.start} className={styles.finding} title={finding.label}>
         {text.slice(finding.start, finding.end)}
+        <span className="visually-hidden"> (possible identifier: {finding.label})</span>
       </mark>,
     );
     position = finding.end;
@@ -130,7 +134,9 @@ export function UploadFlow() {
 
   const preview = () =>
     run(async () => {
-      const result = await api.POST("/api/v1/admin/uploads/parse", { body: { format, content } });
+      const result = await api.POST("/api/v1/admin/uploads/parse", {
+        body: { format, content },
+      });
       if (result.data === undefined) {
         setError(errorMessage(result.error, "The transcript could not be read."));
         return;
@@ -210,8 +216,9 @@ export function UploadFlow() {
     const count = saved.conversation_ids.length;
     return (
       <div className="stack">
-        <p className="notice" role="status">
-          Saved {count} {plural(count, "conversation", "conversations")}.
+        <p className="notice notice-success" role="status">
+          <span className="notice-title">Saved.</span> {count}{" "}
+          {plural(count, "conversation was", "conversations were")} added.
         </p>
         <p className="row">
           <Link className="button" href={`/conversations/${saved.conversation_ids[0]}`}>
@@ -232,7 +239,7 @@ export function UploadFlow() {
       <section className="stack" aria-labelledby="step-transcript">
         <h2 id="step-transcript">1. Paste or choose a transcript</h2>
         <fieldset className="row">
-          <legend className="visually-hidden">Format</legend>
+          <legend className="label">Format</legend>
           {FORMATS.map((item) => (
             <label key={item.value} className="choice">
               <input
@@ -269,6 +276,7 @@ export function UploadFlow() {
           </label>
           <input
             id="transcript-file"
+            className={styles.file}
             type="file"
             accept=".txt,.json,.csv,text/plain,application/json,text/csv"
             onChange={chooseFile}
@@ -317,11 +325,14 @@ export function UploadFlow() {
                     <label className="label" htmlFor={`title-${index}`}>
                       Title of conversation {index + 1}
                     </label>
+                    <span className="hint" id={`title-hint-${index}`}>
+                      Leave it empty to use the start of the first message.
+                    </span>
                     <input
                       id={`title-${index}`}
                       className="input"
                       value={conversation.title}
-                      placeholder="Leave empty to use the start of the first message"
+                      aria-describedby={`title-hint-${index}`}
                       onChange={(event) =>
                         update(index, (draft) => ({
                           ...draft,
@@ -341,6 +352,9 @@ export function UploadFlow() {
                     <label className="label" htmlFor={`model-${index}`}>
                       Chatbot named by the source (optional)
                     </label>
+                    <span className="hint" id={`model-hint-${index}`}>
+                      Only admins see this. Labelers and reviewers do not.
+                    </span>
                     <input
                       id={`model-${index}`}
                       className="input"
@@ -353,9 +367,6 @@ export function UploadFlow() {
                         }))
                       }
                     />
-                    <span className="hint" id={`model-hint-${index}`}>
-                      Only admins see this. Labelers and reviewers do not.
-                    </span>
                   </div>
                 </div>
                 <ol className={styles.turns}>
@@ -369,7 +380,7 @@ export function UploadFlow() {
                           </label>
                           <select
                             id={`role-${key}`}
-                            className={styles.role}
+                            className={`select ${styles.role}`}
                             value={turn.role}
                             onChange={(event) =>
                               updateTurn(index, turnIndex, {
@@ -382,7 +393,12 @@ export function UploadFlow() {
                           </select>
                           <button
                             type="button"
-                            className="button-plain"
+                            className={`button-plain ${styles.edit}`}
+                            aria-label={
+                              editing === key
+                                ? `Finish editing turn ${turnIndex + 1}`
+                                : `Edit the text of turn ${turnIndex + 1}`
+                            }
                             onClick={() => setEditing(editing === key ? null : key)}
                           >
                             {editing === key ? "Done" : "Edit"}
@@ -395,7 +411,9 @@ export function UploadFlow() {
                             aria-label={`Text of turn ${turnIndex + 1}`}
                             value={turn.text}
                             onChange={(event) =>
-                              updateTurn(index, turnIndex, { text: event.target.value })
+                              updateTurn(index, turnIndex, {
+                                text: event.target.value,
+                              })
                             }
                           />
                         ) : (
@@ -408,7 +426,7 @@ export function UploadFlow() {
                 {conversations.length > 1 && (
                   <button
                     type="button"
-                    className="button-plain"
+                    className={`button-plain ${styles.leaveOut}`}
                     onClick={() => {
                       setConversations(conversations.filter((_, i) => i !== index));
                       setEdited(true);
@@ -442,8 +460,8 @@ export function UploadFlow() {
                     The PHI check found {findingsCount} possible{" "}
                     {plural(findingsCount, "identifier", "identifiers")}.
                   </strong>{" "}
-                  {findingSummary(conversations)}. They are marked in the preview. The upload
-                  cannot be saved until you redact them or confirm one of the statements below.
+                  {findingSummary(conversations)}. They are marked in the preview. The upload cannot
+                  be saved until you redact them or confirm one of the statements below.
                 </p>
                 <div>
                   <button

@@ -1,8 +1,8 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  max-width: var(--width-measure);
+  gap: var(--space-6);
+  max-width: var(--width-reading);
 }
 
 .sections {
@@ -11,14 +11,16 @@
   gap: var(--space-4);
 }
 
-.sections dt {
-  font-weight: var(--weight-bold);
-}
-
+/* The two choices follow the text, below one rule. The rule belongs to the
+   legend: a rule on the fieldset would run through the legend. */
 .choices {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
+}
+
+.choices legend {
+  width: 100%;
   padding-top: var(--space-4);
-  border-top: var(--border-strong);
+  border-top: var(--border-control);
 }
