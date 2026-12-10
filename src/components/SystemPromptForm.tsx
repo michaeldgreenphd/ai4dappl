@@ -50,8 +50,7 @@ export function SystemPromptForm({ current }: { current: string }) {
           Text of the new version
         </label>
         <span className="hint" id="prompt-text-hint">
-          The form starts with the text in use. Every model in the rotation receives the same
-          text.
+          The form starts with the text in use. Every model in the rotation receives the same text.
         </span>
         <textarea
           id="prompt-text"
@@ -82,15 +81,16 @@ export function SystemPromptForm({ current }: { current: string }) {
         </p>
       )}
       {saved !== null && (
-        <p className="notice" role="status">
-          Version {saved} was saved. New conversations use it.
+        <p className="notice notice-success" role="status">
+          <span className="notice-title">Saved.</span> Version {saved} was saved. New conversations
+          use it.
         </p>
       )}
       <div className="row">
         <button className="button" type="submit" disabled={busy || unchanged}>
           Save as a new version
         </button>
-        {unchanged && <span className="muted small">Change the text to save a new version.</span>}
+        {unchanged && <span className="muted">Change the text to save a new version.</span>}
       </div>
     </form>
   );

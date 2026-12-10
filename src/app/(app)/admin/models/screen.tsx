@@ -28,7 +28,7 @@ export async function modelsScreen(api: ApiClient): Promise<ReactNode> {
       <ModelRotation models={data} />
       <section className="stack section" aria-labelledby="add-model">
         <h2 id="add-model">Add a model</h2>
-        <p className="muted small">
+        <p className="muted reading">
           A model is never deleted, because conversations refer to it. Switch it off instead.
         </p>
         <AddModelForm />

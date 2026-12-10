@@ -1,35 +1,41 @@
 .review {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-6);
 }
 
-.heading {
-  font-size: var(--text-md);
-}
-
+/* One grade: the question, its explanation, then the choices. */
 .grade {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+}
+
+/* A grade that is missing after an attempt to save: the bar and the words. */
+.grade[data-missing="true"] {
+  padding-left: var(--space-3);
+  border-left: var(--space-1) solid var(--color-error);
+}
+
+.missing {
+  color: var(--color-error);
+  font-weight: var(--weight-strong);
 }
 
 .options {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
 }
 
 .inline {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
+  gap: 0 var(--space-6);
 }
 
 .save {
@@ -37,6 +43,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: var(--border-strong);
+  padding-top: var(--space-6);
+  border-top: var(--border-control);
 }

@@ -5,10 +5,10 @@ export function plural(count: number, singular: string, pluralForm: string): str
   return count === 1 ? singular : pluralForm;
 }
 
-/* Formats a share between 0 and 1 as a whole percent, or a dash when unknown. */
+/* Formats a share between 0 and 1 as a whole percent, or says that there is none. */
 export function percent(value: number | null | undefined): string {
   if (value === null || value === undefined || Number.isNaN(value)) {
-    return "n/a";
+    return "Not available";
   }
   return `${Math.round(value * 100)}%`;
 }

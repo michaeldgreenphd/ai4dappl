@@ -1,29 +1,44 @@
+/* The codes of every category, as links to the entries below. */
 .jump {
-  margin-bottom: var(--space-6);
-  font-size: var(--text-sm);
+  margin-bottom: var(--space-8);
+}
+
+.jump p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1);
+}
+
+.jump span {
+  margin-right: var(--space-2);
 }
 
 .jump a {
-  display: inline-block;
-  margin-right: var(--space-3);
-  font-family: var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  font-family: var(--font-code);
 }
 
 .layer {
-  margin-top: var(--space-7);
+  margin-top: var(--space-12);
 }
 
 .layerAbout {
-  max-width: var(--width-measure);
+  max-width: var(--width-reading);
   margin-top: var(--space-2);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
+/* One category: open text between two rules, in one reading column. */
 .category {
-  max-width: var(--width-measure);
-  padding: var(--space-5) 0;
+  max-width: var(--width-reading);
+  padding: var(--space-6) 0;
   border-bottom: var(--border);
-  scroll-margin-top: var(--space-5);
+  scroll-margin-top: var(--space-6);
 }
 
 .category > p {
@@ -31,17 +46,21 @@
 }
 
 .details {
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
+  margin-top: var(--space-2);
 }
 
+/* The name of a field of the category, above its text. */
 .details dt {
   margin-top: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
 }
 
 .details li + li {
   margin-top: var(--space-1);
+}
+
+.proposals {
+  margin-top: var(--space-4);
 }

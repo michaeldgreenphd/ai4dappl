@@ -16,6 +16,8 @@ type Props = {
   selected: number[];
   onAdded: (label: Schemas["LabelOut"]) => void;
   onRemoved: (labelId: number) => void;
+  /* True when the page has another main action, for example saving a review. */
+  secondaryAction?: boolean;
 };
 
 /*
@@ -31,6 +33,7 @@ export function LabelPanel({
   selected,
   onAdded,
   onRemoved,
+  secondaryAction = false,
 }: Props) {
   const [openId, setOpenId] = useState<number | null>(null);
   const [direction, setDirection] = useState<string | null>(null);
@@ -107,9 +110,7 @@ export function LabelPanel({
           Your labels
         </h2>
         {labels.length === 0 ? (
-          <p className="muted small">
-            None yet. Select one or two turns, then choose a category below.
-          </p>
+          <p className="muted">None yet. Select one or two turns, then choose a category below.</p>
         ) : (
           <ul className={styles.labels}>
             {labels.map((label) => (
@@ -120,11 +121,11 @@ export function LabelPanel({
                     {" "}
                     on {describeTurns(label.turn_indexes)}, severity {label.severity}
                   </span>
-                  {label.rationale !== "" && <p className="small">{label.rationale}</p>}
+                  {label.rationale !== "" && <p>{label.rationale}</p>}
                 </div>
                 <button
                   type="button"
-                  className="button-plain"
+                  className="button-plain target"
                   aria-label={`Remove the label ${labelTitle(label)}`}
                   onClick={() => remove(label)}
                 >
@@ -140,7 +141,7 @@ export function LabelPanel({
         <h2 id="add-label" className={styles.heading}>
           Add a label
         </h2>
-        <p className="small" aria-live="polite">
+        <p aria-live="polite">
           The label will point to <strong>{describeTurns(selectedIndexes)}</strong>.{" "}
           <span className="muted">A label can point to at most two turns.</span>
         </p>
@@ -162,23 +163,22 @@ export function LabelPanel({
                       onClick={() => open(category.id)}
                     >
                       {/* The spaces keep the words apart in the button's accessible name. */}
-                      <span className="code">{category.code}</span>{" "}
-                      <span>{category.name}</span>{" "}
+                      <span className="code">{category.code}</span> <span>{category.name}</span>{" "}
                       {category.has_direction && <span className="tag">two-sided</span>}
                     </button>
                     {isOpen && (
                       <form className={styles.form} onSubmit={(event) => add(event, category)}>
-                        <p className="small">{category.definition}</p>
+                        <p>{category.definition}</p>
                         <details className={styles.more}>
                           <summary>Good practice, example and nearby categories</summary>
-                          <p className="small">
+                          <p>
                             <strong>Good practice.</strong> {category.good_practice}
                           </p>
-                          <p className="small">
+                          <p>
                             <strong>Example.</strong> {category.example}
                           </p>
                           {category.boundaries !== "" && (
-                            <p className="small">
+                            <p>
                               <strong>Nearby categories.</strong> {category.boundaries}
                             </p>
                           )}
@@ -239,7 +239,11 @@ export function LabelPanel({
                             {error}
                           </p>
                         )}
-                        <button className="button" type="submit" disabled={busy}>
+                        <button
+                          className={secondaryAction ? "button button-secondary" : "button"}
+                          type="submit"
+                          disabled={busy}
+                        >
                           Add label {category.code}
                         </button>
                       </form>

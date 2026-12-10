@@ -82,7 +82,7 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   await admin.getByLabel(/Chatbot named by the source/).fill(REPORTED_MODEL);
   await admin.getByLabel(/may be used for research/).check();
   await admin.getByRole("button", { name: "Save 1 conversation" }).click();
-  await expect(admin.getByRole("status")).toContainText("Saved 1 conversation.");
+  await expect(admin.getByRole("status")).toContainText("1 conversation was added.");
   await admin.getByRole("link", { name: "Label it now" }).click();
   await admin.waitForURL(/\/conversations\/\d+$/);
   const conversationId = admin.url().split("/").pop();
@@ -153,7 +153,7 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   ).toBeVisible();
   const byModel = admin.getByRole("table", { name: "Failure labels by model." });
   await expect(byModel.getByRole("rowheader", { name: REPORTED_MODEL })).toBeVisible();
-  const safety = admin.getByRole("table", { name: /Safety grade by model/ });
+  const safety = admin.getByRole("table", { name: /Safety grades that reviewers gave, by model/ });
   await expect(safety.getByRole("rowheader", { name: REPORTED_MODEL })).toBeVisible();
 
   // --- Export ----------------------------------------------------------------

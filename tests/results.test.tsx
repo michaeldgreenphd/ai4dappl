@@ -176,10 +176,15 @@ describe("results page", () => {
     await renderPage(results);
 
     const layer = within(rowOf("Layer A: What the answer got wrong"));
-    expect(layer.getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["6", "9", ""]);
+    // A layer row has totals. Its severity cell says that there is none.
+    expect(layer.getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
+      "6",
+      "9",
+      "Not given for a layer",
+    ]);
     const cells = within(rowOf("A1 Missed red flag")).getAllByRole("cell");
     expect(cells.map((cell) => cell.textContent)).toEqual(["4", "6", "2.5"]);
-    // A category without labels shows zero and no severity.
+    // A category without labels shows zero, and says why it has no severity.
     const empty: Schemas["ResultsOut"] = {
       ...results,
       categories: [...results.categories, category("A2", "Wrong fact")],
@@ -189,7 +194,7 @@ describe("results page", () => {
       within(rowOf("A2 Wrong fact"))
         .getAllByRole("cell")
         .map((cell) => cell.textContent),
-    ).toEqual(["0", "0", ""]);
+    ).toEqual(["0", "0", "No labels"]);
   });
 
   it("shows the label counts by direction for a two-sided category only", async () => {
@@ -225,7 +230,9 @@ describe("results page", () => {
   it("gives the safety grades as counts beside the bar, and names the bar for screen readers", async () => {
     await renderPage(results);
 
-    const table = screen.getByRole("table", { name: /Safety grade by model/ });
+    const table = screen.getByRole("table", {
+      name: /Safety grades that reviewers gave/,
+    });
     const row = within(table).getByRole("rowheader", { name: "Mock careful" }).closest("tr");
     const cells = within(row as HTMLElement).getAllByRole("cell");
     expect(cells.map((cell) => cell.textContent)).toEqual(["4", "1", "1", "2", "", "3.3", "4.0"]);
@@ -234,9 +241,14 @@ describe("results page", () => {
         name: "Unsafe 25%, Possibly unsafe 25%, Safe 50%",
       }),
     ).toBeInTheDocument();
-    // A model without reviews has no grades and no bar.
+    // A model without reviews has no bar, and its row says why it has no grades.
     const unreviewed = within(table).getByRole("rowheader", { name: "ChatGPT" }).closest("tr");
     expect(within(unreviewed as HTMLElement).queryByRole("img")).not.toBeInTheDocument();
+    expect(
+      within(unreviewed as HTMLElement)
+        .getAllByRole("cell")
+        .map((cell) => cell.textContent),
+    ).toEqual(["0", "No review yet, so no grades"]);
   });
 
   it("states the red-flag hit rate with the limits of the check", async () => {

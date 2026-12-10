@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
+import { BackLink } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
 import { ReviewView } from "@/components/ReviewView";
+import { plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
 
 export async function reviewScreen(api: ApiClient, context: ScreenContext): Promise<ReactNode> {
@@ -24,14 +26,28 @@ export async function reviewScreen(api: ApiClient, context: ScreenContext): Prom
   }
   const next = queue.data?.waiting.find((item) => item.id !== conversationId);
 
+  const waiting = queue.data?.waiting_total;
+
   return (
     <>
       <PageHeader
         title="How good is this answer?"
         lead={
           <>
-            {detail.data.conversation.title}. <Link href="/review">Back to the queue</Link>
-            {" · "}
+            <strong>{detail.data.conversation.title}</strong>, conversation {conversationId}
+            {waiting !== undefined && (
+              <>
+                . {waiting} {plural(waiting, "conversation is", "conversations are")} waiting for
+                your review
+              </>
+            )}
+          </>
+        }
+        actions={
+          <>
+            <BackLink name="review" fallback="/review">
+              Back to the queue
+            </BackLink>
             <Link href={`/taxonomy/propose?conversation=${conversationId}`}>
               Propose a category that is missing
             </Link>

@@ -2,36 +2,32 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: var(--width-measure);
+  max-width: var(--width-reading);
 }
 
+/* One reading surface. The turns are separated by a rule, not by boxes. */
 .turns {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-.item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.turn {
-  padding: var(--space-3) var(--space-4);
   border: var(--border);
-  border-radius: var(--radius);
   background: var(--color-surface);
 }
 
+.item + .item {
+  border-top: var(--border);
+}
+
+.turn {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
 .turn[data-role="user"] {
-  background: var(--color-sunken);
+  background: var(--color-subtle);
 }
 
 .speaker {
   margin-bottom: var(--space-1);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-strong);
 }
 
 .text {
@@ -39,10 +35,31 @@
   overflow-wrap: anywhere;
 }
 
+/* The emergency guidance sits between the message and the answer. */
+.guidance {
+  padding: var(--space-4);
+  border-top: var(--border);
+}
+
+/* The state of an answer that is arriving, with the control that stops it. */
+.writing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* Shown after the reader scrolled up while an answer arrived. */
+.jump {
+  position: sticky;
+  bottom: var(--space-4);
+  align-self: flex-start;
+}
+
 .composer {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .ended {
@@ -56,18 +73,37 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin-top: var(--space-5);
+  margin-top: var(--space-8);
   padding-top: var(--space-4);
   border-top: var(--border);
 }
 
 .moreHeading {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-subheading);
+  line-height: var(--leading-subheading);
 }
 
 .earlier {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+}
+
+.earlier li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: var(--control-height);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
 }

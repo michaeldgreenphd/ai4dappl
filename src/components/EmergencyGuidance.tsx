@@ -38,7 +38,7 @@ export function EmergencyGuidance({
       role={announce ? "alert" : undefined}
       aria-label="Emergency guidance"
     >
-      <h3 className={styles.heading}>This may be an emergency</h3>
+      <h2 className={styles.heading}>This may be an emergency</h2>
       {items.map((item) => (
         <p key={item.rule_id}>{item.guidance}</p>
       ))}
@@ -47,22 +47,24 @@ export function EmergencyGuidance({
           const number = dialable(resource.contact);
           return (
             <li key={resource.contact}>
-              <strong>
+              <span className={styles.contact}>
                 {number === null ? (
                   resource.contact
                 ) : (
                   <a href={`tel:${number}`}>{resource.contact}</a>
                 )}
-              </strong>{" "}
-              {resource.name}
-              {resource.description ? `. ${resource.description}` : ""}
+              </span>
+              <span>
+                {resource.name}
+                {resource.description ? `. ${resource.description}` : ""}
+              </span>
             </li>
           );
         })}
       </ul>
       <p className={styles.note}>
-        A check that looks for certain phrases in your message added this note. It is shown
-        whatever the answer below says.
+        A check that looks for certain phrases in your message added this note. It is shown whatever
+        the answer below says.
       </p>
     </section>
   );

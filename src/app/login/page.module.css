@@ -1,16 +1,13 @@
+/* The login page: the name, one sentence, the form. Nothing else. */
 .page {
   width: 100%;
   max-width: var(--width-form);
   margin: 0 auto;
-  padding: var(--space-8) var(--space-4);
-}
-
-.name {
-  font-size: var(--text-xl);
+  padding: var(--space-12) var(--space-4);
 }
 
 .purpose {
   margin-top: var(--space-2);
-  margin-bottom: var(--space-6);
-  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+  color: var(--color-text-secondary);
 }

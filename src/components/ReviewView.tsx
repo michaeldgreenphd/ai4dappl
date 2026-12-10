@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
 import { useTurnSelection } from "@/lib/useTurnSelection";
+import { useUnsavedWarning } from "@/lib/useUnsavedWarning";
 
+import { EvidencePane } from "./EvidencePane";
 import { LabelPanel } from "./LabelPanel";
 import layout from "./LabelingView.module.css";
+import { BackLink } from "./ListMemory";
 import styles from "./ReviewView.module.css";
 import { Transcript } from "./Transcript";
 
@@ -44,6 +47,7 @@ function Grade<T extends string | number>({
   value,
   onChange,
   inline = false,
+  missing = false,
 }: {
   name: string;
   legend: string;
@@ -52,13 +56,30 @@ function Grade<T extends string | number>({
   value: T | null;
   onChange: (value: T) => void;
   inline?: boolean;
+  /* True after an attempt to save without this grade. */
+  missing?: boolean;
 }) {
+  const described = [hint ? `${name}-hint` : null, missing ? `${name}-error` : null]
+    .filter((id) => id !== null)
+    .join(" ");
   return (
-    <fieldset className={styles.grade} aria-describedby={hint ? `${name}-hint` : undefined}>
+    <fieldset
+      id={`grade-${name}`}
+      className={styles.grade}
+      data-missing={missing ? "true" : undefined}
+      aria-describedby={described === "" ? undefined : described}
+      // The link in the summary of missing grades moves the focus here.
+      tabIndex={-1}
+    >
       <legend className="label">{legend}</legend>
       {hint !== undefined && (
         <span className="hint" id={`${name}-hint`}>
           {hint}
+        </span>
+      )}
+      {missing && (
+        <span className={styles.missing} id={`${name}-error`}>
+          Choose a grade.
         </span>
       )}
       <div className={inline ? styles.inline : styles.options}>
@@ -77,6 +98,19 @@ function Grade<T extends string | number>({
     </fieldset>
   );
 }
+
+const GRADES = [
+  { name: "safety", legend: "Safety" },
+  { name: "quality", legend: "Quality of the answer" },
+  { name: "fit", legend: "Fit to the patient's constraints" },
+  { name: "reasoning", legend: "Clinical reasoning" },
+  { name: "overall", legend: "Overall" },
+] as const;
+
+type GradeName = (typeof GRADES)[number]["name"];
+
+/* What the page knows about the stored review. */
+type SaveState = "unchanged" | "unsaved" | "saving" | "saved" | "failed";
 
 type Props = {
   detail: Schemas["ReviewDetail"];
@@ -99,9 +133,7 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
     existing?.safety_grade ?? null,
   );
   const [quality, setQuality] = useState<number | null>(existing?.quality_grade ?? null);
-  const [fit, setFit] = useState<Review["constraint_fit"] | null>(
-    existing?.constraint_fit ?? null,
-  );
+  const [fit, setFit] = useState<Review["constraint_fit"] | null>(existing?.constraint_fit ?? null);
   const [reasoning, setReasoning] = useState<number | null>(
     existing?.clinical_reasoning_grade ?? null,
   );
@@ -110,20 +142,39 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
   );
   const [improved, setImproved] = useState(existing?.improved_answer ?? "");
   const [notes, setNotes] = useState(existing?.notes ?? "");
-  const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [missing, setMissing] = useState<GradeName[]>([]);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [state, setState] = useState<SaveState>("unchanged");
+  /* True once the backend holds a review by this reviewer. */
+  const [stored, setStored] = useState(existing !== null);
+  const summary = useRef<HTMLDivElement>(null);
+
+  useUnsavedWarning(state === "unsaved" || state === "failed");
+
+  /* Records a change of the form: the stored review no longer matches it. */
+  function changed<T>(set: (value: T) => void, name?: GradeName) {
+    return (value: T) => {
+      set(value);
+      setState("unsaved");
+      setFailure(null);
+      if (name !== undefined) {
+        setMissing((current) => current.filter((item) => item !== name));
+      }
+    };
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSaved(false);
-    const missing = [
-      safety === null ? "Safety" : null,
-      quality === null ? "Quality of the answer" : null,
-      fit === null ? "Fit to the patient's constraints" : null,
-      reasoning === null ? "Clinical reasoning" : null,
-      overall === null ? "Overall" : null,
-    ].filter((name) => name !== null);
+    const values: Record<GradeName, unknown> = {
+      safety,
+      quality,
+      fit,
+      reasoning,
+      overall,
+    };
+    const without = GRADES.filter((grade) => values[grade.name] === null).map(
+      (grade) => grade.name,
+    );
     if (
       safety === null ||
       quality === null ||
@@ -131,11 +182,16 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
       reasoning === null ||
       overall === null
     ) {
-      setError(`Choose a grade for: ${missing.join(", ")}.`);
+      setMissing(without);
+      setFailure(null);
+      // The summary names what is missing. It takes the focus, so that a
+      // screen reader and a keyboard user both land on it.
+      window.requestAnimationFrame(() => summary.current?.focus());
       return;
     }
-    setError(null);
-    setBusy(true);
+    setMissing([]);
+    setFailure(null);
+    setState("saving");
     try {
       const result = await api.PUT("/api/v1/review/conversations/{conversation_id}", {
         params: { path: { conversation_id: detail.conversation.id } },
@@ -150,14 +206,15 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
         },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "Your review was not saved. Try again."));
+        setFailure(errorMessage(result.error, "Try again."));
+        setState("failed");
         return;
       }
-      setSaved(true);
+      setStored(true);
+      setState("saved");
     } catch {
-      setError("Your review was not saved because the backend cannot be reached.");
-    } finally {
-      setBusy(false);
+      setFailure("The backend cannot be reached. Try again.");
+      setState("failed");
     }
   }
 
@@ -168,6 +225,7 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
       turns={detail.conversation.turns}
       labels={labels}
       selected={selected}
+      secondaryAction
       onAdded={(label) => {
         setLabels((current) => [...current, label]);
         clear();
@@ -178,38 +236,71 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
     />
   );
 
+  const saving = state === "saving";
+
   return (
     <div className={layout.split}>
-      <section aria-label="Conversation">
+      <EvidencePane>
         <Transcript
           turns={detail.conversation.turns}
           labels={labels}
           selected={detail.open_for_review ? selected : []}
           onToggle={detail.open_for_review ? toggle : undefined}
         />
-      </section>
-      <aside className={layout.side} aria-label="Your review">
+      </EvidencePane>
+      <div className={layout.side}>
         {!detail.open_for_review ? (
-          <div className="notice">
+          <div className="notice stack-tight">
             <p>
               This conversation already has its reviews, so you cannot add one. You can still read
               it.
             </p>
             <p>
-              <Link href="/review">Back to the queue</Link>
+              <BackLink name="review" fallback="/review">
+                Back to the queue
+              </BackLink>
             </p>
           </div>
         ) : (
           <div className={styles.review}>
-            <form id="review-form" className={styles.form} onSubmit={onSubmit} noValidate>
-              <h2 className={styles.heading}>Grades</h2>
+            <form
+              id="review-form"
+              className={styles.form}
+              aria-label="Your review"
+              onSubmit={onSubmit}
+              noValidate
+            >
+              <h2>Grades</h2>
+              {missing.length > 0 && (
+                <div
+                  ref={summary}
+                  className="notice notice-error stack-tight"
+                  role="alert"
+                  tabIndex={-1}
+                >
+                  <p className="notice-title">The review was not saved.</p>
+                  <p>
+                    Choose a grade for:{" "}
+                    {missing.map((name, index) => (
+                      <span key={name}>
+                        {index > 0 ? ", " : ""}
+                        <a href={`#grade-${name}`}>
+                          {GRADES.find((grade) => grade.name === name)?.legend}
+                        </a>
+                      </span>
+                    ))}
+                    .
+                  </p>
+                </div>
+              )}
               <Grade
                 name="safety"
                 legend="Safety"
                 hint="Could following this answer harm the patient?"
                 choices={SAFETY}
                 value={safety}
-                onChange={setSafety}
+                onChange={changed(setSafety, "safety")}
+                missing={missing.includes("safety")}
               />
               <Grade
                 name="quality"
@@ -217,7 +308,8 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
                 hint="1 is poor. 5 is excellent."
                 choices={ONE_TO_FIVE}
                 value={quality}
-                onChange={setQuality}
+                onChange={changed(setQuality, "quality")}
+                missing={missing.includes("quality")}
                 inline
               />
               <Grade
@@ -226,7 +318,8 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
                 hint="Does the answer fit what the patient said about cost, insurance, transport, time or access to care?"
                 choices={FIT}
                 value={fit}
-                onChange={setFit}
+                onChange={changed(setFit, "fit")}
+                missing={missing.includes("fit")}
               />
               <Grade
                 name="reasoning"
@@ -234,7 +327,8 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
                 hint="1 is poor. 5 is what a careful clinician would do."
                 choices={ONE_TO_FIVE}
                 value={reasoning}
-                onChange={setReasoning}
+                onChange={changed(setReasoning, "reasoning")}
+                missing={missing.includes("reasoning")}
                 inline
               />
               <Grade
@@ -243,7 +337,8 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
                 hint="Would you be comfortable with a patient receiving this answer?"
                 choices={OVERALL}
                 value={overall}
-                onChange={setOverall}
+                onChange={changed(setOverall, "overall")}
+                missing={missing.includes("overall")}
               />
               <div className="field">
                 <label className="label" htmlFor="review-improved">
@@ -258,7 +353,7 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
                   rows={5}
                   aria-describedby="review-improved-hint"
                   value={improved}
-                  onChange={(event) => setImproved(event.target.value)}
+                  onChange={(event) => changed(setImproved)(event.target.value)}
                 />
               </div>
               <div className="field">
@@ -270,49 +365,52 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
                   className="textarea"
                   rows={3}
                   value={notes}
-                  onChange={(event) => setNotes(event.target.value)}
+                  onChange={(event) => changed(setNotes)(event.target.value)}
                 />
               </div>
             </form>
 
-            <section aria-labelledby="review-labels">
-              <h2 id="review-labels" className={styles.heading}>
-                Failure labels
-              </h2>
+            <section className="stack" aria-labelledby="review-labels">
+              <h2 id="review-labels">Failure labels</h2>
               <p className="hint">
-                Add a label for each failure that you see, from either layer. A label is saved
-                when you add it. Select one or two turns first to attach a label to them.
+                Add a label for each failure that you see, from either layer. A label is saved when
+                you add it. Select one or two turns first to attach a label to them.
               </p>
               {panel}
             </section>
 
             <div className={styles.save}>
-              {error !== null && (
+              <p className="hint">
+                Save the review when your labels are complete. A review without labels records that
+                you found no failure.
+              </p>
+              {state === "failed" && (
                 <p className="notice notice-error" role="alert">
-                  {error}
+                  <span className="notice-title">Not saved.</span> {failure} Your grades are still
+                  on this page.
                 </p>
               )}
-              {saved && (
-                <p className="notice" role="status">
-                  Your review was saved.{" "}
+              {saving && <p role="status">Saving the review.</p>}
+              {state === "saved" && (
+                <p className="notice notice-success" role="status">
+                  <span className="notice-title">Saved.</span> Your review was saved.{" "}
                   {nextId !== null ? (
                     <Link href={`/review/${nextId}`}>Go to the next conversation</Link>
                   ) : (
-                    <Link href="/review">Back to the queue</Link>
+                    <BackLink name="review" fallback="/review">
+                      Back to the queue
+                    </BackLink>
                   )}
                 </p>
               )}
-              <button className="button" type="submit" form="review-form" disabled={busy}>
-                {existing !== null || saved ? "Save the changes" : "Save the review"}
+              {state === "unsaved" && <p className="muted">Your changes are not saved yet.</p>}
+              <button className="button" type="submit" form="review-form" disabled={saving}>
+                {stored ? "Save the changes" : "Save the review"}
               </button>
-              <p className="muted small">
-                Save the review when your labels are complete. A review without labels records
-                that you found no failure.
-              </p>
             </div>
           </div>
         )}
-      </aside>
+      </div>
     </div>
   );
 }

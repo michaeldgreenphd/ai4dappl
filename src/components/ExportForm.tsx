@@ -140,9 +140,9 @@ export function ExportForm() {
         </p>
       )}
       {created !== null && (
-        <p className="notice" role="status">
-          Export {created.id} was created with {created.record_count}{" "}
-          {plural(created.record_count, "conversation", "conversations")}.{" "}
+        <p className="notice notice-success" role="status">
+          <span className="notice-title">Created.</span> Export {created.id} was created with{" "}
+          {created.record_count} {plural(created.record_count, "conversation", "conversations")}.{" "}
           {created.record_count > 0 && (
             <ExportDownloadLink jobId={created.id}>Download export {created.id}</ExportDownloadLink>
           )}

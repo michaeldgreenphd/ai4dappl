@@ -4,11 +4,15 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
 import { SystemPromptForm } from "@/components/SystemPromptForm";
+import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 
 import styles from "./page.module.css";
 
-const SOURCE_LABEL: Record<string, string> = { uploaded: "Uploaded", live_chat: "Live chat" };
+const SOURCE_LABEL: Record<string, string> = {
+  uploaded: "Uploaded",
+  live_chat: "Live chat",
+};
 
 export async function safetyScreen(api: ApiClient): Promise<ReactNode> {
   const [hits, prompts] = await Promise.all([
@@ -38,44 +42,50 @@ export async function safetyScreen(api: ApiClient): Promise<ReactNode> {
     <>
       {header}
       {hits.data.length === 0 ? (
-        <p className="muted">The check has matched no message yet.</p>
+        <p className="notice">
+          The check has matched no message yet. A hit appears here when a tester sends a message in
+          the chat that a rule matches.
+        </p>
       ) : (
-        <table className="table">
-          <caption className="visually-hidden">Recent red-flag hits, newest first</caption>
-          <thead>
-            <tr>
-              <th scope="col">When</th>
-              <th scope="col">Rule</th>
-              <th scope="col">Matched phrase</th>
-              <th scope="col">Conversation</th>
-              <th scope="col">Reviewed</th>
-            </tr>
-          </thead>
-          <tbody>
-            {hits.data.map((hit) => (
-              <tr key={hit.id}>
-                <td className={styles.when}>{dateTime(hit.created_at)}</td>
-                <td>{hit.label}</td>
-                <td>{hit.matched_text}</td>
-                <td>
-                  <Link href={`/conversations/${hit.conversation_id}`}>
-                    {hit.conversation_title || `Conversation ${hit.conversation_id}`}
-                  </Link>
-                  <span className="muted small">
-                    {" "}
-                    {SOURCE_LABEL[hit.source] ?? hit.source}, message {hit.turn_index + 1}
-                  </span>
-                </td>
-                <td>{hit.reviewed ? "Yes" : "Not yet"}</td>
+        <TableScroll label="Recent red-flag hits" wide>
+          <table className="table">
+            <caption>
+              The {hits.data.length} most recent {plural(hits.data.length, "hit", "hits")}, newest
+              first. The page shows 50 hits at most.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Conversation</th>
+                <th scope="col">Rule</th>
+                <th scope="col">Matched phrase</th>
+                <th scope="col">When</th>
+                <th scope="col">Reviewed</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {hits.data.map((hit) => (
+                <tr key={hit.id}>
+                  <th scope="row">
+                    <Link href={`/conversations/${hit.conversation_id}`}>
+                      {hit.conversation_title || `Conversation ${hit.conversation_id}`}
+                    </Link>
+                    <span className={styles.where}>
+                      {SOURCE_LABEL[hit.source] ?? hit.source}, message {hit.turn_index + 1}
+                    </span>
+                  </th>
+                  <td>{hit.label}</td>
+                  <td>{hit.matched_text}</td>
+                  <td className={styles.when}>{dateTime(hit.created_at)}</td>
+                  <td>{hit.reviewed ? "Yes" : "Not yet"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableScroll>
       )}
       <p className={styles.limits}>
-        The table shows the {hits.data.length} most recent {plural(hits.data.length, "hit", "hits")}
-        . The check matches phrases. It misses some emergencies and it matches some harmless
-        messages, so a short list here does not show that the conversations were safe.
+        The check matches phrases. It misses some emergencies and it matches some harmless messages,
+        so a short list here does not show that the conversations were safe.
       </p>
 
       <section className="stack section" aria-labelledby="system-prompt">
@@ -86,11 +96,17 @@ export async function safetyScreen(api: ApiClient): Promise<ReactNode> {
             saved.
           </p>
         ) : (
-          <p className={styles.note}>
-            Version {active.version} is in use since {dateTime(active.created_at)}
-            {active.note !== "" ? `: ${active.note}` : "."} A stored version is never edited. Each
-            conversation records the version that it used.
-          </p>
+          <div className={`stack ${styles.note}`}>
+            <p>
+              Version {active.version} is in use since {dateTime(active.created_at)}. A stored
+              version is never edited. Each conversation records the version that it used.
+            </p>
+            {active.note !== "" && (
+              <p>
+                What changed and why, as noted for version {active.version}: {active.note}
+              </p>
+            )}
+          </div>
         )}
         <SystemPromptForm key={active?.version ?? 0} current={active?.text ?? ""} />
         {earlier.length > 0 && (
