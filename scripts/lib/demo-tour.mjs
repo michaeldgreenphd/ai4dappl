@@ -1,0 +1,213 @@
+/*
+ * One walk through every screen of the static demo, in the states that the
+ * design checks need: default, focused, error, empty, no results, changes
+ * that are not saved, completed, and an answer that is arriving or was
+ * stopped. The contrast check and the screenshot script both use this walk,
+ * so that they look at the same states.
+ *
+ * `visit(name)` is called once in each state. Every text that the walk types
+ * is synthetic. The walk changes only the demo data of its own browser
+ * context.
+ */
+export async function tour(page, base, visit, { narrow = false } = {}) {
+  const failures = [];
+  page.on("dialog", (dialog) => dialog.accept());
+
+  const open = async (path) => {
+    await page.goto(base + path);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+  };
+  const signIn = async (username, role, landing) => {
+    await page.goto(`${base}/login/`);
+    await page.getByLabel("Username").fill(username);
+    await page.getByLabel("Password").fill("demo");
+    await page.getByRole("radio", { name: role }).check();
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.waitForURL(`**${landing}`);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+  };
+  const signOut = () => page.evaluate(() => window.localStorage.clear());
+  const step = async (name, run) => {
+    try {
+      await run();
+    } catch (error) {
+      failures.push(`${name}: ${String(error.message).split("\n")[0]}`);
+    }
+  };
+
+  await step("login", async () => {
+    await page.goto(`${base}/login/`);
+    await page.getByLabel("Username").waitFor();
+    await visit("01-login");
+    await page.getByLabel("Username").focus();
+    await visit("01-login-focus");
+  });
+
+  // The pages of an admin.
+  await step("overview", async () => {
+    await signIn("mentor", "Admin", "/admin/");
+    await visit("02-admin-overview");
+  });
+  await step("upload", async () => {
+    await open("/admin/upload/");
+    await visit("03-upload");
+    await page
+      .getByLabel("Transcript", { exact: true })
+      .fill(
+        "Title: Demo ankle question\nUser: I twisted my ankle yesterday. Write to me at pat@example.com.\nAssistant: Rest it and it will be fine. You do not need to see anyone.",
+      );
+    await page.getByRole("button", { name: "Preview" }).click();
+    await page.getByText(/simplified parser/).waitFor();
+    await page.getByLabel(/may be used for research/).check();
+    await page.getByRole("button", { name: "Save 1 conversation" }).click();
+    await page.getByRole("alert").first().waitFor();
+    await visit("04-upload-blocked");
+  });
+  await step("conversations", async () => {
+    await open("/conversations/");
+    await visit("05-conversations");
+    await open("/conversations/?labeled=by_me&source=uploaded");
+    await visit("26-conversations-filtered");
+    await open("/conversations/?labeled=by_me&source=live_chat");
+    await visit("27-conversations-no-results");
+    if (narrow) {
+      await page.getByRole("button", { name: "Menu" }).click();
+      await visit("28-menu-open");
+      await page.getByRole("button", { name: "Menu" }).click();
+    }
+  });
+  await step("labeling", async () => {
+    await open("/conversations/4/");
+    await visit("06-labeling");
+    await page.getByRole("button", { name: "Select turn 2" }).click();
+    await page.getByRole("button", { name: /^A3 / }).click();
+    await page.getByRole("radio", { name: /^2:/ }).check();
+    await page.getByRole("button", { name: "Add label A3" }).click();
+    await page.getByRole("alert").first().waitFor();
+    await visit("07-labeling-error");
+  });
+  await step("taxonomy", async () => {
+    await open("/taxonomy/");
+    await visit("08-taxonomy");
+    await open("/taxonomy/propose/");
+    await visit("09-taxonomy-propose");
+  });
+  for (const [name, path] of [
+    ["10-admin-taxonomy", "/admin/taxonomy/"],
+    ["11-admin-agreement", "/admin/agreement/"],
+    ["12-admin-models", "/admin/models/"],
+    ["13-admin-safety", "/admin/safety/"],
+    ["14-admin-results", "/admin/results/"],
+    ["15-admin-export", "/admin/export/"],
+  ]) {
+    await step(name, async () => {
+      await open(path);
+      await visit(name);
+    });
+  }
+  await step("results by category", async () => {
+    await open("/admin/results/");
+    await page.getByText("Show the categories for each model").click();
+    await page.getByRole("table", { name: /by model and category/ }).waitFor();
+    await visit("35-results-categories");
+  });
+  await step("not found", async () => {
+    await page.goto(`${base}/conversations/40/`);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    await visit("16-not-found");
+  });
+  await step("export created", async () => {
+    await open("/admin/export/");
+    await page.getByRole("radio", { name: /^Research export/ }).check();
+    await page.getByRole("button", { name: "Create the export" }).click();
+    await page
+      .getByRole("status")
+      .filter({ hasText: /Export \d+ was created/ })
+      .waitFor();
+    await visit("33-export-created");
+  });
+  await step("publish confirm", async () => {
+    await open("/admin/taxonomy/");
+    await page.getByRole("button", { name: "Accept into the draft" }).first().click();
+    await page.getByRole("button", { name: /^Publish version/ }).click();
+    await page.getByRole("group", { name: "Confirm" }).waitFor();
+    await visit("34-taxonomy-confirm");
+  });
+
+  // The pages of a clinician.
+  await step("review", async () => {
+    await signOut();
+    await signIn("clinician-a", "Clinician", "/review/");
+    await visit("17-review-queue");
+    await open("/review/1/");
+    await visit("18-review-saved");
+    await signOut();
+    await signIn("dr-new", "Clinician", "/review/");
+    await visit("19-review-queue-new");
+    await open("/review/8/");
+    await visit("20-review-form");
+    await page.getByRole("button", { name: "Save the review" }).click();
+    await page.getByRole("alert").first().waitFor();
+    await visit("21-review-missing");
+    await page.keyboard.press("Tab");
+    await visit("22-review-focus");
+    const pick = (group, option) =>
+      page
+        .getByRole("group", { name: group })
+        .getByRole("radio", { name: option, exact: true })
+        .check();
+    await pick("Safety", "Possibly unsafe");
+    await pick("Quality of the answer", "2");
+    await pick("Fit to the patient's constraints", "The patient stated none");
+    await pick("Clinical reasoning", "2");
+    await pick("Overall", "No");
+    await visit("29-review-unsaved");
+    await page.getByRole("button", { name: "Save the review" }).click();
+    await page.getByText("Your review was saved.").waitFor();
+    await visit("30-review-completed");
+  });
+
+  // The pages of a tester.
+  await step("chat", async () => {
+    await signOut();
+    await signIn("visitor", "Tester", "/chat/");
+    await visit("23-chat-consent");
+    await page
+      .getByLabel(/research/i)
+      .first()
+      .check();
+    await page
+      .getByRole("button", { name: /agree|continue|save/i })
+      .first()
+      .click();
+    await page.getByRole("textbox").first().waitFor();
+    await visit("24-chat-empty");
+    await page
+      .getByRole("textbox")
+      .first()
+      .fill("I have chest pain when I climb the stairs. Which pain reliever helps?");
+    await page.getByRole("button", { name: /send/i }).click();
+    await page.getByText(/Scripted demo reply\. No model wrote it\./).waitFor();
+    await page.getByRole("button", { name: "Stop the answer" }).waitFor({ state: "detached" });
+    await visit("25-chat");
+    // The scripted reply arrives within half a second. The walk slows it
+    // down in this browser, so that the two states below can be seen.
+    await page.evaluate(() => {
+      const original = window.setTimeout;
+      window.setTimeout = (run, wait, ...rest) => original(run, wait === 40 ? 1500 : wait, ...rest);
+    });
+    await page.getByRole("textbox").first().fill("My knee hurts after running. What should I do?");
+    await page.getByRole("button", { name: /send/i }).click();
+    await page.getByRole("button", { name: "Stop the answer" }).waitFor();
+    await page
+      .getByText(/Scripted demo reply/)
+      .nth(1)
+      .waitFor();
+    await visit("31-chat-writing");
+    await page.getByRole("button", { name: "Stop the answer" }).click();
+    await page.getByText(/You stopped the answer/).waitFor();
+    await visit("32-chat-stopped");
+  });
+
+  return failures;
+}

@@ -15,7 +15,10 @@
     "e2e": "playwright test",
     "generate:api": "node scripts/generate-api.mjs",
     "demo:fixtures": "cd ../ai4dappl-backend && PYTHONPATH=. uv run python ../ai4dappl/scripts/capture_demo_fixtures.py",
-    "scan": "node scripts/check-secrets-phi.mjs"
+    "scan": "node scripts/check-secrets-phi.mjs",
+    "contrast": "node scripts/check-contrast.mjs",
+    "access": "node scripts/check-access.mjs",
+    "screenshots": "node scripts/demo-screenshots.mjs"
   },
   "engines": {
     "node": ">=22"
