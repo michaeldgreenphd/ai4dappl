@@ -1,0 +1,68 @@
+# Running the frontend and the backend together
+
+You need Node 22 with npm for this repo, and Python 3.12 with [uv](https://docs.astral.sh/uv/) for the backend. No API key is needed: the backend's mock provider answers chat messages.
+
+## 1. Put the two repos side by side
+
+```
+some-folder/
+  ai4dappl/           this repo
+  ai4dappl-backend/   the backend
+```
+
+## 2. Start the backend
+
+```bash
+cd ai4dappl-backend
+make install
+make dev
+```
+
+`make dev` creates the local database, loads the taxonomy and the synthetic seed conversations, and serves the API on http://localhost:8000. The API docs are at http://localhost:8000/docs.
+
+## 3. Start the frontend
+
+In a second terminal:
+
+```bash
+cd ai4dappl
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The frontend reads the backend address from `BACKEND_URL` (default `http://localhost:8000`). To change it, copy `.env.example` to `.env.local` and edit the value.
+
+## 4. Sign in
+
+The backend starts in open login mode. Type any username and any password, pick a role below the button and select "Sign in". The first login with a new username creates that user. You can switch role later from the account menu at the bottom of the sidebar.
+
+Every page shows the line "Demo login: anyone can sign in." while the backend is in open login mode.
+
+## When the API contract changes
+
+The backend owns the contract. After a change to a route or a schema:
+
+```bash
+cd ai4dappl-backend && make openapi
+cd ../ai4dappl && npm run generate:api
+```
+
+`npm run generate:api` reads `../ai4dappl-backend/openapi.json` by default. Set `BACKEND_OPENAPI` to use another path.
+
+## Tests and checks
+
+```bash
+npm test        # component tests
+npm run lint    # ESLint, type check, token check
+npm run scan    # keys and PHI patterns
+npm run e2e     # end-to-end test; starts both apps itself
+```
+
+## Production build
+
+`npm run build` counts as a production build unless `APP_ENV` is `development` or `test`. A production build asks the backend for its login mode. The build stops when the mode is open or when the backend cannot be reached. For a local demo build use `APP_ENV=development npm run build`.
+
+## Common problems
+
+- **"The backend cannot be reached"**: the backend is not running, or `BACKEND_URL` points to the wrong address.
+- **Type errors after pulling**: the generated client is out of date. Run `npm run generate:api`.

@@ -1,2 +1,22 @@
-# ai4dappl
-prototype of AI 4 the ppl platform
+# AI for People: frontend
+
+AI for People is a research platform for studying how AI chatbots answer health questions. Researchers collect conversations, label them against a failure taxonomy, have clinicians grade them without knowing which model wrote them, and export the results as datasets. It is a research tool, not a clinical service.
+
+This repo holds every page and the interface text. The backend repo, `ai4dappl-backend`, holds the data model, login, the taxonomy, the model providers, the safety layer, the PHI check, the statistics, the exports and the API contract.
+
+## Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+The app serves on http://localhost:3000 and expects the backend on http://localhost:8000. `docs/LOCAL_DEV.md` shows how to run both.
+
+## Where to read next
+
+- `AGENTS.md`: ground rules, commands and design rules. Read it before you change anything.
+- `docs/PROGRESS.md`: what is built and what is next.
+- `docs/PLAN.md`: the pages.
+- `docs/DESIGN.md`: fonts, colors and layout, with reasons.
+- `docs/DECISIONS.md`: decisions and their reasons.

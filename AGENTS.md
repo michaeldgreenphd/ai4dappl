@@ -41,7 +41,8 @@ src/
     api/[...path]/      proxy: forwards /api/* to the backend, cookies included
   api/
     schema.d.ts         generated from the backend's openapi.json; do not edit
-    client.ts           the typed client (openapi-fetch)
+    client.ts           the typed client for code that runs in the browser
+    server.ts           the typed client for server components
   components/           shared interface components
   lib/                  small helpers (session, stream reading, formatting)
   styles/               tokens.css and global.css
@@ -55,7 +56,7 @@ How the two repos depend on each other:
 
 - The backend defines the API and commits `openapi.json`.
 - `npm run generate:api` reads that file and writes `src/api/schema.d.ts`. By default it looks in `../ai4dappl-backend/openapi.json`; set `BACKEND_OPENAPI` to use another path.
-- Every request to the backend goes through `src/api/client.ts`. Do not call `fetch` on a backend path anywhere else.
+- Every request to the backend goes through `src/api/client.ts` (browser) or `src/api/server.ts` (server components). Do not call `fetch` on a backend path anywhere else. The one exception is the chat stream reader in `src/lib/`, which reads a response that the typed client cannot stream.
 - The browser never calls the backend directly. It calls `/api/...` on this app, and the proxy route forwards the request. The session cookie therefore belongs to this app's address.
 
 The backend supplies two pieces of text that this repo only displays: the consent text and the emergency guidance shown on a red-flag hit. Both are covered by hard rules and are versioned in the backend.
@@ -83,12 +84,13 @@ Every chat screen states in one line that this is a research tool and not a clin
 ## 5. How to work
 
 1. Read this file and `docs/PROGRESS.md` first. `docs/PLAN.md` lists the pages; the backend's `docs/PLAN.md` has the data model and the endpoints.
-2. Make a plan before a large change.
-3. Make small commits with clear messages. The message says what changed and why.
-4. Write a test for every new behavior.
-5. Record each decision and its reason in `docs/DECISIONS.md`.
-6. When a requirement is unclear, pick a reasonable default, record it in `docs/DECISIONS.md` and continue. If the question touches a hard rule, stop and ask.
-7. Update this file whenever a rule or a command changes. Keep it under about 250 lines.
+2. This repo uses Next.js 16, which differs from earlier versions (for example, `cookies()` and `params` are async). Before you use a Next.js API that this repo does not use yet, read its page in `node_modules/next/dist/docs/`.
+3. Make a plan before a large change.
+4. Make small commits with clear messages. The message says what changed and why.
+5. Write a test for every new behavior.
+6. Record each decision and its reason in `docs/DECISIONS.md`.
+7. When a requirement is unclear, pick a reasonable default, record it in `docs/DECISIONS.md` and continue. If the question touches a hard rule, stop and ask.
+8. Update this file whenever a rule or a command changes. Keep it under about 250 lines.
 
 ## 6. Definition of done
 

@@ -1,0 +1,15 @@
+# Install with: pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: check-secrets-phi
+        name: Scan for keys and PHI patterns
+        entry: node scripts/check-secrets-phi.mjs
+        language: system
+        pass_filenames: true
+      - id: check-tokens
+        name: Styles use design tokens
+        entry: node scripts/check-tokens.mjs
+        language: system
+        pass_filenames: false
+        files: \.(css|tsx?)$
