@@ -86,7 +86,7 @@ export function LoginForm({ showRolePicker }: { showRolePicker: boolean }) {
         <fieldset className={styles.roles}>
           <legend className={styles.rolesLegend}>Sign in as</legend>
           {ROLES.map((item) => (
-            <label key={item.value} className={styles.role}>
+            <label key={item.value} className="choice">
               <input
                 type="radio"
                 name="role"

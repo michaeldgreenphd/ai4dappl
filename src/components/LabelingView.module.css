@@ -1,24 +1,34 @@
+/*
+ * The conversation and the form side by side, when each has at least 20rem.
+ * Below that width they stack: the conversation first, then the form.
+ */
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--width-panel);
+  grid-template-columns:
+    minmax(var(--width-answer-min), var(--width-reading))
+    minmax(var(--width-answer-min), var(--width-rubric));
   align-items: start;
-  gap: var(--space-6);
+  gap: var(--space-8);
 }
 
-.side {
+.evidence {
   position: sticky;
   top: var(--space-4);
-  max-height: calc(100vh - var(--space-6));
-  padding-right: var(--space-2);
+  max-height: calc(100vh - var(--space-8));
   overflow-y: auto;
 }
 
-@media (max-width: 64rem) {
+.side {
+  min-width: 0;
+}
+
+@media (max-width: 60rem) {
   .split {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
   }
 
-  .side {
+  .evidence {
     position: static;
     max-height: none;
     overflow-y: visible;

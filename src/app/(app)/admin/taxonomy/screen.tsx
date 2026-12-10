@@ -5,14 +5,21 @@ import type { ApiClient } from "@/api/client";
 import { DownloadYaml } from "@/components/DownloadYaml";
 import { PageHeader } from "@/components/PageHeader";
 import { ProposalQueue } from "@/components/ProposalQueue";
-import { dateTime } from "@/lib/format";
+import { TableScroll } from "@/components/TableScroll";
+import { dateTime, plural } from "@/lib/format";
 
-const STATUS: Record<string, string> = { live: "Live", draft: "Draft", archived: "Archived" };
+const STATUS: Record<string, string> = {
+  live: "Live",
+  draft: "Draft",
+  archived: "Archived",
+};
 
 export async function adminTaxonomyScreen(api: ApiClient): Promise<ReactNode> {
   const [versions, pending] = await Promise.all([
     api.GET("/api/v1/admin/taxonomy"),
-    api.GET("/api/v1/admin/proposals", { params: { query: { status_filter: "pending" } } }),
+    api.GET("/api/v1/admin/proposals", {
+      params: { query: { status_filter: "pending" } },
+    }),
   ]);
   if (versions.data === undefined || pending.data === undefined) {
     return (
@@ -31,8 +38,9 @@ export async function adminTaxonomyScreen(api: ApiClient): Promise<ReactNode> {
         title="Which category proposals need a decision?"
         lead={
           <>
-            Accepting a proposal adds it to a draft version. The live taxonomy changes only when you
-            publish the draft. <Link href="/taxonomy">Read the live taxonomy</Link>
+            {pending.data.length} {plural(pending.data.length, "proposal is", "proposals are")}{" "}
+            waiting. Accepting a proposal adds it to a draft version. The live taxonomy changes only
+            when you publish the draft. <Link href="/taxonomy">Read the live taxonomy</Link>
           </>
         }
       />
@@ -40,40 +48,48 @@ export async function adminTaxonomyScreen(api: ApiClient): Promise<ReactNode> {
 
       <section className="stack section" aria-labelledby="versions">
         <h2 id="versions">Versions</h2>
-        <table className="table">
-          <thead>
-            <tr>
-              <th scope="col">Version</th>
-              <th scope="col">Status</th>
-              <th scope="col" className="num">
-                Categories
-              </th>
-              <th scope="col" className="num">
-                Labels that use it
-              </th>
-              <th scope="col">Published</th>
-              <th scope="col">Seed file</th>
-            </tr>
-          </thead>
-          <tbody>
-            {versions.data.versions.map((version) => (
-              <tr key={version.version}>
-                <td>{version.version}</td>
-                <td>{STATUS[version.status] ?? version.status}</td>
-                <td className="num">{version.category_count}</td>
-                <td className="num">{version.label_count}</td>
-                <td>{dateTime(version.published_at)}</td>
-                <td>
-                  <DownloadYaml version={version.version} />
-                </td>
+        <TableScroll label="Taxonomy versions" wide>
+          <table className="table">
+            <caption>
+              {versions.data.versions.length}{" "}
+              {plural(versions.data.versions.length, "version", "versions")}. A version that was
+              made from proposals has no seed file in the backend repo yet. Download it and commit
+              it there as taxonomy/v&lt;version&gt;.yaml.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Status</th>
+                <th scope="col" className="num">
+                  Categories
+                </th>
+                <th scope="col" className="num">
+                  Labels that use it
+                </th>
+                <th scope="col">Published</th>
+                <th scope="col">Seed file</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="muted small">
-          A version that was made from proposals has no seed file in the backend repo yet. Download
-          it and commit it there as taxonomy/v&lt;version&gt;.yaml.
-        </p>
+            </thead>
+            <tbody>
+              {versions.data.versions.map((version) => (
+                <tr key={version.version}>
+                  <th scope="row">{version.version}</th>
+                  <td>{STATUS[version.status] ?? version.status}</td>
+                  <td className="num">{version.category_count}</td>
+                  <td className="num">{version.label_count}</td>
+                  <td className="numeric">
+                    {dateTime(version.published_at) || (
+                      <span className="absent">Not published</span>
+                    )}
+                  </td>
+                  <td>
+                    <DownloadYaml version={version.version} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableScroll>
       </section>
     </>
   );

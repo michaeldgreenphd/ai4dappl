@@ -1,65 +1,102 @@
 /*
- * Design tokens. Every color, type size, space and radius in the interface
- * comes from this file. `npm run lint` fails on a raw value anywhere else.
- * docs/DESIGN.md explains the choices.
+ * Design tokens. Every color, type size, space, radius and width in the
+ * interface comes from this file. `npm run lint` fails on a raw value
+ * anywhere else. docs/design.md explains the choices, and
+ * docs/design-research.md is the research that they come from.
+ *
+ * The contrast figures in docs/design.md were computed for these exact
+ * values. A change to a color needs a new check (`npm run contrast`).
  */
 
 :root {
-  /* Color: one warm neutral palette, one accent for actions, one warning
-     color that is used for safety content only. */
-  --color-bg: #faf8f5;
-  --color-surface: #ffffff;
-  --color-sunken: #f2eee8;
-  --color-border: #ddd6cc;
-  --color-border-strong: #8a8378;
-  --color-text: #1f1d1a;
-  --color-text-muted: #5c564e;
-  --color-accent: #1b5e7b;
-  --color-accent-strong: #154a61;
-  --color-accent-soft: #e3eef3;
+  color-scheme: light;
+
+  /* Color: neutral surfaces, one accent for links, selection and the primary
+     action, and three colors with one fixed meaning each. */
+  --color-paper: #fafaf8; /* page background */
+  --color-surface: #ffffff; /* reading surface, inputs, overlays */
+  --color-subtle: #f3f4f2; /* restrained grouping */
+  --color-text: #202624; /* text and the focus ring */
+  --color-text-secondary: #53605a; /* metadata, hints, column headings */
+  --color-divider: #d8ddd9; /* separation that is also given by space; never an input boundary */
+  --color-control: #7a847e; /* boundaries of inputs and controls; never text */
+  --color-accent: #006b5e;
+  --color-accent-hover: #005347;
+  --color-accent-tint: #e6f2ef; /* the selected item */
   --color-on-accent: #ffffff;
-  --color-warning: #a4161a;
-  --color-warning-soft: #fcebea;
-  /* Chart marks: two steps of the neutral palette. A bar uses the strong step.
-     The safety grade bar runs warning, strong, soft (unsafe to safe). */
-  --color-chart-strong: #7d766b;
-  --color-chart-soft: #b8b0a4;
+  --color-error: #a32622; /* a failed or refused action, and the emergency guidance */
+  --color-error-tint: #fcedec;
+  --color-warning: #7a4b00; /* a finding that needs a decision before the next step */
+  --color-warning-tint: #fff4d6;
+  --color-success: #24613b; /* a completed operation; never a clinical judgment */
+  --color-success-tint: #eaf4ec;
+  --color-plot: #58675f; /* chart marks */
 
-  /* Type: one family for text, its monospace companion for codes.
-     Five sizes. */
-  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-md: 1.0625rem;
-  --text-lg: 1.375rem;
-  --text-xl: 1.875rem;
+  /* Type: one family, two weights, five pairs of size and line height. */
+  --font-ui:
+    "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-secondary: 0.875rem; /* 14px: metadata only */
+  --text-body: 1rem; /* 16px: reading, labels, tables */
+  --text-subheading: 1.125rem; /* 18px */
+  --text-section: 1.375rem; /* 22px */
+  --text-page: 1.75rem; /* 28px: one per page */
+  --leading-secondary: 1.25rem;
+  --leading-body: 1.5rem;
+  --leading-subheading: 1.625rem;
+  --leading-section: 1.75rem;
+  --leading-page: 2.125rem;
   --weight-regular: 400;
-  --weight-medium: 560;
-  --weight-bold: 700;
-  --leading-tight: 1.25;
-  --leading-normal: 1.55;
+  --weight-strong: 600;
 
-  /* Space: one scale. */
+  /* Space: one scale. The number is the size in quarter rems (4px). */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-hair: 0.125rem; /* 2px: optical corrections and the focus ring only */
 
-  /* Shape: one corner radius, one border. */
-  --radius: 6px;
-  --border: 1px solid var(--color-border);
-  --border-strong: 1px solid var(--color-border-strong);
-  --focus-ring: 2px solid var(--color-accent);
+  /* Sizes of controls and rows. These are minimum heights, never fixed ones. */
+  --control-height: 2.75rem; /* 44px */
+  --target-dense: 1.5rem; /* 24px: the smallest target, inside tables only */
+  --choice-size: 1.25rem; /* a radio button or a checkbox */
+  --row-standard: 3rem; /* 48px */
+  --row-compact: 2.5rem; /* 40px: short numeric tables only */
+
+  /* Shape. */
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-divider);
+  --border-control: var(--border-width) solid var(--color-control);
+  --radius-none: 0; /* tables and sections */
+  --radius-small: 2px; /* tags */
+  --radius-control: 4px; /* inputs and buttons */
+  --radius-overlay: 6px; /* overlays */
+  --radius-round: 50%; /* radio buttons only */
+  --shadow-overlay: 0 4px 16px rgb(32 38 36 / 12%); /* overlays only */
+  --focus-width: 3px;
+
+  /* Motion: none for repeated work. */
+  --motion-immediate: 0ms;
+  --motion-fade: 120ms;
 
   /* Layout widths. */
+  --width-reading: 68ch; /* one reading column, not the whole page */
   --width-sidebar: 13rem;
-  --width-content: 72rem;
-  --width-measure: 42rem;
-  --width-panel: 27rem;
-  --width-form: 22rem;
+  --width-content: 76rem;
+  --width-rubric: 28rem;
+  --width-form: 24rem;
+  --width-answer-min: 20rem;
+  --width-table: 56rem; /* a table with few columns: its numbers stay near their labels */
+  --width-table-wide: 44rem; /* a table with many columns scrolls sideways below this width */
+  --width-row-heading: 12rem; /* the least width of the first column of such a table */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fade: 0ms;
+  }
 }

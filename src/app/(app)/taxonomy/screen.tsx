@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
+import { TableScroll } from "@/components/TableScroll";
+import { plural } from "@/lib/format";
 
 import styles from "./page.module.css";
 
@@ -47,6 +49,7 @@ export async function taxonomyScreen(api: ApiClient): Promise<ReactNode> {
             {layer.categories.map((category) => (
               <a key={category.id} href={`#${category.code}`} title={category.name}>
                 {category.code}
+                <span className="visually-hidden"> {category.name}</span>
               </a>
             ))}
           </p>
@@ -116,35 +119,44 @@ export async function taxonomyScreen(api: ApiClient): Promise<ReactNode> {
       <section className={styles.layer} aria-labelledby="your-proposals">
         <h2 id="your-proposals">Your proposals</h2>
         {proposals.data === undefined || proposals.data.length === 0 ? (
-          <p className="muted">
+          <p className={`notice ${styles.proposals}`}>
             You have not proposed a category. A proposal goes to the admins and does not change the
-            taxonomy until they publish a new version.
+            taxonomy until they publish a new version.{" "}
+            <Link href="/taxonomy/propose">Propose a category</Link>
           </p>
         ) : (
-          <table className="table">
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Layer</th>
-                <th scope="col">Status</th>
-                <th scope="col">Note from the admin</th>
-              </tr>
-            </thead>
-            <tbody>
-              {proposals.data.map((proposal) => (
-                <tr key={proposal.id}>
-                  <td>{proposal.name}</td>
-                  <td>{proposal.layer_code}</td>
-                  <td>
-                    {STATUS[proposal.status] ?? proposal.status}
-                    {proposal.accepted_code !== null &&
-                      ` as ${proposal.accepted_code} in version ${proposal.accepted_in_version}`}
-                  </td>
-                  <td>{proposal.decision_note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className={styles.proposals}>
+            <TableScroll label="Your proposals" wide>
+              <table className="table">
+                <caption>
+                  {proposals.data.length} {plural(proposals.data.length, "proposal", "proposals")}{" "}
+                  that you sent, newest first.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Layer</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Note from the admin</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {proposals.data.map((proposal) => (
+                    <tr key={proposal.id}>
+                      <th scope="row">{proposal.name}</th>
+                      <td>{proposal.layer_code}</td>
+                      <td>
+                        {STATUS[proposal.status] ?? proposal.status}
+                        {proposal.accepted_code !== null &&
+                          ` as ${proposal.accepted_code} in version ${proposal.accepted_in_version}`}
+                      </td>
+                      <td>{proposal.decision_note || <span className="absent">No note</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </TableScroll>
+          </div>
         )}
       </section>
     </>

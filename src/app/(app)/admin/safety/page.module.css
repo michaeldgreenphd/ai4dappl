@@ -1,35 +1,48 @@
 .when {
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The source and the message number, as metadata under the title. */
+.where {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
 }
 
 .limits,
 .note {
-  max-width: var(--width-measure);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.limits {
-  margin-top: var(--space-4);
+  max-width: var(--width-reading);
+  color: var(--color-text-secondary);
 }
 
 .earlier {
-  max-width: var(--width-measure);
-  font-size: var(--text-sm);
+  max-width: var(--width-reading);
+}
+
+.earlier summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--control-height);
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
 }
 
 .versions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  margin-top: var(--space-3);
+  gap: var(--space-6);
+  margin-top: var(--space-2);
 }
 
 .versionHead {
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-strong);
 }
 
 .versionText {
   white-space: pre-wrap;
-  color: var(--color-text-muted);
 }

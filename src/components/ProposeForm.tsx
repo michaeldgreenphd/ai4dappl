@@ -73,9 +73,10 @@ export function ProposeForm({
   if (sent !== null) {
     return (
       <div className="stack">
-        <p className="notice" role="status">
-          Your proposal &quot;{sent.name}&quot; was sent to the admins. The taxonomy does not
-          change until they publish a new version.
+        <p className="notice notice-success" role="status">
+          <span className="notice-title">Sent.</span> Your proposal &quot;
+          {sent.name}&quot; was sent to the admins. The taxonomy does not change until they publish
+          a new version.
         </p>
         <p className="row">
           {conversationId !== null && (
@@ -179,12 +180,15 @@ export function ProposeForm({
           checked={twoSided}
           onChange={(event) => setTwoSided(event.target.checked)}
         />
-        This is a two-sided category: the failure can go in two directions, such as too much and
-        too little.
+        This is a two-sided category: the failure can go in two directions, such as too much and too
+        little.
       </label>
       {twoSided && (
         <fieldset className="stack-tight">
           <legend className="label">Directions</legend>
+          <span className="hint">
+            A code uses lowercase letters, digits and underscores, for example over and under.
+          </span>
           {directions.map((direction, index) => (
             <div key={index} className={styles.direction}>
               <div className="field">
@@ -194,7 +198,6 @@ export function ProposeForm({
                 <input
                   id={`direction-code-${index}`}
                   className="input"
-                  placeholder={index === 0 ? "over" : "under"}
                   value={direction.code}
                   onChange={(event) => setDirection(index, { code: event.target.value })}
                 />
@@ -212,7 +215,6 @@ export function ProposeForm({
               </div>
             </div>
           ))}
-          <span className="hint">A code uses lowercase letters, digits and underscores.</span>
         </fieldset>
       )}
       {error !== null && (

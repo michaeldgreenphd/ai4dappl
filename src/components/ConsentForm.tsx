@@ -108,8 +108,8 @@ export function ConsentForm({
 
       {mode === "change" && !research && (
         <p className="notice">
-          Without the first permission you cannot use the chat. Your earlier conversations are
-          then also left out of later exports.
+          Without the first permission you cannot use the chat. Your earlier conversations are then
+          also left out of later exports.
         </p>
       )}
       {error !== null && (
@@ -118,8 +118,8 @@ export function ConsentForm({
         </p>
       )}
       {saved && (
-        <p className="notice" role="status">
-          Your choices were saved.
+        <p className="notice notice-success" role="status">
+          <span className="notice-title">Saved.</span> Your choices were saved.
         </p>
       )}
       <div className="row">
@@ -127,7 +127,7 @@ export function ConsentForm({
           {mode === "first" ? "Agree and start" : "Save my choices"}
         </button>
         {mode === "first" && !research && (
-          <span className="muted small">Tick the first box to start.</span>
+          <span className="muted">Tick the first box to start.</span>
         )}
       </div>
       <p className="muted small">Consent text version {document.version}</p>

@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
+import { RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
-import { dateTime } from "@/lib/format";
+import { TableScroll } from "@/components/TableScroll";
+import { dateTime, plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
 
 import styles from "./page.module.css";
@@ -55,48 +57,94 @@ export async function conversationsScreen(
     return text === "" ? "/conversations" : `/conversations?${text}`;
   }
 
+  const filtered = labeled !== "any" || source !== undefined;
+  const active = [
+    labeled !== "any" ? LABELED.find((item) => item.value === labeled)?.label : null,
+    source !== undefined ? sourceName(source) : null,
+  ].filter((name) => name !== null);
+
   return (
     <>
       <PageHeader title="Which conversations need labels?" />
+      <RememberList name="conversations" href={href({})} />
       <nav className={styles.filters} aria-label="Filters">
-        <ul>
-          {LABELED.map((item) => (
-            <li key={item.value}>
-              <Link
-                href={href({ labeled: item.value })}
-                aria-current={labeled === item.value ? "true" : undefined}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <ul>
-          {SOURCES.map((item) => (
-            <li key={item.value}>
-              <Link
-                href={href({ source: item.value })}
-                aria-current={(source ?? "") === item.value ? "true" : undefined}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.filter}>
+          <span id="filter-labels" className={styles.filterName}>
+            Your labels
+          </span>
+          <ul aria-labelledby="filter-labels">
+            {LABELED.map((item) => (
+              <li key={item.value}>
+                <Link
+                  href={href({ labeled: item.value })}
+                  aria-current={labeled === item.value ? "true" : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.filter}>
+          <span id="filter-source" className={styles.filterName}>
+            Source
+          </span>
+          <ul aria-labelledby="filter-source">
+            {SOURCES.map((item) => (
+              <li key={item.value}>
+                <Link
+                  href={href({ source: item.value })}
+                  aria-current={(source ?? "") === item.value ? "true" : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {filtered && (
+          <Link className={styles.clear} href="/conversations">
+            Clear the filters
+          </Link>
+        )}
       </nav>
 
       {data === undefined ? (
         <p className="notice notice-error" role="alert">
-          The list could not be loaded. Reload the page to try again.
+          <span className="notice-title">Not loaded.</span> The list could not be loaded. Reload the
+          page to try again.
         </p>
       ) : data.items.length === 0 ? (
-        <p className="muted">No conversation matches these filters.</p>
+        filtered ? (
+          <p className="notice">
+            No conversation matches the filters {active.join(" and ")}.{" "}
+            <Link href="/conversations">Clear the filters</Link>
+          </p>
+        ) : (
+          <p className="notice">
+            There are no conversations yet. An admin can upload conversations, and an ended chat
+            appears here too.
+          </p>
+        )
       ) : (
-        <>
+        <TableScroll label="Conversations" wide>
           <table className="table">
+            <caption>
+              {filtered
+                ? `${data.total} ${plural(data.total, "conversation matches", "conversations match")} ` +
+                  `the ${plural(active.length, "filter", "filters")} ${active.join(" and ")}`
+                : `${data.total} ${plural(data.total, "conversation", "conversations")}`}
+              , the newest first.
+              {data.total > data.items.length
+                ? ` The table shows the newest ${data.items.length}.`
+                : ""}
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Conversation</th>
+                <th scope="col" className="num">
+                  ID
+                </th>
                 <th scope="col">Source</th>
                 <th scope="col" className="num">
                   Turns
@@ -110,29 +158,25 @@ export async function conversationsScreen(
             <tbody>
               {data.items.map((item) => (
                 <tr key={item.id}>
-                  <td>
+                  <th scope="row">
                     <Link href={`/conversations/${item.id}`}>{item.title}</Link>
                     {item.has_red_flag && (
                       <>
                         {" "}
-                        <span className="tag tag-warning">Red-flag check</span>
+                        <span className="tag tag-red-flag">Red-flag check</span>
                       </>
                     )}
-                  </td>
+                  </th>
+                  <td className="num">{item.id}</td>
                   <td>{sourceName(item.source)}</td>
                   <td className="num">{item.turn_count}</td>
                   <td className="num">{item.my_label_count}</td>
-                  <td>{dateTime(item.created_at)}</td>
+                  <td className={`numeric ${styles.when}`}>{dateTime(item.created_at)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {data.total > data.items.length && (
-            <p className="muted small">
-              Showing the newest {data.items.length} of {data.total}.
-            </p>
-          )}
-        </>
+        </TableScroll>
       )}
     </>
   );

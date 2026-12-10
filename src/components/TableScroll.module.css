@@ -1,0 +1,40 @@
+.wrap {
+  min-width: 0;
+}
+
+.hint {
+  margin-bottom: var(--space-2);
+}
+
+/*
+ * The area is the containing block of its content, so that a visually hidden
+ * label inside the table cannot widen the page. It is also a size container:
+ * the caption takes its width from the area, not from the table.
+ */
+.scroll {
+  position: relative;
+  overflow-x: auto;
+  container-type: inline-size;
+}
+
+.scroll[data-fits="true"] {
+  overflow-x: visible;
+}
+
+.scroll[data-wide="true"] > table {
+  min-width: var(--width-table-wide);
+}
+
+/* The first column names the row. It keeps a width at which a name reads as
+   a phrase, not as one word per line. */
+.scroll[data-wide="true"] > table th:first-child {
+  min-width: var(--width-row-heading);
+}
+
+/* The caption wraps at the visible width and stays in view while the table
+   scrolls sideways. */
+.scroll > table > caption {
+  position: sticky;
+  left: 0;
+  max-width: min(100cqw, var(--width-reading));
+}

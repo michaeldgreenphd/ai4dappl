@@ -18,5 +18,5 @@ The app serves on http://localhost:3000 and expects the backend on http://localh
 - `AGENTS.md`: ground rules, commands and design rules. Read it before you change anything.
 - `docs/PROGRESS.md`: what is built and what is next.
 - `docs/PLAN.md`: the pages.
-- `docs/DESIGN.md`: fonts, colors and layout, with reasons.
+- `docs/design.md`: the design system (tokens, colors, shared classes, checks). `docs/design-research.md` is the research behind it, and `docs/design-pass.md` has the screenshots and the checklist results.
 - `docs/DECISIONS.md`: decisions and their reasons.

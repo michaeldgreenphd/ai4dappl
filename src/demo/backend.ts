@@ -60,7 +60,9 @@ type SuccessOf<K> =
     ? { [C in keyof R & SuccessCode]: JsonOf<R[C]> }[keyof R & SuccessCode]
     : never;
 type BodyOf<K> =
-  OperationOf<K> extends { requestBody: { content: { "application/json": infer B } } }
+  OperationOf<K> extends {
+    requestBody: { content: { "application/json": infer B } };
+  }
     ? B
     : undefined;
 
@@ -979,7 +981,10 @@ const ROUTES: Routes = {
         notes: `Draft based on version ${state.live.version}.`,
         layers: state.live.layers.map((layer) => ({
           ...layer,
-          categories: layer.categories.map((category) => ({ ...category, id: newId(state) })),
+          categories: layer.categories.map((category) => ({
+            ...category,
+            id: newId(state),
+          })),
         })),
       };
       data.versions.unshift({
@@ -1108,7 +1113,10 @@ const ROUTES: Routes = {
       if (line.trim() === "") {
         return false;
       }
-      const record = JSON.parse(line) as { source: string; reviews?: unknown[] };
+      const record = JSON.parse(line) as {
+        source: string;
+        reviews?: unknown[];
+      };
       return (
         sources.some((source) => source === record.source) &&
         (!body.reviewed_only || (record.reviews?.length ?? 0) > 0)
@@ -1186,7 +1194,12 @@ const CHUNK_DELAY_MS = 40;
  * stream starts, as in the backend. The red-flag check runs on the message
  * first, and its guidance is sent ahead of the scripted reply.
  */
-function chatMessage(state: DemoState, id: string | undefined, body: unknown): Response {
+function chatMessage(
+  state: DemoState,
+  id: string | undefined,
+  body: unknown,
+  signal?: AbortSignal,
+): Response {
   const user = currentUser(state);
   const item = ownChat(state, user, id);
   requireChatConsent(state, user);
@@ -1236,20 +1249,34 @@ function chatMessage(state: DemoState, id: string | undefined, body: unknown): R
       if (guidance.length > 0) {
         send(controller, { type: "red_flag", items: guidance });
       }
+      let shown = "";
+      let stopped = false;
       for (const chunk of replyChunks(reply)) {
         await wait(CHUNK_DELAY_MS);
+        if (signal?.aborted) {
+          stopped = true;
+          break;
+        }
+        shown += chunk;
         send(controller, { type: "delta", text: chunk });
+      }
+      // The tester stopped the answer before any of it arrived: store nothing,
+      // as the backend does.
+      if (stopped && shown === "") {
+        controller.error(new DOMException("The answer was stopped.", "AbortError"));
+        return;
       }
       // Read the state again: another request may have changed it meanwhile.
       const latest = loadState();
       const stored = latest.conversations.find(
         (entry) => entry.conversation.id === conversation.id,
       );
+      // A stopped answer keeps the part that had arrived, as in the backend.
       const answer: Schemas["TurnPublic"] = {
         id: newId(latest),
         index: index + 1,
         role: "assistant",
-        text: reply,
+        text: stopped ? shown : reply,
         red_flags: [],
         created_at: nowIso(),
       };
@@ -1258,11 +1285,18 @@ function chatMessage(state: DemoState, id: string | undefined, body: unknown): R
         stored.last_activity_at = answer.created_at;
         saveState(latest);
       }
+      if (stopped) {
+        controller.error(new DOMException("The answer was stopped.", "AbortError"));
+        return;
+      }
       send(controller, { type: "done", turn: answer });
       controller.close();
     },
   });
-  return new Response(stream, { status: 200, headers: { "content-type": "text/event-stream" } });
+  return new Response(stream, {
+    status: 200,
+    headers: { "content-type": "text/event-stream" },
+  });
 }
 
 async function exportDownload(state: DemoState, id: string | undefined): Promise<Response> {
@@ -1291,7 +1325,7 @@ export async function handleDemoRequest(request: Request): Promise<Response> {
   try {
     const message = /^\/api\/v1\/chat\/conversations\/([^/]+)\/messages$/.exec(path);
     if (method === "POST" && message !== null) {
-      return chatMessage(state, message[1], await readBody(request));
+      return chatMessage(state, message[1], await readBody(request), request.signal);
     }
     const download = /^\/api\/v1\/admin\/exports\/([^/]+)\/download$/.exec(path);
     if (method === "GET" && download !== null) {

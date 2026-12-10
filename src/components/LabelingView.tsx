@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { Schemas } from "@/api/client";
 import { useTurnSelection } from "@/lib/useTurnSelection";
 
+import { EvidencePane } from "./EvidencePane";
 import { LabelPanel } from "./LabelPanel";
 import styles from "./LabelingView.module.css";
 import { Transcript } from "./Transcript";
@@ -21,14 +22,14 @@ export function LabelingView({ detail, taxonomy }: Props) {
 
   return (
     <div className={styles.split}>
-      <section aria-label="Conversation">
+      <EvidencePane>
         <Transcript
           turns={detail.conversation.turns}
           labels={labels}
           selected={selected}
           onToggle={toggle}
         />
-      </section>
+      </EvidencePane>
       <aside className={styles.side} aria-label="Labels">
         <LabelPanel
           taxonomy={taxonomy}

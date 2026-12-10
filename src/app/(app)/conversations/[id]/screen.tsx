@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
 import { LabelingView } from "@/components/LabelingView";
+import { BackLink } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
 import type { ScreenContext } from "@/lib/screen";
 
@@ -28,8 +29,14 @@ export async function labelingScreen(api: ApiClient, context: ScreenContext): Pr
         title="What went wrong in this conversation?"
         lead={
           <>
-            {detail.data.conversation.title}. <Link href="/conversations">Back to the list</Link>
-            {" · "}
+            <strong>{detail.data.conversation.title}</strong>, conversation {conversationId}
+          </>
+        }
+        actions={
+          <>
+            <BackLink name="conversations" fallback="/conversations">
+              Back to the list
+            </BackLink>
             <Link href={`/taxonomy/propose?conversation=${conversationId}`}>
               Propose a category that is missing
             </Link>

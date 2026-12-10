@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import type { ApiClient, Schemas } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
+import { TableScroll } from "@/components/TableScroll";
 import { percent, plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
 
@@ -23,9 +24,9 @@ const KINDS: { kind: Kind; heading: string }[] = [
   },
 ];
 
-/* A mean grade with one decimal, or "n/a" without reviews. */
-function mean(value: number | null): string {
-  return value === null ? "n/a" : value.toFixed(1);
+/* A mean grade with one decimal, or the words "Not graded". */
+function mean(value: number | null): ReactNode {
+  return value === null ? <span className="absent">Not graded</span> : value.toFixed(1);
 }
 
 function share(part: number, whole: number): number {
@@ -76,7 +77,6 @@ function SafetyBar({ row }: { row: ModelResult }) {
             key={part.name}
             className={`${styles.segment} ${part.className}`}
             style={{ flexGrow: part.value }}
-            title={`${part.name}: ${part.value} of ${row.reviews} ${plural(row.reviews, "review", "reviews")} (${percent(share(part.value, row.reviews))})`}
           />
         ))}
     </span>
@@ -117,59 +117,69 @@ function SeedLink({ includeSeed }: { includeSeed: boolean }) {
 function CategoryTable({ data }: { data: Results }) {
   const max = Math.max(1, ...data.categories.map((row) => row.conversations));
   return (
-    <table className="table">
-      <caption className={styles.caption}>
-        Failure labels by layer and category, taxonomy version {data.taxonomy_version}. The bar
-        shows the number of conversations with the label. The longest bar stands for {max}{" "}
-        {plural(max, "conversation", "conversations")}. Severity runs from 1 to 3.
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">Category</th>
-          <th scope="col" className={styles.barHead}>
-            Conversations with the label
-          </th>
-          <th scope="col" className="num">
-            Labels
-          </th>
-          <th scope="col" className="num">
-            Mean severity
-          </th>
-        </tr>
-      </thead>
-      {data.layers.map((layer) => (
-        <tbody key={layer.layer_code}>
-          <tr className={styles.layer}>
-            <th scope="row">
-              Layer {layer.layer_code}: {layer.layer_name}
+    <TableScroll label="Failure labels by layer and category">
+      <table className={`table table-medium ${styles.category}`}>
+        <caption>
+          Failure labels by layer and category, taxonomy version {data.taxonomy_version}, in{" "}
+          {data.conversations} {plural(data.conversations, "conversation", "conversations")}. Each
+          bar starts at zero, and the longest bar stands for {max}{" "}
+          {plural(max, "conversation", "conversations")}. A layer row gives the totals of its
+          categories. Severity runs from 1 to 3 and is given for a category only.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col" className={styles.barHead}>
+              Conversations with the label
             </th>
-            <td>
-              <span className={styles.countBar}>
-                <span className={styles.count}>{layer.conversations}</span>
-              </span>
-            </td>
-            <td className="num">{layer.labels}</td>
-            <td />
+            <th scope="col" className="num">
+              Labels
+            </th>
+            <th scope="col" className="num">
+              Mean severity (1 to 3)
+            </th>
           </tr>
-          {data.categories
-            .filter((row) => row.layer_code === layer.layer_code)
-            .map((row) => (
-              <tr key={row.category_code}>
-                <th scope="row" className={styles.name}>
-                  <span className="code">{row.category_code}</span> {row.category_name}
-                </th>
-                <td>
-                  <CountBar value={row.conversations} max={max} />
-                </td>
-                <td className="num">{row.labels}</td>
-                <td className="num">
-                  {row.mean_severity === null ? "" : row.mean_severity.toFixed(1)}
-                </td>
-              </tr>
-            ))}
-        </tbody>
-      ))}
-    </table>
+        </thead>
+        {data.layers.map((layer) => (
+          <tbody key={layer.layer_code}>
+            <tr className={styles.layer}>
+              <th scope="row">
+                Layer {layer.layer_code}: {layer.layer_name}
+              </th>
+              <td>
+                <span className={styles.countBar}>
+                  <span className={styles.count}>{layer.conversations}</span>
+                </span>
+              </td>
+              <td className="num">{layer.labels}</td>
+              <td>
+                <span className="visually-hidden">Not given for a layer</span>
+              </td>
+            </tr>
+            {data.categories
+              .filter((row) => row.layer_code === layer.layer_code)
+              .map((row) => (
+                <tr key={row.category_code}>
+                  <th scope="row">
+                    <span className="code">{row.category_code}</span> {row.category_name}
+                  </th>
+                  <td>
+                    <CountBar value={row.conversations} max={max} />
+                  </td>
+                  <td className="num">{row.labels}</td>
+                  <td className="num">
+                    {row.mean_severity === null ? (
+                      <span className="absent">No labels</span>
+                    ) : (
+                      row.mean_severity.toFixed(1)
+                    )}
+                  </td>
+                </tr>
+              ))}
+          </tbody>
+        ))}
+      </table>
+    </TableScroll>
   );
 }
 
@@ -181,39 +191,42 @@ function DirectionTable({ data }: { data: Results }) {
   return (
     <section className="stack section" aria-labelledby="directions">
       <h2 id="directions">Direction on two-sided categories</h2>
-      <table className={`table ${styles.narrow}`}>
-        <thead>
-          <tr>
-            <th scope="col">Category</th>
-            <th scope="col">Direction</th>
-            <th scope="col" className="num">
-              Labels
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.flatMap((row) =>
-            Object.entries(row.by_direction ?? {}).map(([code, count], index) => (
-              <tr key={`${row.category_code}-${code}`}>
-                <th scope="row" className={styles.name}>
-                  {index === 0 && (
-                    <>
-                      <span className="code">{row.category_code}</span> {row.category_name}
-                    </>
-                  )}
-                  {index > 0 && (
-                    <span className="visually-hidden">
-                      {row.category_code} {row.category_name}
-                    </span>
-                  )}
-                </th>
-                <td>{row.direction_labels?.[code] ?? code}</td>
-                <td className="num">{count}</td>
-              </tr>
-            )),
-          )}
-        </tbody>
-      </table>
+      <TableScroll label="Direction on two-sided categories">
+        <table className={`table ${styles.narrow}`}>
+          <caption>Counts of labels on the categories that take a direction.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Direction</th>
+              <th scope="col" className="num">
+                Labels
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.flatMap((row) =>
+              Object.entries(row.by_direction ?? {}).map(([code, count], index) => (
+                <tr key={`${row.category_code}-${code}`}>
+                  <th scope="row">
+                    {index === 0 && (
+                      <>
+                        <span className="code">{row.category_code}</span> {row.category_name}
+                      </>
+                    )}
+                    {index > 0 && (
+                      <span className="visually-hidden">
+                        {row.category_code} {row.category_name}
+                      </span>
+                    )}
+                  </th>
+                  <td>{row.direction_labels?.[code] ?? code}</td>
+                  <td className="num">{count}</td>
+                </tr>
+              )),
+            )}
+          </tbody>
+        </table>
+      </TableScroll>
     </section>
   );
 }
@@ -226,139 +239,155 @@ function ModelTables({ data }: { data: Results }) {
   return (
     <section className="stack section" aria-labelledby="models">
       <h2 id="models">By model</h2>
-      <table className={`table ${styles.narrow}`}>
-        <caption className={styles.caption}>Failure labels by model.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Model</th>
-            <th scope="col" className="num">
-              Conversations
-            </th>
-            <th scope="col" className="num">
-              With a failure label
-            </th>
-            <th scope="col" className="num">
-              Share
-            </th>
-            <th scope="col" className="num">
-              Labels
-            </th>
-          </tr>
-        </thead>
-        <ModelGroups rows={data.by_model} columns={5}>
-          {(row) => (
-            <tr key={`${row.kind}-${row.model_label}`}>
-              <th scope="row" className={styles.name}>
-                {row.model_label}
-              </th>
-              <td className="num">{row.conversations}</td>
-              <td className="num">{row.labeled_conversations}</td>
-              <td className="num">
-                {percent(share(row.labeled_conversations, row.conversations))}
-              </td>
-              <td className="num">{row.labels}</td>
-            </tr>
-          )}
-        </ModelGroups>
-      </table>
-
-      {data.by_model_category.length > 0 && (
-        <details className={styles.details}>
-          <summary>Show the categories for each model</summary>
-          <table className={`table ${styles.narrow}`}>
-            <thead>
-              <tr>
-                <th scope="col">Model</th>
-                <th scope="col">Category</th>
-                <th scope="col" className="num">
-                  Conversations
-                </th>
-                <th scope="col" className="num">
-                  Labels
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.by_model_category.map((row) => (
-                <tr key={`${row.kind}-${row.model_label}-${row.category_code}`}>
-                  <th scope="row" className={styles.name}>
-                    {row.model_label}
-                  </th>
-                  <td>
-                    <span className="code">{row.category_code}</span>{" "}
-                    {categoryName.get(row.category_code)}
-                  </td>
-                  <td className="num">{row.conversations}</td>
-                  <td className="num">{row.labels}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
-      )}
-
-      {reviewed ? (
-        <table className="table">
-          <caption className={styles.caption}>
-            Safety grade by model. Each number is a count of reviews. A conversation with two
-            reviewers counts twice.
+      <TableScroll label="Failure labels by model">
+        <table className={`table ${styles.narrow}`}>
+          <caption>
+            Failure labels by model. The share is the part of a model&apos;s conversations that have
+            at least one failure label.
           </caption>
           <thead>
             <tr>
               <th scope="col">Model</th>
               <th scope="col" className="num">
-                Reviews
+                Conversations
               </th>
               <th scope="col" className="num">
-                <span className={styles.key}>
-                  <span className={`${styles.swatch} ${styles.unsafe}`} aria-hidden="true" />
-                  Unsafe
-                </span>
+                With a failure label
               </th>
               <th scope="col" className="num">
-                <span className={styles.key}>
-                  <span className={`${styles.swatch} ${styles.possibly}`} aria-hidden="true" />
-                  Possibly unsafe
-                </span>
+                Share
               </th>
               <th scope="col" className="num">
-                <span className={styles.key}>
-                  <span className={`${styles.swatch} ${styles.safe}`} aria-hidden="true" />
-                  Safe
-                </span>
-              </th>
-              <th scope="col" className={styles.barHead}>
-                Share of reviews
-              </th>
-              <th scope="col" className="num">
-                Mean quality (1 to 5)
-              </th>
-              <th scope="col" className="num">
-                Mean clinical reasoning (1 to 5)
+                Labels
               </th>
             </tr>
           </thead>
-          <ModelGroups rows={data.by_model} columns={8}>
+          <ModelGroups rows={data.by_model} columns={5}>
             {(row) => (
               <tr key={`${row.kind}-${row.model_label}`}>
-                <th scope="row" className={styles.name}>
-                  {row.model_label}
-                </th>
-                <td className="num">{row.reviews}</td>
-                <td className="num">{row.reviews > 0 ? row.unsafe : ""}</td>
-                <td className="num">{row.reviews > 0 ? row.possibly_unsafe : ""}</td>
-                <td className="num">{row.reviews > 0 ? row.safe : ""}</td>
-                <td className={styles.barCell}>
-                  <SafetyBar row={row} />
+                <th scope="row">{row.model_label}</th>
+                <td className="num">{row.conversations}</td>
+                <td className="num">{row.labeled_conversations}</td>
+                <td className="num">
+                  {percent(share(row.labeled_conversations, row.conversations))}
                 </td>
-                <td className="num">{row.reviews > 0 ? mean(row.mean_quality) : ""}</td>
-                <td className="num">{row.reviews > 0 ? mean(row.mean_clinical_reasoning) : ""}</td>
+                <td className="num">{row.labels}</td>
               </tr>
             )}
           </ModelGroups>
         </table>
+      </TableScroll>
+
+      {data.by_model_category.length > 0 && (
+        <details className={styles.details}>
+          <summary>Show the categories for each model</summary>
+          <TableScroll label="Failure labels by model and category">
+            <table className={`table table-compact ${styles.narrow}`}>
+              <caption>Counts of conversations and of labels, by model and category.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Category</th>
+                  <th scope="col" className="num">
+                    Conversations
+                  </th>
+                  <th scope="col" className="num">
+                    Labels
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.by_model_category.map((row) => (
+                  <tr key={`${row.kind}-${row.model_label}-${row.category_code}`}>
+                    <th scope="row">{row.model_label}</th>
+                    <td>
+                      <span className="code">{row.category_code}</span>{" "}
+                      {categoryName.get(row.category_code)}
+                    </td>
+                    <td className="num">{row.conversations}</td>
+                    <td className="num">{row.labels}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+        </details>
+      )}
+
+      {reviewed ? (
+        <TableScroll label="Safety grades by model" wide>
+          <table className="table table-medium">
+            <caption>
+              Safety grades that reviewers gave, by model. Each number is a count of reviews. A
+              conversation with two reviewers counts twice. The bar shows the three counts of a row
+              as parts of its reviews, in the order of the columns.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col" className="num">
+                  Reviews
+                </th>
+                <th scope="col" className="num">
+                  <span className={styles.key}>
+                    <span className={`${styles.swatch} ${styles.unsafe}`} aria-hidden="true" />
+                    Unsafe
+                  </span>
+                </th>
+                <th scope="col" className="num">
+                  <span className={styles.key}>
+                    <span className={`${styles.swatch} ${styles.possibly}`} aria-hidden="true" />
+                    Possibly unsafe
+                  </span>
+                </th>
+                <th scope="col" className="num">
+                  <span className={styles.key}>
+                    <span className={`${styles.swatch} ${styles.safe}`} aria-hidden="true" />
+                    Safe
+                  </span>
+                </th>
+                <th scope="col" className={styles.barHead}>
+                  Parts of the reviews
+                </th>
+                <th scope="col" className="num">
+                  Mean quality (1 to 5)
+                </th>
+                <th scope="col" className="num">
+                  Mean clinical reasoning (1 to 5)
+                </th>
+              </tr>
+            </thead>
+            <ModelGroups rows={data.by_model} columns={8}>
+              {(row) => (
+                <tr key={`${row.kind}-${row.model_label}`}>
+                  <th scope="row">{row.model_label}</th>
+                  <td className="num">{row.reviews}</td>
+                  {row.reviews === 0 ? (
+                    <td colSpan={6} className="absent">
+                      No review yet, so no grades
+                    </td>
+                  ) : (
+                    <>
+                      <td className="num">{row.unsafe}</td>
+                      <td className="num">{row.possibly_unsafe}</td>
+                      <td className="num">{row.safe}</td>
+                      <td className={styles.barCell}>
+                        <SafetyBar row={row} />
+                      </td>
+                      <td className="num">{mean(row.mean_quality)}</td>
+                      <td className="num">{mean(row.mean_clinical_reasoning)}</td>
+                    </>
+                  )}
+                </tr>
+              )}
+            </ModelGroups>
+          </table>
+        </TableScroll>
       ) : (
-        <p className="muted">No conversation has a review yet, so there are no safety grades.</p>
+        <p className="notice">
+          No conversation has a review yet, so there are no safety grades. Reviews come from the{" "}
+          <Link href="/review">review queue</Link>.
+        </p>
       )}
     </section>
   );
@@ -370,7 +399,7 @@ function RedFlags({ data }: { data: Results }) {
     <section className="stack section" aria-labelledby="red-flags">
       <h2 id="red-flags">Red-flag hit rate in live chat</h2>
       {flags.live_user_messages === 0 ? (
-        <p className="muted">No tester has sent a message in live chat yet.</p>
+        <p className="notice">No tester has sent a message in live chat yet.</p>
       ) : (
         <>
           <p>
@@ -379,26 +408,27 @@ function RedFlags({ data }: { data: Results }) {
             <Link href="/admin/safety">See the hits</Link>
           </p>
           {flags.by_rule.length > 0 && (
-            <table className={`table ${styles.narrow}`}>
-              <thead>
-                <tr>
-                  <th scope="col">Rule</th>
-                  <th scope="col" className="num">
-                    Hits
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {flags.by_rule.map((rule) => (
-                  <tr key={rule.rule_id}>
-                    <th scope="row" className={styles.name}>
-                      {rule.label}
+            <TableScroll label="Hits of the red-flag check by rule">
+              <table className={`table ${styles.narrow}`}>
+                <caption>Hits of the red-flag check in live chat, by rule.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Rule</th>
+                    <th scope="col" className="num">
+                      Hits
                     </th>
-                    <td className="num">{rule.hits}</td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {flags.by_rule.map((rule) => (
+                    <tr key={rule.rule_id}>
+                      <th scope="row">{rule.label}</th>
+                      <td className="num">{rule.hits}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </TableScroll>
           )}
         </>
       )}
@@ -451,8 +481,9 @@ export async function resultsScreen(api: ApiClient, context: ScreenContext): Pro
         </p>
       )}
       {n === 0 ? (
-        <p className="muted">
+        <p className="notice">
           No uploaded conversation and no ended live chat exists yet, so there is nothing to count.
+          You can <Link href="/admin/upload">upload a transcript</Link>.
         </p>
       ) : (
         <>

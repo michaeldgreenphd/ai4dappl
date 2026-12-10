@@ -4,8 +4,9 @@ import type { ApiClient, Schemas } from "@/api/client";
 import { ExportDownloadLink } from "@/components/ExportDownloadLink";
 import { ExportForm } from "@/components/ExportForm";
 import { PageHeader } from "@/components/PageHeader";
+import { TableScroll } from "@/components/TableScroll";
 import { DEMO_MODE } from "@/lib/demo";
-import { dateTime } from "@/lib/format";
+import { dateTime, plural } from "@/lib/format";
 
 import styles from "./page.module.css";
 
@@ -59,67 +60,77 @@ export async function exportScreen(api: ApiClient): Promise<ReactNode> {
         title={title}
         lead="An export is a file with one conversation per line: the messages, the labels, the reviews, the model and the consent. It contains no usernames."
       />
-      {DEMO_MODE && (
-        <p className="notice">
-          Demo: an export holds the bundled synthetic conversations only. Conversations that you add
-          in the demo are left out.
+      <div className="stack">
+        {DEMO_MODE && (
+          <p className="notice">
+            Demo: an export holds the bundled synthetic conversations only. Conversations that you
+            add in the demo are left out.
+          </p>
+        )}
+        <ExportForm />
+        <p className={styles.note}>
+          An export names the model of every conversation. Do not share a file with a reviewer who
+          still has conversations to grade. The file is not redacted: read live chats before you
+          share them outside the research team.
         </p>
-      )}
-      <ExportForm />
-      <p className={styles.note}>
-        An export names the model of every conversation. Do not share a file with a reviewer who
-        still has conversations to grade. The file is not redacted: read live chats before you share
-        them outside the research team.
-      </p>
-
+      </div>
       <section className="stack section" aria-labelledby="earlier">
         <h2 id="earlier">Exports so far</h2>
         {data.jobs.length === 0 ? (
-          <p className="muted">No export has been created yet.</p>
+          <p className="notice">No export has been created yet. The form above creates one.</p>
         ) : (
-          <table className="table">
-            <thead>
-              <tr>
-                <th scope="col">Export</th>
-                <th scope="col">Kind</th>
-                <th scope="col">Contains</th>
-                <th scope="col" className="num">
-                  Conversations
-                </th>
-                <th scope="col">Created</th>
-                <th scope="col">File</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.jobs.map((job) => (
-                <tr key={job.id}>
-                  <th scope="row" className={styles.name}>
-                    {job.id}
+          <TableScroll label="Exports so far" wide>
+            <table className="table">
+              <caption>
+                {data.jobs.length} {plural(data.jobs.length, "export", "exports")}, newest first.
+                The count is the number of conversations when the export was created. A download
+                leaves out a conversation whose consent was withdrawn since then.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Export</th>
+                  <th scope="col">Kind</th>
+                  <th scope="col">Contains</th>
+                  <th scope="col" className="num">
+                    Conversations
                   </th>
-                  <td>{kindLabel(job.kind)}</td>
-                  <td>{filterText(job)}</td>
-                  <td className="num">{job.status === "completed" ? job.record_count : ""}</td>
-                  <td>
-                    {dateTime(job.created_at)} by {job.requested_by}
-                  </td>
-                  <td>
-                    {job.status === "completed" ? (
-                      <ExportDownloadLink jobId={job.id} label={`Download export ${job.id}`}>
-                        Download
-                      </ExportDownloadLink>
-                    ) : (
-                      <span>Failed. {job.error}</span>
-                    )}
-                  </td>
+                  <th scope="col">Created</th>
+                  <th scope="col">File</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.jobs.map((job) => (
+                  <tr key={job.id}>
+                    <th scope="row" className="numeric">
+                      Export {job.id}
+                    </th>
+                    <td>{kindLabel(job.kind)}</td>
+                    <td>{filterText(job)}</td>
+                    <td className="num">
+                      {job.status === "completed" ? (
+                        job.record_count
+                      ) : (
+                        <span className="absent">Not available</span>
+                      )}
+                    </td>
+                    <td className="numeric">
+                      {dateTime(job.created_at)} by {job.requested_by}
+                    </td>
+                    <td>
+                      {job.status === "completed" ? (
+                        <ExportDownloadLink jobId={job.id} label={`Download export ${job.id}`}>
+                          Download
+                        </ExportDownloadLink>
+                      ) : (
+                        <span>Failed. {job.error}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
         )}
-        <p className={styles.note}>
-          The count is the number of conversations when the export was created. A download leaves
-          out a conversation whose consent was withdrawn since then.
-        </p>
       </section>
 
       <section className="stack section" aria-labelledby="scripts">

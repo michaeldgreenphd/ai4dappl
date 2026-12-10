@@ -1,33 +1,65 @@
-/* The one block in the chat that uses the warning color. */
+/*
+ * The emergency guidance. It uses the error color, which this interface keeps
+ * for a failed action and for this block. The heading says in words what the
+ * block is.
+ */
 .guidance {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  max-width: var(--width-reading);
   padding: var(--space-4);
-  border: 1px solid var(--color-warning);
-  border-left-width: var(--space-1);
-  border-radius: var(--radius);
-  background: var(--color-warning-soft);
-  max-width: var(--width-measure);
+  border-left: var(--space-1) solid var(--color-error);
+  background: var(--color-error-tint);
 }
 
 .heading {
-  color: var(--color-warning);
-  font-size: var(--text-md);
-  font-weight: var(--weight-bold);
+  color: var(--color-error);
+  font-size: var(--text-subheading);
+  line-height: var(--leading-subheading);
+  font-weight: var(--weight-strong);
 }
 
+/*
+ * One row for each contact: the contact in the first column, what it is in
+ * the second. Every row uses the same columns. On a narrow screen the contact
+ * stands on its own line above its description.
+ */
 .resources {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--space-4);
 }
 
-.resources a {
-  color: var(--color-warning);
+.resources li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+}
+
+.contact {
+  font-weight: var(--weight-strong);
+}
+
+/* A phone number is a target of full height, because it is used on a phone. */
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+}
+
+@media (max-width: 30rem) {
+  .resources {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resources li + li {
+    margin-top: var(--space-2);
+  }
 }
 
 .note {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
 }

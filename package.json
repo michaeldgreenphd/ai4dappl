@@ -15,14 +15,16 @@
     "e2e": "playwright test",
     "generate:api": "node scripts/generate-api.mjs",
     "demo:fixtures": "cd ../ai4dappl-backend && PYTHONPATH=. uv run python ../ai4dappl/scripts/capture_demo_fixtures.py",
-    "scan": "node scripts/check-secrets-phi.mjs"
+    "scan": "node scripts/check-secrets-phi.mjs",
+    "contrast": "node scripts/check-contrast.mjs",
+    "access": "node scripts/check-access.mjs",
+    "screenshots": "node scripts/demo-screenshots.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
     "next": "^16.5.1",
     "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",

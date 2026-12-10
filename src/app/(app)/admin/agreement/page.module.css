@@ -1,29 +1,14 @@
-.caption {
-  padding-bottom: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  text-align: left;
-}
-
-.name {
-  font-weight: var(--weight-regular);
-}
-
+/* The name of a layer above its categories. */
 .group {
-  padding-top: var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  padding-top: var(--space-6);
+  font-weight: var(--weight-strong);
 }
 
 .note {
-  max-width: var(--width-measure);
-  margin-top: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  max-width: var(--width-reading);
+  color: var(--color-text-secondary);
 }
 
 .synthetic {
-  max-width: var(--width-measure);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
 }

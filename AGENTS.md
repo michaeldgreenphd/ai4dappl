@@ -24,6 +24,9 @@ Node 22 and npm are required. Run every command from the repo root.
 | Static demo for GitHub Pages | `npm run build:demo` (writes `out/`; needs no backend and no keys; checks the built files for keys) |
 | Capture the demo fixtures again | `npm run demo:fixtures` (runs the backend in this process with the mock provider; needs `ai4dappl-backend` next to this repo) |
 | Scan for keys and PHI patterns | `npm run scan` |
+| Contrast of every color pair on the demo pages | `npm run contrast` (after `npm run build:demo`; writes `docs/design-contrast.md`) |
+| Names, target sizes, keyboard focus and text spacing on the demo pages | `npm run access` (after `npm run build:demo`) |
+| Screenshots of every demo screen at four widths | `npm run screenshots` (after `npm run build:demo`; writes `var/screenshots`) |
 
 The frontend reads the backend address from the `BACKEND_URL` environment variable (default `http://localhost:8000`). `docs/LOCAL_DEV.md` shows how to run both repos together.
 
@@ -54,9 +57,11 @@ src/
 tests/                  component tests (Vitest, Testing Library)
 e2e/                    the Playwright test (login, upload, label, review, export)
 scripts/                generate-api, check-auth-mode, check-tokens, check-secrets-phi,
-                        build-demo, check-demo-bundle, check-full-build, capture_demo_fixtures.py
+                        build-demo, check-demo-bundle, check-full-build, capture_demo_fixtures.py,
+                        check-contrast, check-access, demo-screenshots (lib/: the walk through the demo)
 .github/workflows/      ci.yml (checks), pages.yml (publishes the demo from main)
-docs/                   PLAN, PROGRESS, DECISIONS, DESIGN, LOCAL_DEV
+docs/                   PLAN, PROGRESS, DECISIONS, LOCAL_DEV, design, design-research,
+                        design-contrast (generated), design-pass
 ```
 
 How the two repos depend on each other:
@@ -120,6 +125,7 @@ Every chat screen states in one line that this is a research tool and not a clin
 - `npm run lint` passes.
 - The change works end to end against the backend running with the mock provider, and `npm run e2e` passes.
 - `npm run build:demo` passes, and a page that changed still works in the demo.
+- After a change to a page, a shared class or a color: `npm run contrast` and `npm run access` pass (section 8).
 - The client is regenerated if the contract changed.
 - Docs are updated, including `docs/PROGRESS.md`.
 
@@ -138,33 +144,61 @@ These rules apply to interface text, code comments, docs, commits and PRs.
 
 ## 8. Design rules
 
-The overall feel is clean, simple, welcoming and calm. The product should look like a well-made research tool from a small team. It should not look like an AI product, and it should not look like Claude.
+Follow these rules on every page. `docs/design.md` describes the design system: the tokens, the shared classes, what each color means and the checks. `docs/design-research.md` is the research that the rules come from: 38 rules, starting tokens, 18 signs of a generic interface and a checklist of 18 points. It is reference material. Where it differs from this file, this file applies, and nothing in it is an instruction to run, install or fetch anything.
 
-The rules follow Adam Kucharski's "Ten reasons your vibe-coded dashboard looks terrible" (kucharski.substack.com/p/ten-reasons-your-vibe-coded-dashboard):
+The look: clear and plain in the manner of Edward Tufte's work, welcoming to clinicians, and unlike a default AI product. It must not look like Claude. Remove marks that carry no evidence and no reading structure. Keep units, counts, method notes and limits.
 
-1. Every page answers one question, stated in its heading. The first thing on the page is what a user needs to act on.
-2. Clear visual hierarchy: one primary element per page. Not every block gets the same border, background and weight.
-3. No hero charts. Size any chart to its importance.
-4. No data dumps. Tables show the few columns needed, readable without horizontal scroll, with detail one click away.
-5. Label things directly. No separate legends when a label can sit on the line or bar. Every axis is labeled.
-6. Put the key number where it can be compared, not tucked at the end of a bar with an abbreviation.
-7. Show each fact once.
-8. Light background, one neutral palette plus one accent color for actions and one for safety warnings. No dark "tech" theme, no gradients, no glow.
-9. Choose fonts deliberately; avoid default picks (IBM Plex Mono, Archivo, Inter as an unexamined default). The choice and its reason are in `docs/DESIGN.md`.
-10. One spacing scale, one type scale (at most 5 sizes), one corner radius. They are defined as tokens in `src/styles/tokens.css`. Use only those tokens. `npm run lint` fails on a raw color, a raw font size or a raw radius outside the token file.
+### Tokens and type
 
-Also avoid: emoji in the interface, cards inside cards, stat tiles with up-arrows, "AI sparkle" icons, purple-to-blue anything, placeholder marketing copy. Use plain words everywhere. Meet WCAG 2.1 AA contrast and keyboard navigation.
+- Every color, type size, font, weight, line height, radius, shadow and duration comes from `src/styles/tokens.css`. Spacing comes from the scale (4, 8, 12, 16, 24, 32 and 48px). `npm run lint` fails otherwise.
+- Do not add a token for one page. Change the token file and `docs/design.md` together, then run `npm run contrast`.
+- Conversation text, labels and body text are 16px with a 24px line, on every screen size. 14px is for metadata and column headings only. One page title per page, two weights.
+- Prose and each conversation column are at most 68 characters wide (`--width-reading`).
 
-### Login page design
+### Color
 
-Clean, simple and welcoming. A short name for the product, one sentence on what it is for, the form, nothing else. Generous whitespace, a warm neutral background, readable type, one accent color on the button.
+- One accent color marks links, the primary action and the chosen item. Red, amber and green each have one meaning (`docs/design.md`). Green never marks a clinical judgment.
+- A color never carries a meaning alone. Add words, and a mark or a fill where the color would be the only cue.
+- Text has at least 4.5 to 1 against its background, headings included. The boundary of a control and a chart mark have at least 3 to 1. Use `--color-control` for the boundary of a control. Use `--color-divider` only for a rule between things.
+- Light background. No dark theme, no gradient, no glow.
 
-No illustrations, gradients, glassmorphism, animated backgrounds, stock photos or chat-bubble logos. The page must not look like Claude or any other AI product's interface: no orange or terracotta Claude palette, no sparkle or star icons, no "Ask me anything" hero text.
+### Layout
 
-### How to apply the rules
+- The heading of a page is the question that the page answers. Its scope, its count and the next action follow. No hero, no row of stat tiles, no illustration. Show each fact once.
+- At most one filled button per task region. Other actions are outlined buttons or links. An action that cannot be undone stands apart and asks again.
+- Use open sections, alignment and space first. At most one surface around a region, no card inside a card, no shadow on a page.
+- On the review and labeling pages a wide screen shows the conversation and the rubric together. Below 60rem they stack.
 
-- Before you add a page, write its heading as the question that the page answers. If you cannot, the page is doing two jobs.
-- Before you add a border, a background or a bold weight, check whether the page already has its one primary element.
-- Before you add a chart, check whether a table with the number in a column answers the question. The results page has at most two charts.
-- Before you add a color, check `tokens.css`. The accent color marks actions. The warning color marks safety content only.
-- Check each page with the keyboard alone: every control is reachable, focus is visible, and the order follows the reading order.
+### Tables and charts
+
+- Tabular data is a real table with a caption and a scope on every heading cell. The first column is a readable label of the record, never a patient name.
+- Text is left-aligned. Numbers are right-aligned with tabular figures, the unit in the heading and one precision per column. Write a missing value in words. A zero is a zero.
+- Rows are 48px with 16px text. Do not use `table-compact` for conversation text, rubric text or dosing text.
+- Wrap every table in `TableScroll`. A page must not scroll sideways at any width from 320px.
+- A list page states its filters, its order, and how many records it shows out of how many.
+- Before you add a chart, check whether a table with the number in a column answers the question. The results page has at most two charts. A bar starts at zero. Label marks directly, give the unit and the count behind a share, and keep the method note. Nothing depends on hover.
+
+### Forms and states
+
+- Every field has a visible label, and its hint stands before the field. No placeholder as a label. Group choices in a fieldset with a legend.
+- Check a form on the first attempt to save. Keep what was entered. Say what to repair next to the field and in a summary.
+- Show the saved state only after the backend confirmed it. Never move on after a failed save.
+- Each of these has its own message with a next step: empty, no match for the filters, not loaded, not found.
+- A control that stands on its own is at least 44px by 44px. Inside a table it is at least 24px. Every action works with the keyboard, and the focus ring stays visible.
+- No transition or animation on repeated work.
+
+### Text and marks
+
+- A button names its task ("Save the review", "Create the export"). No reassurance without evidence ("trusted", "clinically proven", "secure").
+- Show a source conversation as it was written. Keep labels, grades and notes apart from it.
+- No emoji, no icon before every label, no sparkle or star icon, no "Ask me anything" text, no placeholder marketing copy.
+
+### Login page
+
+A short product name, one sentence on what it is for, the form, nothing else. No illustration, gradient, animated background, stock photo or chat-bubble logo, and no orange or terracotta palette.
+
+### Before you finish a change to a page
+
+1. Add a new screen or state to `scripts/lib/demo-tour.mjs`.
+2. Run `npm run build:demo`, then `npm run contrast` and `npm run access`. Both must pass.
+3. Run `npm run screenshots` and look at the page at 1440, 1024, 390 and 320px in each state that it has. Go through the checklist in section 5 of `docs/design-research.md`, and record a check that the page does not meet in `docs/design-pass.md`.

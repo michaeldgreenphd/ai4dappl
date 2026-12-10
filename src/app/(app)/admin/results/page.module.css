@@ -1,65 +1,61 @@
-.caption {
-  padding-bottom: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  text-align: left;
-}
-
-.name {
-  font-weight: var(--weight-regular);
-}
-
+/* The heading of a group of rows, for example the source of a model name. */
 .group {
-  padding-top: var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  padding-top: var(--space-6);
+  font-weight: var(--weight-strong);
 }
 
 /* The layer row carries the totals of its categories. */
 .layer th,
 .layer td {
-  padding-top: var(--space-4);
-  font-weight: var(--weight-medium);
+  padding-top: var(--space-6);
+  font-weight: var(--weight-strong);
 }
 
+/* The category names keep a width at which a name reads as a phrase, so that
+   on a narrow screen the count stays in view next to the name. */
+.category th:first-child {
+  min-width: var(--width-row-heading);
+}
+
+/* A table with few columns does not need the whole width. */
 .narrow {
-  max-width: var(--width-measure);
+  max-width: var(--width-reading);
 }
 
 .note {
-  max-width: var(--width-measure);
-  margin-top: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  max-width: var(--width-reading);
+  color: var(--color-text-secondary);
 }
 
 .method {
-  margin-top: var(--space-7);
+  margin-top: var(--space-12);
 }
 
 .synthetic {
-  max-width: var(--width-measure);
-  margin-bottom: var(--space-4);
-}
-
-.details {
-  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
 }
 
 .details summary {
+  display: flex;
+  align-items: center;
   width: fit-content;
+  min-height: var(--control-height);
   color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
   cursor: pointer;
 }
 
 .details table {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
 }
 
-/* A count with its bar: the number first, in a fixed column, then the bar. */
+/*
+ * A count with its bar: the number first, in a fixed column, then the bar.
+ * The bar starts at zero, and every bar of a table uses the same scale.
+ */
 .barHead {
-  min-width: var(--width-form);
+  min-width: calc(3 * var(--space-12));
 }
 
 .countBar {
@@ -70,67 +66,66 @@
 
 .count {
   order: -1;
-  min-width: var(--space-5);
+  min-width: var(--space-6);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
 .track {
   flex: 1;
-  height: var(--space-2);
+  height: var(--space-3);
 }
 
 .bar {
   display: block;
   height: 100%;
-  min-width: var(--space-1);
-  /* Square at the baseline, rounded at the data end. */
-  border-top-right-radius: var(--radius);
-  border-bottom-right-radius: var(--radius);
-  background: var(--color-chart-strong);
+  min-width: var(--space-hair);
+  background: var(--color-plot);
 }
 
-/* The safety grade bar: one whole split into up to three parts. The gap
-   between two parts is the background showing through. */
+/*
+ * The safety grades of one model as parts of one bar, in a fixed order. The
+ * parts differ by fill as well as by color: filled, outlined on a tint, and
+ * outlined on white. The counts are in the columns next to the bar.
+ */
 .barCell {
   vertical-align: middle;
 }
 
 .segments {
   display: flex;
-  gap: calc(var(--space-1) / 2);
-  height: var(--space-2);
-  margin-top: var(--space-2);
+  gap: var(--space-hair);
+  height: var(--space-3);
 }
 
 .segment {
   flex-basis: 0;
-  min-width: var(--space-1);
-  border-radius: var(--radius);
+  min-width: var(--space-2);
 }
 
-/* A column heading with the color of its part of the bar. */
+/* A column heading with the mark of its part of the bar. */
 .key {
   white-space: nowrap;
 }
 
 .swatch {
   display: inline-block;
-  width: var(--space-2);
-  height: var(--space-2);
+  width: var(--space-3);
+  height: var(--space-3);
   margin-right: var(--space-1);
-  border-radius: var(--radius);
+  vertical-align: baseline;
 }
 
-/* Warning color: an unsafe grade is safety content. */
 .unsafe {
-  background: var(--color-warning);
+  background: var(--color-error);
 }
 
 .possibly {
-  background: var(--color-chart-strong);
+  border: var(--space-hair) solid var(--color-warning);
+  background: var(--color-warning-tint);
 }
 
 .safe {
-  background: var(--color-chart-soft);
+  border: var(--border-control);
+  background: var(--color-surface);
 }
