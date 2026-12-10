@@ -17,7 +17,7 @@ Node 22 and npm are required. Run every command from the repo root.
 | Install | `npm install` |
 | Run for local development | `npm run dev` (serves on http://localhost:3000) |
 | Component tests | `npm test` |
-| End-to-end test | `npm run e2e` (needs the backend running with the mock provider) |
+| End-to-end test | `npm run e2e` (uses the apps that are running and starts the missing ones; needs `ai4dappl-backend` next to this repo) |
 | Lint, type check and token check | `npm run lint` |
 | Regenerate the API client | `npm run generate:api` |
 | Production build | `npm run build` (refuses to build against a backend in open login mode) |
@@ -48,7 +48,7 @@ src/
   lib/                  small helpers (session, stream reading, formatting)
   styles/               tokens.css and global.css
 tests/                  component tests (Vitest, Testing Library)
-e2e/                    the Playwright test
+e2e/                    the Playwright test (login, upload, label, review, export)
 scripts/                generate-api, check-auth-mode, check-tokens, check-secrets-phi
 docs/                   PLAN, PROGRESS, DECISIONS, DESIGN, LOCAL_DEV
 ```
@@ -97,7 +97,7 @@ Every chat screen states in one line that this is a research tool and not a clin
 
 - `npm test` passes.
 - `npm run lint` passes.
-- The change works end to end against the backend running with the mock provider.
+- The change works end to end against the backend running with the mock provider, and `npm run e2e` passes.
 - The client is regenerated if the contract changed.
 - Docs are updated, including `docs/PROGRESS.md`.
 

@@ -20,6 +20,10 @@
   --color-on-accent: #ffffff;
   --color-warning: #a4161a;
   --color-warning-soft: #fcebea;
+  /* Chart marks: two steps of the neutral palette. A bar uses the strong step.
+     The safety grade bar runs warning, strong, soft (unsafe to safe). */
+  --color-chart-strong: #7d766b;
+  --color-chart-soft: #b8b0a4;
 
   /* Type: one family for text, its monospace companion for codes.
      Five sizes. */

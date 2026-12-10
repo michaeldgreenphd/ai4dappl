@@ -55,8 +55,10 @@ cd ../ai4dappl && npm run generate:api
 npm test        # component tests
 npm run lint    # ESLint, type check, token check
 npm run scan    # keys and PHI patterns
-npm run e2e     # end-to-end test; starts both apps itself
+npm run e2e     # end-to-end test
 ```
+
+`npm run e2e` runs one Playwright test: login, upload, labeling, review, results and export, with the mock provider. It uses an app that already answers on its address (http://localhost:8000 and http://localhost:3000) and starts the ones that are missing. A backend that the test starts uses its own database file, `var/e2e.db` in the backend repo. Against a backend that you started yourself, each run adds one conversation to your development database. Set `BACKEND_DIR` when the backend repo is not at `../ai4dappl-backend`.
 
 ## Production build
 

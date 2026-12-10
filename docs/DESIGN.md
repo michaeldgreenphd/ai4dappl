@@ -54,6 +54,20 @@ Reasons:
 - The warning red appears only on safety content: the emergency guidance, a red-flag hit, an unsafe grade, a PHI finding. A form error that is not about safety uses the neutral palette with a heavier left border, so that red keeps one meaning.
 - There are no gradients, no shadows and no dark theme.
 
+## Charts
+
+The results page has two charts, and both sit inside a table beside their numbers (decision F27). They use three colors:
+
+| Token | Value | Use | Contrast on the background |
+|---|---|---|---|
+| `--color-chart-strong` | `#7d766b` | a count bar; the "possibly unsafe" part of the safety grade bar | 4.2:1 |
+| `--color-chart-soft` | `#b8b0a4` | the "safe" part of the safety grade bar | 2.0:1 |
+| `--color-warning` | `#a4161a` | the "unsafe" part of the safety grade bar | 7.3:1 |
+
+How the three colors were checked: with the palette validator of the chart guidance used for this project, as an ordered ramp from unsafe to safe on the page background. The ramp passed the checks for lightness order, for the lightness gap between neighbors and for the contrast of its lightest step. For red-green color blindness (deutan), the two closest neighbors differ by 11.9 on the validator's scale, where 8 is the target. The ramp fails the validator's "single hue" check, because it joins the warning red to two neutral steps. That is deliberate: the design rules reserve the red for safety content and keep everything else neutral. The bar does not rely on color alone, because the three counts stand in the same row under headings that carry the color keys, and the bar has a text alternative for screen readers.
+
+Marks: a bar is 0.5rem thick, square at its baseline and rounded at its data end. The parts of the safety grade bar are separated by a 2px gap of background, not by a border. No chart has gridlines or an axis, because every value is printed beside its bar.
+
 ## Space and shape
 
 One spacing scale (0.25, 0.5, 0.75, 1, 1.5, 2, 3 and 4 rem) and one corner radius (6px). Borders are 1px.

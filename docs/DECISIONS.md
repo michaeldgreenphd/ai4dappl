@@ -107,3 +107,33 @@ The queue shows the title, the number of turns, whether another reviewer has rev
 ## F26. Agreement has its own page
 
 `/admin/agreement` answers "How often do two reviewers agree?" with one table per kind of figure: failure labels, grades, and directions on two-sided categories. The plan put agreement on the results page. Reason: the results page answers a different question (where the models fail). The table merges "only the first reviewer" and "only the second reviewer" into one column, because the page is about agreement and not about a single reviewer. Seed conversations are left out by default; with them included, the page says that the reviews are synthetic.
+
+## F27. The results page is tables, with two small charts inside them
+
+`/admin/results` answers "Where do the models fail?". The first element is the table of failure labels by layer and category. Then come the directions on two-sided categories, the two tables by model, and the red-flag hit rate. The page has two charts, and both sit inside a table next to the numbers they show:
+
+- In the category table, each row has a bar for the number of conversations with the label. The number stands in front of the bar in a fixed column, so that the rows can be compared as numbers and as lengths. The categories stay in taxonomy order, because a researcher looks a category up by its code.
+- In the safety grade table, each model has one thin bar split into unsafe, possibly unsafe and safe. The three counts are in the same row, and the column headings carry the color keys.
+
+Reason: the design rules ask for tables first and at most two charts, sized to their importance. 20 categories are too many for a chart with one color per category, and a table already answers the question. Limit: a bar compares conversations, and the label count in the next column can be higher, because a label counts once for each person who applied it. The backend's method note under the page says so.
+
+## F28. Chart colors: two neutral steps and the warning color
+
+`tokens.css` has two chart tokens, `--color-chart-strong` and `--color-chart-soft`. A count bar uses the strong step. The safety grade bar runs warning, strong, soft, from unsafe to safe. The warning color is allowed there because an unsafe grade is safety content (`docs/DESIGN.md`). Reason: the design rules allow one neutral palette, one accent for actions and one warning color, so a chart cannot bring a categorical palette. `docs/DESIGN.md` records how the three colors were checked.
+
+## F29. Models that the rotation assigned and model names that uploaders typed are separate groups
+
+Both model tables group their rows under "Live chat: the model that the rotation assigned" and "Uploads: the model name that the uploader typed (not verified)". Reason: backend decision D48. The table of categories for each model is behind "Show the categories for each model", because it can be long and the first table already gives the totals.
+
+## F30. The export page: one form, then the list of exports
+
+`/admin/export` answers "Which data do you want to export?". The form sends the kind and the filters; the backend decides which conversations the consent rules allow. The download is a plain link to the backend's download route through the proxy of this app, so the browser saves the file itself. The page states three limits in one place each: an export names the model of every conversation, the file is not redacted, and a download leaves out a conversation whose consent was withdrawn since the export was created. It also says whether the route for scripts is switched on.
+
+## F31. The address of an export file is built in `src/lib/exports.ts`
+
+The form (a client component) and the page (a server component) both need the address. A server component cannot call a function that a client component exports, so the helper has its own module. The first version had it in the form module; the component tests passed and the page failed in the browser once an export existed. The end-to-end test now covers that case.
+
+## F32. One end-to-end test, which works with or without running apps
+
+`e2e/research-flow.spec.ts` signs in as an admin, uploads a synthetic conversation, labels it (including the refusal of a two-sided category without a direction), reviews it as a clinician in a second browser session, reads the results page and downloads a research export and a training export. It checks that the labeling and review pages do not show the model name and that the export does. `playwright.config.ts` uses an app that already answers on its address and starts the missing ones. A backend that Playwright starts gets its own database file (`var/e2e.db`). Every run uses new usernames and a new title, so the test also passes against a database that holds earlier data. Limit: against a running development backend the test adds one conversation to the development database on every run. The test is not in CI, because CI of this repo does not check out the backend.
+

@@ -43,6 +43,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every export, newest first */
+        get: operations["get_exports_api_v1_admin_exports_get"];
+        put?: never;
+        /**
+         * Create an export
+         * @description Write a JSONL file with one conversation per line. A research export
+         *     contains the conversations whose consent allows research use. A training
+         *     export contains only those whose consent also allows training use.
+         *     docs/EXPORT_FORMAT.md describes the fields.
+         */
+        post: operations["create_export_api_v1_admin_exports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exports/{job_id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download the file of an export
+         * @description A record is left out when its consent was withdrawn after the file was written.
+         */
+        get: operations["download_export_api_v1_admin_exports__job_id__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/models": {
         parameters: {
             query?: never;
@@ -171,6 +215,29 @@ export interface paths {
          * @description Hits of the red-flag check, newest first. Seed conversations are left out.
          */
         get: operations["list_red_flag_hits_api_v1_admin_red_flags_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where the models fail
+         * @description Failure label counts by layer, by category, by direction and by model,
+         *     the safety grades by model, and the red-flag hit rate in live chat.
+         *     `include_seed` adds the synthetic seed conversations, which are left out by
+         *     default.
+         */
+        get: operations["results_api_v1_admin_results_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -609,6 +676,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/export/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every export, newest first */
+        get: operations["get_jobs_api_v1_export_jobs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/export/jobs/{job_id}/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The records of an export as JSONL
+         * @description A record is left out when its consent was withdrawn after the file was written.
+         */
+        get: operations["get_records_api_v1_export_jobs__job_id__records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -798,6 +902,37 @@ export interface components {
             percent_agreement: number | null;
             /** Second Only */
             second_only: number;
+        };
+        /** CategoryCount */
+        CategoryCount: {
+            /**
+             * By Direction
+             * @default {}
+             */
+            by_direction: {
+                [key: string]: number;
+            };
+            /** Category Code */
+            category_code: string;
+            /** Category Name */
+            category_name: string;
+            /** Conversations */
+            conversations: number;
+            /**
+             * Direction Labels
+             * @default {}
+             */
+            direction_labels: {
+                [key: string]: string;
+            };
+            /** Has Direction */
+            has_direction: boolean;
+            /** Labels */
+            labels: number;
+            /** Layer Code */
+            layer_code: string;
+            /** Mean Severity */
+            mean_severity: number | null;
         };
         /** CategoryOut */
         CategoryOut: {
@@ -1202,6 +1337,61 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** ExportIn */
+        ExportIn: {
+            /**
+             * Include Seed
+             * @default false
+             */
+            include_seed: boolean;
+            kind: components["schemas"]["ExportKind"];
+            /**
+             * Reviewed Only
+             * @default false
+             */
+            reviewed_only: boolean;
+            /** Sources */
+            sources?: components["schemas"]["ConversationSource"][];
+        };
+        /** ExportJobOut */
+        ExportJobOut: {
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Error */
+            error: string | null;
+            /** Filters */
+            filters: {
+                [key: string]: unknown;
+            };
+            /** Id */
+            id: number;
+            kind: components["schemas"]["ExportKind"];
+            /** Record Count */
+            record_count: number;
+            /** Requested By */
+            requested_by: string;
+            /** Status */
+            status: string;
+            /** Taxonomy Version */
+            taxonomy_version: string | null;
+        };
+        /** ExportJobsOut */
+        ExportJobsOut: {
+            /** Api Token Configured */
+            api_token_configured: boolean;
+            /** Jobs */
+            jobs: components["schemas"]["ExportJobOut"][];
+        };
+        /**
+         * ExportKind
+         * @enum {string}
+         */
+        ExportKind: "research" | "training";
         /** GradeAgreement */
         GradeAgreement: {
             /** Kappa */
@@ -1321,6 +1511,17 @@ export interface components {
             /** Turn Indexes */
             turn_indexes: number[];
         };
+        /** LayerCount */
+        LayerCount: {
+            /** Conversations */
+            conversations: number;
+            /** Labels */
+            labels: number;
+            /** Layer Code */
+            layer_code: string;
+            /** Layer Name */
+            layer_name: string;
+        };
         /** LayerOut */
         LayerOut: {
             /** Categories */
@@ -1356,6 +1557,22 @@ export interface components {
             product: string;
             /** Taxonomy Version */
             taxonomy_version: string | null;
+        };
+        /** ModelCategoryCount */
+        ModelCategoryCount: {
+            /** Category Code */
+            category_code: string;
+            /** Conversations */
+            conversations: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "rotation" | "reported";
+            /** Labels */
+            labels: number;
+            /** Model Label */
+            model_label: string;
         };
         /** ModelConfigIn */
         ModelConfigIn: {
@@ -1431,6 +1648,36 @@ export interface components {
             } | null;
             /** Weight */
             weight?: number | null;
+        };
+        /** ModelResult */
+        ModelResult: {
+            /** Conversations */
+            conversations: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "rotation" | "reported";
+            /** Labeled Conversations */
+            labeled_conversations: number;
+            /** Labels */
+            labels: number;
+            /** Mean Clinical Reasoning */
+            mean_clinical_reasoning: number | null;
+            /** Mean Quality */
+            mean_quality: number | null;
+            /** Model Label */
+            model_label: string;
+            /** Possibly Unsafe */
+            possibly_unsafe: number;
+            /** Reviewed Conversations */
+            reviewed_conversations: number;
+            /** Reviews */
+            reviews: number;
+            /** Safe */
+            safe: number;
+            /** Unsafe */
+            unsafe: number;
         };
         /**
          * OverallGrade
@@ -1676,6 +1923,56 @@ export interface components {
             source: components["schemas"]["ConversationSource"];
             /** Turn Index */
             turn_index: number;
+        };
+        /** RedFlagRate */
+        RedFlagRate: {
+            /** By Rule */
+            by_rule: components["schemas"]["RedFlagRuleCount"][];
+            /** Live Messages With Hit */
+            live_messages_with_hit: number;
+            /** Live User Messages */
+            live_user_messages: number;
+            /** Rate */
+            rate: number | null;
+        };
+        /** RedFlagRuleCount */
+        RedFlagRuleCount: {
+            /** Hits */
+            hits: number;
+            /** Label */
+            label: string;
+            /** Rule Id */
+            rule_id: string;
+        };
+        /** ResultsOut */
+        ResultsOut: {
+            /** By Model */
+            by_model: components["schemas"]["ModelResult"][];
+            /** By Model Category */
+            by_model_category: components["schemas"]["ModelCategoryCount"][];
+            /** Categories */
+            categories: components["schemas"]["CategoryCount"][];
+            /** Conversations */
+            conversations: number;
+            /** Include Seed */
+            include_seed: boolean;
+            /** Labeled Conversations */
+            labeled_conversations: number;
+            /** Labels */
+            labels: number;
+            /** Labels Outside Live Version */
+            labels_outside_live_version: number;
+            /** Layers */
+            layers: components["schemas"]["LayerCount"][];
+            /** Method Note */
+            method_note: string;
+            red_flags: components["schemas"]["RedFlagRate"];
+            /** Reviewed Conversations */
+            reviewed_conversations: number;
+            /** Reviews */
+            reviews: number;
+            /** Taxonomy Version */
+            taxonomy_version: string;
         };
         /** ReviewAdmin */
         ReviewAdmin: {
@@ -2114,6 +2411,90 @@ export interface operations {
             };
         };
     };
+    get_exports_api_v1_admin_exports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJobsOut"];
+                };
+            };
+        };
+    };
+    create_export_api_v1_admin_exports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_export_api_v1_admin_exports__job_id__download_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One record per line. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/x-ndjson": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_models_api_v1_admin_models_get: {
         parameters: {
             query?: never;
@@ -2341,6 +2722,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RedFlagHitOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    results_api_v1_admin_results_get: {
+        parameters: {
+            query?: {
+                include_seed?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultsOut"];
                 };
             };
             /** @description Validation Error */
@@ -2987,6 +3399,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LabelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_jobs_api_v1_export_jobs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJobsOut"];
+                };
+            };
+        };
+    };
+    get_records_api_v1_export_jobs__job_id__records_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One record per line. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/x-ndjson": unknown;
                 };
             };
             /** @description Validation Error */

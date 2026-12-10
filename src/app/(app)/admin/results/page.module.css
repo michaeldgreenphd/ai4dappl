@@ -1,0 +1,136 @@
+.caption {
+  padding-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.name {
+  font-weight: var(--weight-regular);
+}
+
+.group {
+  padding-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+/* The layer row carries the totals of its categories. */
+.layer th,
+.layer td {
+  padding-top: var(--space-4);
+  font-weight: var(--weight-medium);
+}
+
+.narrow {
+  max-width: var(--width-measure);
+}
+
+.note {
+  max-width: var(--width-measure);
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.method {
+  margin-top: var(--space-7);
+}
+
+.synthetic {
+  max-width: var(--width-measure);
+  margin-bottom: var(--space-4);
+}
+
+.details {
+  font-size: var(--text-sm);
+}
+
+.details summary {
+  width: fit-content;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.details table {
+  margin-top: var(--space-3);
+}
+
+/* A count with its bar: the number first, in a fixed column, then the bar. */
+.barHead {
+  min-width: var(--width-form);
+}
+
+.countBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.count {
+  order: -1;
+  min-width: var(--space-5);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.track {
+  flex: 1;
+  height: var(--space-2);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  min-width: var(--space-1);
+  /* Square at the baseline, rounded at the data end. */
+  border-top-right-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  background: var(--color-chart-strong);
+}
+
+/* The safety grade bar: one whole split into up to three parts. The gap
+   between two parts is the background showing through. */
+.barCell {
+  vertical-align: middle;
+}
+
+.segments {
+  display: flex;
+  gap: calc(var(--space-1) / 2);
+  height: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.segment {
+  flex-basis: 0;
+  min-width: var(--space-1);
+  border-radius: var(--radius);
+}
+
+/* A column heading with the color of its part of the bar. */
+.key {
+  white-space: nowrap;
+}
+
+.swatch {
+  display: inline-block;
+  width: var(--space-2);
+  height: var(--space-2);
+  margin-right: var(--space-1);
+  border-radius: var(--radius);
+}
+
+/* Warning color: an unsafe grade is safety content. */
+.unsafe {
+  background: var(--color-warning);
+}
+
+.possibly {
+  background: var(--color-chart-strong);
+}
+
+.safe {
+  background: var(--color-chart-soft);
+}
