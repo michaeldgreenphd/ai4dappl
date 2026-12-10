@@ -1,0 +1,32 @@
+# Plan (frontend)
+
+The full plan is in the backend repo: `ai4dappl-backend/docs/PLAN.md`. It has the data model, the endpoints, the milestones and the open questions. This file lists the pages and what each one needs from the backend.
+
+## Pages
+
+Each heading is the question that the page answers (design rule 1).
+
+| Path | Heading | Role | First thing on the page | Backend routes |
+|---|---|---|---|---|
+| `/login` | AI for People | anyone | The sign-in form | `POST /auth/login`, `GET /meta` |
+| `/admin` | What needs attention? | admin | Counts that link to the work: conversations awaiting review, uploads without labels, red-flag hits, category proposals | `GET /admin/overview` |
+| `/admin/upload` | Add conversations | admin | The paste box and the file picker | `POST /admin/uploads/parse`, `/check`, `POST /admin/uploads` |
+| `/conversations` | Which conversations need labels? | admin, clinician | The list, unlabeled first | `GET /conversations` |
+| `/conversations/{id}` | What went wrong in this conversation? | admin, clinician | Conversation on the left, taxonomy on the right | `GET /conversations/{id}`, `GET /taxonomy`, labels routes, `POST /taxonomy/proposals` |
+| `/review` | Which conversations are waiting for your review? | admin, clinician | The queue | `GET /review/queue` |
+| `/review/{id}` | How good is this answer? | admin, clinician | Conversation on the left, grading form on the right | `GET` and `PUT /review/conversations/{id}` |
+| `/admin/taxonomy` | What is in the failure taxonomy? | admin | Pending proposals if any, then the live version by layer | taxonomy admin routes |
+| `/admin/models` | Which models answer chat messages? | admin | The rotation table with weights | `GET`, `POST`, `PATCH /admin/models`, system prompt routes |
+| `/admin/results` | Where do the models fail? | admin | Failure counts by layer and category | `GET /admin/results`, `GET /admin/agreement` |
+| `/admin/export` | Which data do you want to export? | admin | The export form | exports routes |
+| `/chat` | Ask a health question | any role | The consent screen on first use, then the message box | consent and chat routes |
+
+## Shared parts
+
+- **App shell.** Product name, the navigation for the current role, the account menu (role switch, sign out) and the open login banner.
+- **Conversation view.** Used by the labeling view, the grading form and the chat page. Shows turns in order and never shows model identity.
+- **Taxonomy panel.** Categories grouped by layer, with the definition, the description of good practice and the example one click away.
+
+## Order of work
+
+The order follows the milestones in the backend plan: M1 login and shell, M2 upload and labeling, M3 chat, M4 review, M5 results and export, then the end-to-end test.
