@@ -15,7 +15,7 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 - Admin overview, "What needs attention?": conversations waiting for a first or second review, conversations with a red-flag hit and no review, uploads without labels, category proposals waiting for a decision.
 - Design tokens, global styles and `docs/DESIGN.md`.
 - Checks: ESLint, type check, the token check, the scan for keys and PHI patterns, and the production build guard for open login.
-- Stand-in pages for `/review` and `/chat` until M3 and M4.
+- Stand-in pages for `/review` and `/chat` until their milestones.
 
 ### M2. Upload and labeling
 - Upload page in three steps: paste or choose a transcript (pasted text, JSON, CSV); check the preview that the backend parsed, with editable titles, speakers and text; resolve the PHI check and save. The findings of the PHI check are marked in the preview. The uploader redacts them or confirms that the text is synthetic or de-identified. A save that the backend blocks (409) shows the backend's findings.
@@ -25,18 +25,25 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 - Admin taxonomy page: the proposal queue (accept with an optional new name and note, or reject), the draft version (publish or discard), and the list of versions with a download of each version as a seed file.
 - The overview links its counts to the conversations and the proposals.
 
+### M3. Consent, chat, models and safety
+- Consent screen before the first message: the consent text from the backend, one required box for research use and one optional box for training use. `/chat/consent` lets a user change or withdraw the choices later.
+- Chat page, "What is your health question?": the one-line notice that this is a research tool and not a clinical service; the answer shown as it arrives; the emergency guidance with 911 and 988 under the tester's message and above the answer whenever the backend sends it; ending a conversation; earlier conversations. The page never receives a model name.
+- Models page, "Which models answer chat messages?": the rotation table (share of new conversations, weight, status, conversations so far, switch on or off) and the form that adds a model. A key is never typed into the page, only the name of its environment variable.
+- Safety page, "Which messages did the red-flag check match?": recent hits with the matched phrase and a link to the conversation, the limits of the check, and the shared system prompt with its versions.
+- The stand-in page for `/chat` is gone. `/review` keeps its stand-in page until M4.
+
 ## Tested
 
-23 component and script tests pass (`npm test`): the login form (fields, one button, role picker below the button, default role, chosen role, backend error message); the labeling view (conversation and taxonomy by layer, labels listed and marked on their turns, no model name in the page, a label on two turns with a direction, the backend's message when the direction is missing, a label on the whole conversation, at most two selected turns, removing a label); the production build guard, the token check and the scan.
+37 component and script tests pass (`npm test`): the login form (fields, one button, role picker below the button, default role, chosen role, backend error message); the labeling view (conversation and taxonomy by layer, labels listed and marked on their turns, no model name in the page, a label on two turns with a direction, the backend's message when the direction is missing, a label on the whole conversation, at most two selected turns, removing a label); the chat (the stream reader, a conversation started on the first message, the emergency guidance above the answer with 911 and 988, the guidance kept when the model call fails, the backend's reason and the consent link when consent is missing, an ended conversation, no model name in the page); the consent form (cannot be sent before research use is ticked, sends the version and both choices, shows recorded choices); the chat page (consent screen and no message field before consent, the research tool line after it); the production build guard, the token check and the scan.
 
-Checked in a browser with Playwright scripts against the backend with the seed data, with no console errors apart from the expected 401, 409 and 422 responses:
+Checked in a browser with Playwright scripts against the backend with the seed data, with no console errors apart from the expected 401, 403, 409 and 422 responses:
 - M1: login, the overview, the role switch, sign out, and the redirects for a signed-out user and for a clinician who opens `/admin`.
 - M2: an upload of two synthetic conversations with a phone number and an email address (both marked, the save blocked, redaction, save); labels on two turns with and without a direction; the conversation list filter; a proposal sent by a clinician, accepted and published by an admin, and the download of the new version. The page source of the labeling view did not contain the chatbot name that the upload gave.
+- M3: a tester sees the consent screen first, and the backend answers 403 to a direct request without consent; after consent the answer arrives in pieces through the proxy; a message about chest pain shows the emergency guidance while the answer is still arriving and above it afterwards; the page source holds no model name, provider or model config id; a reload shows the same conversation; ending it and starting a new one works; a tester who opens `/admin/models` lands on `/chat`. An admin changes a weight and the shares follow; switching on a model whose key is not set on the server is refused with the backend's reason; with every model switched off the chat shows "The chat is not available right now"; a new system prompt version is saved and the earlier one stays readable.
 
 These browser checks were scripts run by hand. The Playwright test in `e2e/` comes with M5.
 
 ## Left
 
-- M3: consent screen, chat page, models page.
 - M4: review queue, grading form, agreement table.
 - M5: results page, export page, the end-to-end test.

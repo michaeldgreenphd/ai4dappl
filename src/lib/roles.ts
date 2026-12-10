@@ -30,6 +30,9 @@ const ADMIN_NAV: NavItem[] = [
   { href: "/conversations", label: "Conversations", about: "Label conversations." },
   { href: "/review", label: "Review", about: "Grade conversations without seeing the model." },
   { href: "/admin/taxonomy", label: "Taxonomy", about: "Decide on proposals and versions." },
+  { href: "/admin/models", label: "Models", about: "Set which models answer chat messages." },
+  { href: "/admin/safety", label: "Safety", about: "See red-flag hits and the system prompt." },
+  { href: "/chat", label: "Chat", about: "Ask a health question as a tester would." },
 ];
 const CLINICIAN_NAV: NavItem[] = [
   { href: "/review", label: "Review" },

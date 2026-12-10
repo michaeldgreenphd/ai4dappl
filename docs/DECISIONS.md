@@ -64,3 +64,34 @@ A two-sided category shows its directions, but the form does not block a label w
 
 The preview is editable (title, speaker, text, leaving a conversation out). After an edit the page asks the backend to check again before it shows a result of the PHI check. The save route checks the text again whatever the page did.
 
+## F16. A chat is created when the first message is sent
+
+Opening `/chat` creates nothing. The first message asks the backend for a conversation and then sends the message. The page then changes the address to `/chat?c=<id>` without a page load, so that a reload shows the same conversation. Reason: the backend draws a model for every new conversation, and a conversation for every page view would fill the rotation log with conversations that have no message.
+
+## F17. A new chat gets a new component key on every request
+
+`/chat` without `?c=` renders the chat view with a key that changes on every request. Reason: after F16 the address can say `/chat?c=12` while the page that the server rendered was the empty one, and a link back to `/chat` would otherwise keep the old messages on screen. This is the one place that turns off the lint rule against changing values during render; the page is a server component that renders once per request.
+
+## F18. The emergency guidance sits under the message that triggered it
+
+The chat shows the guidance directly under the tester's message, which places it above the answer. It stays there when the answer fails and after a reload, because the backend stores it with the user turn. The block is announced to screen readers once, when it arrives. The text, the phone numbers and their order come from the backend; the page turns a phone number into a `tel:` link and adds one sentence that says a phrase check added the note.
+
+## F19. An answer is read to screen readers once, when it is complete
+
+While an answer arrives, the growing text is hidden from assistive technology and a status line says that the assistant is writing. The finished answer is added to the conversation log, which announces it. Reason: a live region that changes with every word is read as a stream of fragments.
+
+## F20. The safety page holds the red-flag hits and the system prompt
+
+`/admin/safety` answers "Which messages did the red-flag check match?" and has the shared system prompt as a second section. The plan put the system prompt on the models page. Reason: the system prompt and the red-flag check are the two parts of the safety layer, and the models page already has the rotation table and the form for adding a model. Limit: this page has two sections with different jobs. If the hit list grows, the system prompt should get its own page.
+
+## F21. An admin can open the chat from the navigation
+
+The admin navigation has a Chat entry, so that a researcher can try the tester's path. An admin gives consent in the same way as a tester, and the conversations enter the review queue like any other.
+
+## F22. "No model is in the draw" uses the neutral notice
+
+The models page shows this state in the neutral palette. Reason: `docs/DESIGN.md` keeps the warning color for safety content, and a chat that cannot start is an operations problem.
+
+## F23. The consent form sends training use only together with research use
+
+The second box is disabled until the first is ticked. The backend applies the same rule to what it stores; the form only saves the tester a wrong click.

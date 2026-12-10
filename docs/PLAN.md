@@ -18,10 +18,12 @@ Each heading is the question that the page answers (design rule 1).
 | `/taxonomy` | What does each failure category mean? | admin, clinician | The live version by layer, then the reader's own proposals | `GET /taxonomy`, `GET /proposals` |
 | `/taxonomy/propose` | Which failure category is missing? | admin, clinician | The proposal form | `POST /proposals` |
 | `/admin/taxonomy` | Which category proposals need a decision? | admin | Pending proposals, then the draft version, then the list of versions | taxonomy admin routes |
-| `/admin/models` | Which models answer chat messages? | admin | The rotation table with weights | `GET`, `POST`, `PATCH /admin/models`, system prompt routes |
+| `/admin/models` | Which models answer chat messages? | admin | The rotation table with shares and weights, then the form that adds a model | `GET`, `POST`, `PATCH /admin/models` |
+| `/admin/safety` | Which messages did the red-flag check match? | admin | Recent red-flag hits, then the shared system prompt and its versions | `GET /admin/red-flags`, system prompt routes |
 | `/admin/results` | Where do the models fail? | admin | Failure counts by layer and category | `GET /admin/results`, `GET /admin/agreement` |
 | `/admin/export` | Which data do you want to export? | admin | The export form | exports routes |
-| `/chat` | Ask a health question | any role | The consent screen on first use, then the message box | consent and chat routes |
+| `/chat` | What is your health question? | any role | The consent screen on first use, then the conversation and the message box | consent and chat routes |
+| `/chat/consent` | Which uses of your conversations do you allow? | any role | The consent text with the recorded choices | `GET /consent/current`, `POST /consent` |
 
 ## Shared parts
 

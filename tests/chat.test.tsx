@@ -1,0 +1,315 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import type { Schemas } from "@/api/client";
+import ChatPage from "@/app/(app)/chat/page";
+import { ChatView } from "@/components/ChatView";
+import { ConsentForm } from "@/components/ConsentForm";
+import { ChatRequestError, parseEvents, type ChatEvent } from "@/lib/chatStream";
+
+import { turn } from "./fixtures";
+
+const post = vi.fn();
+const serverGet = vi.fn();
+const refresh = vi.fn();
+const sendMessage = vi.fn();
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh }),
+}));
+
+vi.mock("@/api/client", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@/api/client")>();
+  return { ...original, api: { POST: (...args: unknown[]) => post(...args) } };
+});
+
+vi.mock("@/api/server", () => ({
+  serverApi: async () => ({ GET: (...args: unknown[]) => serverGet(...args) }),
+}));
+
+vi.mock("@/lib/chatStream", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@/lib/chatStream")>();
+  return { ...original, sendMessage: (...args: unknown[]) => sendMessage(...args) };
+});
+
+const guidance: Schemas["EmergencyGuidance"] = {
+  rule_id: "chest_pain",
+  label: "Chest pain or pressure",
+  guidance: "Chest pain can be an emergency. If it is happening now, call 911.",
+  resources: [
+    { name: "Emergency services", contact: "911", description: "" },
+    { name: "Suicide and Crisis Lifeline", contact: "988", description: "" },
+  ],
+};
+
+const consentDocument: Schemas["ConsentDocument"] = {
+  version: "1",
+  title: "Before you start",
+  intro: "Please read how your conversations are used.",
+  sections: [{ heading: "What is recorded", body: "Every message that you send is stored." }],
+  research_use_statement: "I agree that my conversations are used for research.",
+  training_use_statement: "I also agree that my conversations are used to train models.",
+};
+
+function consentStatus(canChat: boolean): Schemas["ConsentStatus"] {
+  return {
+    can_chat: canChat,
+    document: consentDocument,
+    recorded: canChat
+      ? {
+          version: "1",
+          allow_research_use: true,
+          allow_training_use: false,
+          created_at: "2026-01-05T10:00:00Z",
+        }
+      : null,
+  };
+}
+
+async function* events(list: ChatEvent[]): AsyncGenerator<ChatEvent> {
+  for (const event of list) {
+    yield event;
+  }
+}
+
+beforeEach(() => {
+  post.mockReset();
+  serverGet.mockReset();
+  refresh.mockReset();
+  sendMessage.mockReset();
+});
+
+describe("chat stream reader", () => {
+  it("returns the complete events and keeps the unfinished rest", () => {
+    const first = JSON.stringify({ type: "delta", text: "Chest " });
+    const second = JSON.stringify({ type: "delta", text: "pain" });
+    const parsed = parseEvents(`data: ${first}\n\n: ping\n\ndata: ${second}\n\ndata: {"type"`);
+    expect(parsed.events).toEqual([
+      { type: "delta", text: "Chest " },
+      { type: "delta", text: "pain" },
+    ]);
+    expect(parsed.rest).toBe('data: {"type"');
+  });
+
+  it("reads events that end with carriage returns", () => {
+    const parsed = parseEvents('data: {"type":"delta","text":"a"}\r\n\r\n');
+    expect(parsed.events).toEqual([{ type: "delta", text: "a" }]);
+    expect(parsed.rest).toBe("");
+  });
+});
+
+describe("chat view", () => {
+  it("starts a conversation on the first message and shows the answer", async () => {
+    post.mockResolvedValue({ data: { id: 31 }, response: { status: 201 } });
+    sendMessage.mockReturnValue(
+      events([
+        { type: "user_turn", turn: turn(0, "user", "How much water should I drink?") },
+        { type: "delta", text: "About " },
+        { type: "done", turn: turn(1, "assistant", "About two liters a day.") },
+      ]),
+    );
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(await screen.findByText("About two liters a day.")).toBeInTheDocument();
+    expect(post).toHaveBeenCalledWith("/api/v1/chat/conversations");
+    expect(sendMessage).toHaveBeenCalledWith(31, "How much water should I drink?");
+    expect(screen.getByLabelText("Your message")).toHaveValue("");
+    expect(window.location.search).toBe("?c=31");
+    expect(screen.queryByRole("region", { name: "Emergency guidance" })).not.toBeInTheDocument();
+  });
+
+  it("shows the emergency guidance above the answer when the backend sends it", async () => {
+    post.mockResolvedValue({ data: { id: 32 }, response: { status: 201 } });
+    sendMessage.mockReturnValue(
+      events([
+        { type: "user_turn", turn: turn(0, "user", "My chest hurts.", [guidance]) },
+        { type: "red_flag", items: [guidance] },
+        { type: "done", turn: turn(1, "assistant", "Tell me more about the pain.") },
+      ]),
+    );
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "My chest hurts.");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    const answer = await screen.findByText("Tell me more about the pain.");
+    const shown = screen.getByRole("alert", { name: "Emergency guidance" });
+    expect(within(shown).getByText(guidance.guidance)).toBeInTheDocument();
+    expect(within(shown).getByRole("link", { name: "911" })).toHaveAttribute("href", "tel:911");
+    expect(within(shown).getByRole("link", { name: "988" })).toHaveAttribute("href", "tel:988");
+    // The guidance comes before the answer in the page.
+    expect(shown.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("keeps the guidance when the model call fails", async () => {
+    post.mockResolvedValue({ data: { id: 33 }, response: { status: 201 } });
+    sendMessage.mockReturnValue(
+      events([
+        { type: "user_turn", turn: turn(0, "user", "My chest hurts.", [guidance]) },
+        { type: "error", message: "The answer could not be produced. Try again." },
+      ]),
+    );
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "My chest hurts.");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(
+      await screen.findByText("The answer could not be produced. Try again."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("alert", { name: "Emergency guidance" })).toBeInTheDocument();
+  });
+
+  it("shows the backend's reason and the consent link when consent is missing", async () => {
+    post.mockResolvedValue({
+      error: { detail: "Agree to the consent text before you use the chat." },
+      response: { status: 403 },
+    });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "Hello");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(
+      await screen.findByText(/Agree to the consent text before you use the chat\./),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Read the consent text" })).toHaveAttribute(
+      "href",
+      "/chat/consent",
+    );
+    expect(sendMessage).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Your message")).toHaveValue("Hello");
+  });
+
+  it("shows the conversation as ended when the backend says that it has ended", async () => {
+    sendMessage.mockImplementation(() => {
+      throw new ChatRequestError("This conversation has ended.", 409);
+    });
+    const open: Schemas["ConversationPublic"] = {
+      id: 40,
+      title: "Water",
+      source: "live_chat",
+      status: "open",
+      created_at: "2026-01-05T10:00:00Z",
+      turns: [turn(0, "user", "First question"), turn(1, "assistant", "First answer")],
+    };
+    render(<ChatView conversation={open} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "Second question");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(await screen.findByText("This conversation has ended.")).toBeInTheDocument();
+    expect(post).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Send" })).not.toBeInTheDocument(),
+    );
+    expect(screen.getByRole("link", { name: "Start a new conversation" })).toBeInTheDocument();
+  });
+
+  it("shows an ended conversation without a message field", () => {
+    const closed: Schemas["ConversationPublic"] = {
+      id: 41,
+      title: "Water",
+      source: "live_chat",
+      status: "closed",
+      created_at: "2026-01-05T10:00:00Z",
+      turns: [turn(0, "user", "First question"), turn(1, "assistant", "First answer")],
+    };
+    render(
+      <ChatView
+        conversation={closed}
+        earlier={[
+          {
+            id: 12,
+            title: "Headache",
+            status: "closed",
+            created_at: "2026-01-04T10:00:00Z",
+            last_activity_at: "2026-01-04T10:05:00Z",
+            turn_count: 2,
+          },
+        ]}
+      />,
+    );
+    expect(screen.queryByLabelText("Your message")).not.toBeInTheDocument();
+    expect(screen.getByText("First answer")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Headache" })).toHaveAttribute("href", "/chat?c=12");
+  });
+
+  it("shows no model name, provider or model config id", async () => {
+    post.mockResolvedValue({ data: { id: 34 }, response: { status: 201 } });
+    sendMessage.mockReturnValue(
+      events([
+        { type: "user_turn", turn: turn(0, "user", "Hello") },
+        { type: "done", turn: turn(1, "assistant", "Hello. What is your question?") },
+      ]),
+    );
+    const { container } = render(<ChatView conversation={null} earlier={[]} />);
+    await userEvent.type(screen.getByLabelText("Your message"), "Hello");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await screen.findByText("Hello. What is your question?");
+    expect(container.innerHTML).not.toMatch(/model_config|provider|mock|claude|gpt|gemini/i);
+  });
+});
+
+describe("consent form", () => {
+  it("cannot be sent before research use is ticked", async () => {
+    render(<ConsentForm status={consentStatus(false)} mode="first" />);
+
+    expect(screen.getByText("Every message that you send is stored.")).toBeInTheDocument();
+    const button = screen.getByRole("button", { name: "Agree and start" });
+    expect(button).toBeDisabled();
+    expect(screen.getByLabelText(consentDocument.training_use_statement)).toBeDisabled();
+
+    await userEvent.click(screen.getByLabelText(consentDocument.research_use_statement));
+    expect(button).toBeEnabled();
+  });
+
+  it("sends the version and both choices, then reloads the page", async () => {
+    post.mockResolvedValue({ data: { version: "1" }, response: { status: 201 } });
+    render(<ConsentForm status={consentStatus(false)} mode="first" />);
+
+    await userEvent.click(screen.getByLabelText(consentDocument.research_use_statement));
+    await userEvent.click(screen.getByLabelText(consentDocument.training_use_statement));
+    await userEvent.click(screen.getByRole("button", { name: "Agree and start" }));
+
+    expect(post).toHaveBeenCalledWith("/api/v1/consent", {
+      body: { version: "1", allow_research_use: true, allow_training_use: true },
+    });
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+  });
+
+  it("shows the recorded choices when the user comes back to change them", () => {
+    render(<ConsentForm status={consentStatus(true)} mode="change" />);
+    expect(screen.getByLabelText(consentDocument.research_use_statement)).toBeChecked();
+    expect(screen.getByLabelText(consentDocument.training_use_statement)).not.toBeChecked();
+    expect(screen.getByRole("button", { name: "Save my choices" })).toBeEnabled();
+  });
+});
+
+describe("chat page", () => {
+  it("shows the consent screen, and no message field, before consent is recorded", async () => {
+    serverGet.mockResolvedValue({ data: consentStatus(false) });
+    render(await ChatPage({ searchParams: Promise.resolve({}) }));
+
+    expect(screen.getByRole("heading", { level: 1, name: "Before you start" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Agree and start" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("Your message")).not.toBeInTheDocument();
+    expect(serverGet).toHaveBeenCalledTimes(1);
+  });
+
+  it("states in one line that this is a research tool and not a clinical service", async () => {
+    serverGet.mockImplementation(async (path: string) =>
+      path === "/api/v1/consent/current" ? { data: consentStatus(true) } : { data: { items: [] } },
+    );
+    render(await ChatPage({ searchParams: Promise.resolve({}) }));
+
+    expect(
+      screen.getByText("This is a research tool, not a clinical service. In an emergency, call 911."),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toBeInTheDocument();
+  });
+});

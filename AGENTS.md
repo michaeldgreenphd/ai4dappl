@@ -34,11 +34,11 @@ src/
   app/
     login/              the login page
     (app)/              every signed-in page, inside the app shell
-      admin/            overview, upload, proposal queue, models, results, export
+      admin/            overview, upload, proposal queue, models, safety, results, export
       conversations/    conversation list and the labeling view
       taxonomy/         the category reference and the proposal form
       review/           review queue and the grading form
-      chat/             consent screen and the chat page
+      chat/             consent screen, the chat page and the page for changing consent
     api/[...path]/      proxy: forwards /api/* to the backend, cookies included
   api/
     schema.d.ts         generated from the backend's openapi.json; do not edit

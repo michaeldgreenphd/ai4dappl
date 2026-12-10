@@ -1,0 +1,42 @@
+.number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.model {
+  font-weight: var(--weight-bold);
+}
+
+.detail {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+.weight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.weightInput {
+  width: calc(var(--space-8) + var(--space-5));
+}
+
+.status {
+  max-width: var(--width-form);
+  font-size: var(--text-sm);
+}
+
+.action {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: var(--width-form);
+}

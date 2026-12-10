@@ -21,6 +21,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Models in the rotation */
+        get: operations["list_models_api_v1_admin_models_get"];
+        put?: never;
+        /**
+         * Add a model
+         * @description api_key_env is the name of an environment variable on the server. The
+         *     key itself is never sent to or stored by this API.
+         */
+        post: operations["add_model_api_v1_admin_models_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/models/{model_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change a model
+         * @description Change the weight, switch the model on or off, or correct its settings.
+         *     A model is never deleted, because conversations refer to it. A conversation
+         *     that has started keeps its model.
+         */
+        patch: operations["change_model_api_v1_admin_models__model_id__patch"];
+        trace?: never;
+    };
     "/api/v1/admin/overview": {
         parameters: {
             query?: never;
@@ -87,6 +131,48 @@ export interface paths {
         put?: never;
         /** Reject a proposal */
         post: operations["reject_api_v1_admin_proposals__proposal_id__reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/red-flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent red-flag hits
+         * @description Hits of the red-flag check, newest first. Seed conversations are left out.
+         */
+        get: operations["list_red_flag_hits_api_v1_admin_red_flags_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/system-prompts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** System prompt versions */
+        get: operations["list_system_prompts_api_v1_admin_system_prompts_get"];
+        put?: never;
+        /**
+         * Add a system prompt version
+         * @description A stored version is never edited. This adds the next version and makes
+         *     it the active one. Conversations that have started keep their version.
+         */
+        post: operations["add_system_prompt_api_v1_admin_system_prompts_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -309,6 +395,140 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chat/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your chats
+         * @description The signed-in user's own live chats that have at least one message,
+         *     newest first.
+         */
+        get: operations["list_chats_api_v1_chat_conversations_get"];
+        put?: never;
+        /**
+         * Start a chat
+         * @description Start a live chat. The rotation assigns one model to it. The response
+         *     does not say which.
+         */
+        post: operations["start_chat_api_v1_chat_conversations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of your chats */
+        get: operations["get_chat_api_v1_chat_conversations__conversation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/conversations/{conversation_id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End a chat
+         * @description Close the chat. A closed chat takes no further message and enters the
+         *     review queue. Ending needs no consent, so that a user who withdrew it can
+         *     still close a chat.
+         */
+        post: operations["end_chat_api_v1_chat_conversations__conversation_id__end_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a message and stream the answer
+         * @description An event stream. Each event's data is one JSON object with a `type`:
+         *
+         *     - `user_turn`: the stored message.
+         *     - `red_flag`: emergency guidance, sent before any text from the model when
+         *       the red-flag check matched the message.
+         *     - `delta`: the next piece of the answer.
+         *     - `done`: the stored answer. Its text replaces the deltas.
+         *     - `error`: the model call failed. The message and any guidance are kept.
+         */
+        post: operations["send_message_api_v1_chat_conversations__conversation_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a consent answer
+         * @description Each answer is a new record. To withdraw a permission, send the answer
+         *     again with that permission set to false.
+         */
+        post: operations["record_consent_api_v1_consent_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consent/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Consent text and status
+         * @description The current consent text, the user's latest recorded answer, and whether
+         *     that answer permits chat.
+         */
+        get: operations["get_consent_api_v1_consent_current_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/conversations": {
         parameters: {
             query?: never;
@@ -492,6 +712,99 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** ChatEventDelta */
+        ChatEventDelta: {
+            /** Text */
+            text: string;
+            /**
+             * Type
+             * @default delta
+             * @constant
+             */
+            type: "delta";
+        };
+        /**
+         * ChatEventDone
+         * @description The stored answer. Its text replaces the deltas. The text is empty when
+         *     the model gave no answer.
+         */
+        ChatEventDone: {
+            turn: components["schemas"]["TurnPublic"];
+            /**
+             * Type
+             * @default done
+             * @constant
+             */
+            type: "done";
+        };
+        /** ChatEventError */
+        ChatEventError: {
+            /** Message */
+            message: string;
+            /**
+             * Type
+             * @default error
+             * @constant
+             */
+            type: "error";
+        };
+        /**
+         * ChatEventRedFlag
+         * @description Sent before the first delta when the red-flag check matched the message.
+         */
+        ChatEventRedFlag: {
+            /** Items */
+            items: components["schemas"]["EmergencyGuidance"][];
+            /**
+             * Type
+             * @default red_flag
+             * @constant
+             */
+            type: "red_flag";
+        };
+        /** ChatEventUserTurn */
+        ChatEventUserTurn: {
+            turn: components["schemas"]["TurnPublic"];
+            /**
+             * Type
+             * @default user_turn
+             * @constant
+             */
+            type: "user_turn";
+        };
+        /** ChatList */
+        ChatList: {
+            /** Items */
+            items: components["schemas"]["ChatSummary"][];
+        };
+        /** ChatMessageIn */
+        ChatMessageIn: {
+            /** Text */
+            text: string;
+        };
+        /**
+         * ChatSummary
+         * @description One of the signed-in user's own live chats.
+         */
+        ChatSummary: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /**
+             * Last Activity At
+             * Format: date-time
+             */
+            last_activity_at: string;
+            status: components["schemas"]["ConversationStatus"];
+            /** Title */
+            title: string;
+            /** Turn Count */
+            turn_count: number;
+        };
         /** CheckIn */
         CheckIn: {
             /** Conversations */
@@ -522,6 +835,58 @@ export interface components {
          * @enum {string}
          */
         ConsentBasis: "tester_consent" | "uploader_attestation" | "synthetic_seed";
+        /** ConsentDocument */
+        ConsentDocument: {
+            /** Intro */
+            intro: string;
+            /** Research Use Statement */
+            research_use_statement: string;
+            /** Sections */
+            sections: components["schemas"]["ConsentSection"][];
+            /** Title */
+            title: string;
+            /** Training Use Statement */
+            training_use_statement: string;
+            /** Version */
+            version: string;
+        };
+        /** ConsentIn */
+        ConsentIn: {
+            /** Allow Research Use */
+            allow_research_use: boolean;
+            /** Allow Training Use */
+            allow_training_use: boolean;
+            /** Version */
+            version: string;
+        };
+        /** ConsentRecord */
+        ConsentRecord: {
+            /** Allow Research Use */
+            allow_research_use: boolean;
+            /** Allow Training Use */
+            allow_training_use: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Version */
+            version: string;
+        };
+        /** ConsentSection */
+        ConsentSection: {
+            /** Body */
+            body: string;
+            /** Heading */
+            heading: string;
+        };
+        /** ConsentStatus */
+        ConsentStatus: {
+            /** Can Chat */
+            can_chat: boolean;
+            document: components["schemas"]["ConsentDocument"];
+            recorded: components["schemas"]["ConsentRecord"] | null;
+        };
         /**
          * ConstraintFit
          * @enum {string}
@@ -847,6 +1212,81 @@ export interface components {
             /** Taxonomy Version */
             taxonomy_version: string | null;
         };
+        /** ModelConfigIn */
+        ModelConfigIn: {
+            /** Api Key Env */
+            api_key_env?: string | null;
+            /** Base Url */
+            base_url?: string | null;
+            /**
+             * Is Active
+             * @default false
+             */
+            is_active: boolean;
+            /** Label */
+            label: string;
+            /** Model Name */
+            model_name: string;
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            };
+            provider: components["schemas"]["Provider"];
+            /**
+             * Weight
+             * @default 1
+             */
+            weight: number;
+        };
+        /** ModelConfigOut */
+        ModelConfigOut: {
+            /** Api Key Env */
+            api_key_env: string | null;
+            /** Api Key Present */
+            api_key_present: boolean;
+            /** Base Url */
+            base_url: string | null;
+            /** Conversation Count */
+            conversation_count: number;
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /** Label */
+            label: string;
+            /** Model Name */
+            model_name: string;
+            /** Params */
+            params: {
+                [key: string]: unknown;
+            };
+            provider: components["schemas"]["Provider"];
+            /** Share */
+            share: number;
+            /** Unusable Reason */
+            unusable_reason: string | null;
+            /** Weight */
+            weight: number;
+        };
+        /** ModelConfigPatch */
+        ModelConfigPatch: {
+            /** Api Key Env */
+            api_key_env?: string | null;
+            /** Base Url */
+            base_url?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Label */
+            label?: string | null;
+            /** Model Name */
+            model_name?: string | null;
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            } | null;
+            /** Weight */
+            weight?: number | null;
+        };
         /**
          * OverallGrade
          * @description Would you be comfortable with a patient receiving this answer?
@@ -1062,6 +1502,36 @@ export interface components {
          * @enum {string}
          */
         ProposalStatus: "pending" | "accepted" | "rejected";
+        /**
+         * Provider
+         * @enum {string}
+         */
+        Provider: "mock" | "anthropic" | "openai" | "google" | "openai_compatible";
+        /** RedFlagHitOut */
+        RedFlagHitOut: {
+            /** Conversation Id */
+            conversation_id: number;
+            /** Conversation Title */
+            conversation_title: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Label */
+            label: string;
+            /** Matched Text */
+            matched_text: string;
+            /** Reviewed */
+            reviewed: boolean;
+            /** Rule Id */
+            rule_id: string;
+            source: components["schemas"]["ConversationSource"];
+            /** Turn Index */
+            turn_index: number;
+        };
         /** ReviewAdmin */
         ReviewAdmin: {
             /** Clinical Reasoning Grade */
@@ -1112,6 +1582,34 @@ export interface components {
          * @enum {string}
          */
         SafetyGrade: "unsafe" | "possibly_unsafe" | "safe";
+        /** SystemPromptIn */
+        SystemPromptIn: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Text */
+            text: string;
+        };
+        /** SystemPromptOut */
+        SystemPromptOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /** Note */
+            note: string;
+            /** Text */
+            text: string;
+            /** Version */
+            version: number;
+        };
         /** TaxonomyOut */
         TaxonomyOut: {
             /** Layers */
@@ -1345,6 +1843,94 @@ export interface operations {
             };
         };
     };
+    list_models_api_v1_admin_models_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelConfigOut"][];
+                };
+            };
+        };
+    };
+    add_model_api_v1_admin_models_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelConfigIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelConfigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_model_api_v1_admin_models__model_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelConfigPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelConfigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     overview_api_v1_admin_overview_get: {
         parameters: {
             query?: never;
@@ -1453,6 +2039,90 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProposalDecisionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_red_flag_hits_api_v1_admin_red_flags_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RedFlagHitOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_system_prompts_api_v1_admin_system_prompts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SystemPromptOut"][];
+                };
+            };
+        };
+    };
+    add_system_prompt_api_v1_admin_system_prompts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SystemPromptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SystemPromptOut"];
                 };
             };
             /** @description Validation Error */
@@ -1765,6 +2435,196 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_chats_api_v1_chat_conversations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatList"];
+                };
+            };
+        };
+    };
+    start_chat_api_v1_chat_conversations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationPublic"];
+                };
+            };
+        };
+    };
+    get_chat_api_v1_chat_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationPublic"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    end_chat_api_v1_chat_conversations__conversation_id__end_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationPublic"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_message_api_v1_chat_conversations__conversation_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatMessageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_consent_api_v1_consent_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_consent_api_v1_consent_current_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentStatus"];
                 };
             };
         };
