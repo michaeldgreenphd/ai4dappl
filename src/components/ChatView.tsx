@@ -21,6 +21,25 @@ const STORED_ANSWER_WAITS_MS = [250, 750];
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/*
+ * What the page says after the reader stopped an answer. Each note states
+ * only what the backend confirmed: a message or a part of an answer counts as
+ * saved when the backend returned it.
+ */
+const STOP_NOTES = {
+  partSaved: "You stopped the answer. The part that had arrived was saved.",
+  noPartSaved:
+    "You stopped the answer. No part of it was saved. Your message was saved, and you can send another one.",
+  messageNotSaved:
+    "You stopped before your message was saved. It is still in the message field, and you can send it again.",
+  answerNotChecked:
+    "You stopped the answer. Your message was saved. It could not be checked whether a part of the answer was saved. Reload the page to see what was saved.",
+  nothingChecked:
+    "You stopped the answer. It could not be checked whether your message was saved. It is still in the message field. Reload the page to see what was saved.",
+} as const;
+
+type StopOutcome = keyof typeof STOP_NOTES;
+
 type Props = {
   /* The chat to continue, or null for a new one. */
   conversation: Schemas["ConversationPublic"] | null;
@@ -108,11 +127,23 @@ export function ChatView({ conversation, earlier }: Props) {
   }
 
   /*
-   * Shows the turns that the backend stored after the reader stopped an
-   * answer. The backend stores the part that had arrived a moment after the
-   * connection closes, so this asks more than once.
+   * Reads what the backend stored after the reader stopped an answer, shows
+   * the stored turns and returns what was saved. The backend stores the part
+   * that had arrived a moment after the connection closes, so this asks more
+   * than once.
+   *
+   * `sent` is the number of turns that the conversation holds once the
+   * message is stored. `confirmed` is true when the backend already sent the
+   * stored message back.
    */
-  async function showStoredTurns(id: number, sent: number): Promise<void> {
+  async function showStoredTurns(
+    id: number,
+    sent: number,
+    confirmed: boolean,
+  ): Promise<StopOutcome> {
+    /* Null: the conversation could not be read, so the page does not know. */
+    let messageStored: boolean | null = confirmed ? true : null;
+    let answerChecked = false;
     for (const pause of STORED_ANSWER_WAITS_MS) {
       await wait(pause);
       try {
@@ -123,21 +154,27 @@ export function ChatView({ conversation, earlier }: Props) {
         if (stored === undefined) {
           continue;
         }
-        if (stored.length > sent && stored.at(-1)?.role === "assistant") {
+        if (stored.length >= sent && stored[sent - 1]?.role === "user") {
+          messageStored = true;
+          answerChecked = true;
           setTurns(stored);
-          setStopNote("You stopped the answer. The part that had arrived was saved.");
-          return;
-        }
-        if (stored.length >= sent) {
-          setTurns(stored);
+          if (stored.length > sent && stored.at(-1)?.role === "assistant") {
+            return "partSaved";
+          }
+        } else if (!confirmed) {
+          messageStored = false;
         }
       } catch {
-        // The next attempt, or the message below, covers this.
+        // The next attempt, or the outcome below, covers this.
       }
     }
-    setStopNote(
-      "You stopped the answer. No part of it was saved. Your message was saved, and you can send another one.",
-    );
+    if (messageStored === null) {
+      return "nothingChecked";
+    }
+    if (!messageStored) {
+      return "messageNotSaved";
+    }
+    return answerChecked ? "noPartSaved" : "answerNotChecked";
   }
 
   async function ensureConversation(): Promise<number | null> {
@@ -168,15 +205,24 @@ export function ChatView({ conversation, earlier }: Props) {
     let answered = false;
     let id: number | null = null;
     /* The number of turns that the backend holds once the message is stored. */
-    let sent = turns.length;
+    let sent = turns.length + 1;
+    /* True once the backend sent the stored message back. */
+    let confirmed = false;
     try {
       id = await ensureConversation();
       if (id === null) {
         return;
       }
+      if (controller.signal.aborted) {
+        // The reader stopped while the conversation was being started. The
+        // message was not sent, so it stays in the field.
+        setStopNote(STOP_NOTES.messageNotSaved);
+        return;
+      }
       setDraft("");
       for await (const event of sendMessage(id, text, controller.signal)) {
         if (event.type === "user_turn") {
+          confirmed = true;
           sent = event.turn.index + 1;
           setTurns((current) => [...current, event.turn]);
           if ((event.turn.red_flags ?? []).length > 0) {
@@ -206,7 +252,13 @@ export function ChatView({ conversation, earlier }: Props) {
     } catch (caught) {
       if (controller.signal.aborted) {
         if (!answered && id !== null) {
-          await showStoredTurns(id, sent);
+          const outcome = await showStoredTurns(id, sent, confirmed);
+          if (outcome === "messageNotSaved" || outcome === "nothingChecked") {
+            // The backend does not hold the message, or the page does not
+            // know. The message goes back into the field.
+            setDraft((current) => (current === "" ? text : current));
+          }
+          setStopNote(STOP_NOTES[outcome]);
         }
       } else if (caught instanceof ChatRequestError) {
         setNeedsConsent(caught.status === 403);

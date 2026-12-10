@@ -217,6 +217,120 @@ describe("chat view", () => {
     expect(within(screen.getByRole("log")).getAllByRole("listitem")).toHaveLength(1);
   });
 
+  it("keeps the message in the field when the reader stops before it was sent", async () => {
+    // The conversation is still being started when the reader stops.
+    let finishStart: (value: unknown) => void = () => {};
+    post.mockReturnValue(
+      new Promise((resolve) => {
+        finishStart = resolve;
+      }),
+    );
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+    finishStart({ data: { id: 43 }, response: { status: 201 } });
+
+    expect(
+      await screen.findByText(/You stopped before your message was saved/),
+    ).toBeInTheDocument();
+    expect(sendMessage).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Your message")).toHaveValue("How much water should I drink?");
+    expect(screen.queryByText(/Your message was saved/)).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText("Your message")).toHaveFocus());
+  });
+
+  it("says that the message was not saved when the backend does not hold it", async () => {
+    post.mockResolvedValue({ data: { id: 44 }, response: { status: 201 } });
+    // The reader stops before the backend sent the stored message back.
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([], signal),
+    );
+    get.mockResolvedValue({ data: { turns: [] } });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(/You stopped before your message was saved/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("How much water should I drink?");
+    expect(within(screen.getByRole("log")).queryAllByRole("listitem")).toHaveLength(0);
+  });
+
+  it("shows the message that the backend stored before the page received it", async () => {
+    post.mockResolvedValue({ data: { id: 45 }, response: { status: 201 } });
+    const question = turn(0, "user", "How much water should I drink?");
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([], signal),
+    );
+    get.mockResolvedValue({ data: { turns: [question] } });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(/No part of it was saved\. Your message was saved/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    const log = screen.getByRole("log", { name: "Conversation" });
+    expect(within(log).getByText("How much water should I drink?")).toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("");
+  });
+
+  it("says what could not be checked when the conversation cannot be read after a stop", async () => {
+    post.mockResolvedValue({ data: { id: 46 }, response: { status: 201 } });
+    const question = turn(0, "user", "How much water should I drink?");
+    // The backend sent the stored message back, so the message is saved.
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([{ type: "user_turn", turn: question }], signal),
+    );
+    get.mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(
+        /Your message was saved\. It could not be checked whether a part of the answer was saved/,
+        undefined,
+        { timeout: 3000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("");
+  });
+
+  it("claims nothing when the message was not confirmed and the conversation cannot be read", async () => {
+    post.mockResolvedValue({ data: { id: 47 }, response: { status: 201 } });
+    sendMessage.mockImplementation((_id: number, _text: string, signal: AbortSignal) =>
+      untilStopped([], signal),
+    );
+    get.mockResolvedValue({ data: undefined, error: { detail: "Not signed in." } });
+    render(<ChatView conversation={null} earlier={[]} />);
+
+    await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stop the answer" }));
+
+    expect(
+      await screen.findByText(/It could not be checked whether your message was saved/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Your message was saved/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Your message")).toHaveValue("How much water should I drink?");
+  });
+
   it("shows the emergency guidance above the answer when the backend sends it", async () => {
     post.mockResolvedValue({ data: { id: 32 }, response: { status: 201 } });
     sendMessage.mockReturnValue(
