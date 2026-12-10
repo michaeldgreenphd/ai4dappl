@@ -58,7 +58,9 @@ Checked in a browser with Playwright scripts against the backend with the seed d
 
 Keyboard check, run once after M5 as an admin on the login page and the 16 signed-in pages: a script pressed Tab through each page. Every visible control received focus, the focus order matched the order of the page, every focused control had a visible outline, and the login worked with the keyboard alone. The script did not complete every task with the keyboard, and nobody tested with a screen reader.
 
-The M1 to M5 browser checks and the keyboard check were scripts run by hand. The end-to-end test in `e2e/` is the one that stays in the repo.
+Narrow-screen check, run once after M5 at a width of 375 pixels: the login, consent, chat, labeling and review pages fit the screen. Six pages with tables scroll sideways at that width: the conversation list and the admin pages for taxonomy, models, agreement, results and export. They were left as they are, because the researchers work on a desktop screen; the backend's `docs/REPORT.md` lists this under known gaps.
+
+The M1 to M5 browser checks, the keyboard check and the narrow-screen check were scripts run by hand. The end-to-end test in `e2e/` is the one that stays in the repo.
 
 ## Left
 
