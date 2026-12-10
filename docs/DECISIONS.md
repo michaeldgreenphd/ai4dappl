@@ -95,3 +95,15 @@ The models page shows this state in the neutral palette. Reason: `docs/DESIGN.md
 ## F23. The consent form sends training use only together with research use
 
 The second box is disabled until the first is ticked. The backend applies the same rule to what it stores; the form only saves the tester a wrong click.
+
+## F24. The review page puts the grades first, then the failure labels, then the save button
+
+The right column of `/review/{id}` holds the grades, the better answer and the notes, then the taxonomy for failure labels, then "Save the review". A label is saved when it is added; the grades are saved with the button. Reason: the backend counts a saved review as the end of that reviewer's labeling (backend decision D44), so the button comes after the labels, and a line next to it says that a review without labels records that no failure was found. The form checks only that every grade is chosen, and names the missing ones. The backend checks the values and the limit of two reviews.
+
+## F25. The review queue does not show where a conversation came from
+
+The queue shows the title, the number of turns, whether another reviewer has reviewed it, and the reader's own label count. It has no source column, and the review page does not show the source either. Reason: backend decision D42. The first row is also offered as one button, because a reviewer normally works from the top.
+
+## F26. Agreement has its own page
+
+`/admin/agreement` answers "How often do two reviewers agree?" with one table per kind of figure: failure labels, grades, and directions on two-sided categories. The plan put agreement on the results page. Reason: the results page answers a different question (where the models fail). The table merges "only the first reviewer" and "only the second reviewer" into one column, because the page is about agreement and not about a single reviewer. Seed conversations are left out by default; with them included, the page says that the reviews are synthetic.

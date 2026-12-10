@@ -4,6 +4,28 @@
  */
 
 export interface paths {
+    "/api/v1/admin/agreement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Agreement between reviewers
+         * @description Percent agreement and Cohen's kappa per failure category, over the
+         *     conversations that have two reviews. `include_seed` adds the synthetic
+         *     seed conversations, which are left out by default.
+         */
+        get: operations["agreement_api_v1_admin_agreement_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/conversations/{conversation_id}": {
         parameters: {
             query?: never;
@@ -666,6 +688,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/review/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A conversation with your review and your labels */
+        get: operations["review_detail_api_v1_review_conversations__conversation_id__get"];
+        /**
+         * Save your review
+         * @description Creates the reader's review or replaces it. A conversation takes two
+         *     reviews from two different reviewers; a third reviewer gets 409. Failure
+         *     labels are saved through the label routes.
+         */
+        put: operations["save_review_api_v1_review_conversations__conversation_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/review/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Conversations waiting for your review
+         * @description Uploaded conversations and ended live chats in one list. A conversation
+         *     leaves the list when the reader has reviewed it or when it has its two
+         *     reviews. Conversations with a red-flag hit come first.
+         */
+        get: operations["review_queue_api_v1_review_queue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/taxonomy": {
         parameters: {
             query?: never;
@@ -687,6 +754,51 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AgreementOut */
+        AgreementOut: {
+            /** Categories */
+            categories: components["schemas"]["AgreementRow"][];
+            /** Directions */
+            directions: components["schemas"]["DirectionAgreement"][];
+            /** Double Reviewed Conversations */
+            double_reviewed_conversations: number;
+            /** Grades */
+            grades: components["schemas"]["GradeAgreement"][];
+            /** Include Seed */
+            include_seed: boolean;
+            /** Method Note */
+            method_note: string;
+            /** Taxonomy Version */
+            taxonomy_version: string;
+        };
+        /** AgreementRow */
+        AgreementRow: {
+            /** Both */
+            both: number;
+            /** First Only */
+            first_only: number;
+            /** Kappa */
+            kappa: number | null;
+            /** Key */
+            key: string;
+            /** Layer Code */
+            layer_code: string | null;
+            /** N */
+            n: number;
+            /** Name */
+            name: string;
+            /** Neither */
+            neither: number;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Percent Agreement */
+            percent_agreement: number | null;
+            /** Second Only */
+            second_only: number;
+        };
         /** CategoryOut */
         CategoryOut: {
             /** Boundaries */
@@ -1024,6 +1136,19 @@ export interface components {
             /** Turn Count */
             turn_count: number;
         };
+        /** DirectionAgreement */
+        DirectionAgreement: {
+            /** Category Code */
+            category_code: string;
+            /** Category Name */
+            category_name: string;
+            /** N */
+            n: number;
+            /** Percent Agreement */
+            percent_agreement: number | null;
+            /** Same Direction */
+            same_direction: number;
+        };
         /** DirectionIn */
         DirectionIn: {
             /** Code */
@@ -1076,6 +1201,26 @@ export interface components {
             description: string;
             /** Name */
             name: string;
+        };
+        /** GradeAgreement */
+        GradeAgreement: {
+            /** Kappa */
+            kappa: number | null;
+            /** Key */
+            key: string;
+            /** N */
+            n: number;
+            /** Name */
+            name: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Percent Agreement */
+            percent_agreement: number | null;
+            /** Within One */
+            within_one: number | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1568,6 +1713,101 @@ export interface components {
              */
             updated_at: string;
         };
+        /** ReviewDetail */
+        ReviewDetail: {
+            conversation: components["schemas"]["ConversationPublic"];
+            /** Labels */
+            labels: components["schemas"]["LabelOut"][];
+            /** Open For Review */
+            open_for_review: boolean;
+            review: components["schemas"]["ReviewOut"] | null;
+        };
+        /** ReviewIn */
+        ReviewIn: {
+            /** Clinical Reasoning Grade */
+            clinical_reasoning_grade: number;
+            constraint_fit: components["schemas"]["ConstraintFit"];
+            /**
+             * Improved Answer
+             * @default
+             */
+            improved_answer: string;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            overall_grade: components["schemas"]["OverallGrade"];
+            /** Quality Grade */
+            quality_grade: number;
+            safety_grade: components["schemas"]["SafetyGrade"];
+        };
+        /** ReviewOut */
+        ReviewOut: {
+            /** Clinical Reasoning Grade */
+            clinical_reasoning_grade: number;
+            constraint_fit: components["schemas"]["ConstraintFit"];
+            /** Conversation Id */
+            conversation_id: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /**
+             * Improved Answer
+             * @default
+             */
+            improved_answer: string;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            overall_grade: components["schemas"]["OverallGrade"];
+            /** Quality Grade */
+            quality_grade: number;
+            safety_grade: components["schemas"]["SafetyGrade"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ReviewQueue */
+        ReviewQueue: {
+            /** Done */
+            done: components["schemas"]["ReviewQueueItem"][];
+            /** Reviews Per Conversation */
+            reviews_per_conversation: number;
+            /** Waiting */
+            waiting: components["schemas"]["ReviewQueueItem"][];
+            /** Waiting Total */
+            waiting_total: number;
+        };
+        /**
+         * ReviewQueueItem
+         * @description A conversation in the review queue. It does not say whether the
+         *     conversation was uploaded or came from live chat.
+         */
+        ReviewQueueItem: {
+            /** Has Other Review */
+            has_other_review: boolean;
+            /** Has Red Flag */
+            has_red_flag: boolean;
+            /** Id */
+            id: number;
+            /** My Label Count */
+            my_label_count: number;
+            /** Reviewed At */
+            reviewed_at?: string | null;
+            /** Title */
+            title: string;
+            /** Turn Count */
+            turn_count: number;
+        };
         /**
          * Role
          * @enum {string}
@@ -1812,6 +2052,37 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    agreement_api_v1_admin_agreement_get: {
+        parameters: {
+            query?: {
+                include_seed?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgreementOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_conversation_admin_api_v1_admin_conversations__conversation_id__get: {
         parameters: {
             query?: never;
@@ -2840,6 +3111,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProposalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_detail_api_v1_review_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_review_api_v1_review_conversations__conversation_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_queue_api_v1_review_queue_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewQueue"];
                 };
             };
             /** @description Validation Error */

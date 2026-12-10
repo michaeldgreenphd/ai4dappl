@@ -13,14 +13,15 @@ Each heading is the question that the page answers (design rule 1).
 | `/admin/upload` | Which conversations do you want to add? | admin | The paste box and the file picker | `POST /admin/uploads/parse`, `/check`, `POST /admin/uploads` |
 | `/conversations` | Which conversations need labels? | admin, clinician | The list, unlabeled first | `GET /conversations` |
 | `/conversations/{id}` | What went wrong in this conversation? | admin, clinician | Conversation on the left, taxonomy on the right | `GET /conversations/{id}`, `GET /taxonomy`, labels routes |
-| `/review` | Which conversations are waiting for your review? | admin, clinician | The queue | `GET /review/queue` |
-| `/review/{id}` | How good is this answer? | admin, clinician | Conversation on the left, grading form on the right | `GET` and `PUT /review/conversations/{id}` |
+| `/review` | Which conversations are waiting for your review? | admin, clinician | The button for the first conversation and the queue; saved reviews below | `GET /review/queue` |
+| `/review/{id}` | How good is this answer? | admin, clinician | Conversation on the left; grades, failure labels and the save button on the right | `GET` and `PUT /review/conversations/{id}`, `GET /taxonomy`, labels routes |
 | `/taxonomy` | What does each failure category mean? | admin, clinician | The live version by layer, then the reader's own proposals | `GET /taxonomy`, `GET /proposals` |
 | `/taxonomy/propose` | Which failure category is missing? | admin, clinician | The proposal form | `POST /proposals` |
 | `/admin/taxonomy` | Which category proposals need a decision? | admin | Pending proposals, then the draft version, then the list of versions | taxonomy admin routes |
 | `/admin/models` | Which models answer chat messages? | admin | The rotation table with shares and weights, then the form that adds a model | `GET`, `POST`, `PATCH /admin/models` |
 | `/admin/safety` | Which messages did the red-flag check match? | admin | Recent red-flag hits, then the shared system prompt and its versions | `GET /admin/red-flags`, system prompt routes |
-| `/admin/results` | Where do the models fail? | admin | Failure counts by layer and category | `GET /admin/results`, `GET /admin/agreement` |
+| `/admin/agreement` | How often do two reviewers agree? | admin | Agreement and kappa per category, then grades, then directions | `GET /admin/agreement` |
+| `/admin/results` | Where do the models fail? | admin | Failure counts by layer and category | `GET /admin/results` |
 | `/admin/export` | Which data do you want to export? | admin | The export form | exports routes |
 | `/chat` | What is your health question? | any role | The consent screen on first use, then the conversation and the message box | consent and chat routes |
 | `/chat/consent` | Which uses of your conversations do you allow? | any role | The consent text with the recorded choices | `GET /consent/current`, `POST /consent` |

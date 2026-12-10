@@ -29,6 +29,7 @@ const ADMIN_NAV: NavItem[] = [
   { href: "/admin/upload", label: "Upload", about: "Add conversations from a transcript." },
   { href: "/conversations", label: "Conversations", about: "Label conversations." },
   { href: "/review", label: "Review", about: "Grade conversations without seeing the model." },
+  { href: "/admin/agreement", label: "Agreement", about: "See how often two reviewers agree." },
   { href: "/admin/taxonomy", label: "Taxonomy", about: "Decide on proposals and versions." },
   { href: "/admin/models", label: "Models", about: "Set which models answer chat messages." },
   { href: "/admin/safety", label: "Safety", about: "See red-flag hits and the system prompt." },
