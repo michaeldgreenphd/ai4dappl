@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Scan for keys and PHI patterns
+        run: node scripts/check-secrets-phi.mjs
+      - run: npm ci
+      - name: Lint, type check and token check
+        run: npm run lint
+      - name: Component tests
+        run: npm test
+      # The Pages workflow runs on main only. This step finds a broken demo
+      # build, or a key in its files, before the change is merged.
+      - name: Build the static demo and check it for keys
+        run: npm run build:demo

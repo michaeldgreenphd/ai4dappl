@@ -1,0 +1,33 @@
+/* The one block in the chat that uses the warning color. */
+.guidance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-warning);
+  border-left-width: var(--space-1);
+  border-radius: var(--radius);
+  background: var(--color-warning-soft);
+  max-width: var(--width-measure);
+}
+
+.heading {
+  color: var(--color-warning);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+}
+
+.resources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.resources a {
+  color: var(--color-warning);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

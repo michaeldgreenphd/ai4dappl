@@ -1,0 +1,26 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--width-panel);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.side {
+  position: sticky;
+  top: var(--space-4);
+  max-height: calc(100vh - var(--space-6));
+  padding-right: var(--space-2);
+  overflow-y: auto;
+}
+
+@media (max-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+}

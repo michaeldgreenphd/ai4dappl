@@ -1,0 +1,65 @@
+/*
+ * Design tokens. Every color, type size, space and radius in the interface
+ * comes from this file. `npm run lint` fails on a raw value anywhere else.
+ * docs/DESIGN.md explains the choices.
+ */
+
+:root {
+  /* Color: one warm neutral palette, one accent for actions, one warning
+     color that is used for safety content only. */
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-sunken: #f2eee8;
+  --color-border: #ddd6cc;
+  --color-border-strong: #8a8378;
+  --color-text: #1f1d1a;
+  --color-text-muted: #5c564e;
+  --color-accent: #1b5e7b;
+  --color-accent-strong: #154a61;
+  --color-accent-soft: #e3eef3;
+  --color-on-accent: #ffffff;
+  --color-warning: #a4161a;
+  --color-warning-soft: #fcebea;
+  /* Chart marks: two steps of the neutral palette. A bar uses the strong step.
+     The safety grade bar runs warning, strong, soft (unsafe to safe). */
+  --color-chart-strong: #7d766b;
+  --color-chart-soft: #b8b0a4;
+
+  /* Type: one family for text, its monospace companion for codes.
+     Five sizes. */
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+  --weight-regular: 400;
+  --weight-medium: 560;
+  --weight-bold: 700;
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+
+  /* Space: one scale. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape: one corner radius, one border. */
+  --radius: 6px;
+  --border: 1px solid var(--color-border);
+  --border-strong: 1px solid var(--color-border-strong);
+  --focus-ring: 2px solid var(--color-accent);
+
+  /* Layout widths. */
+  --width-sidebar: 13rem;
+  --width-content: 72rem;
+  --width-measure: 42rem;
+  --width-panel: 27rem;
+  --width-form: 22rem;
+}

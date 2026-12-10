@@ -1,0 +1,38 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.submit {
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  font-size: var(--text-md);
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.rolesLegend {
+  float: left;
+  margin-right: var(--space-4);
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+
+.role input {
+  margin: 0;
+  accent-color: var(--color-accent);
+}

@@ -1,0 +1,18 @@
+.banner {
+  padding: var(--space-1) var(--space-6);
+  border-bottom: var(--border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.demo strong {
+  color: var(--color-text);
+}
