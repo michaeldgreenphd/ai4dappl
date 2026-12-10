@@ -85,12 +85,14 @@ export function ChatView({ conversation, earlier }: Props) {
   }, [turns.length, streaming]);
 
   // After a stop the button that had the focus is gone. The message field
-  // takes the focus, so that a keyboard user can go on.
+  // takes the focus, so that a keyboard user can go on. The field is disabled
+  // while an answer arrives, and a disabled field cannot take the focus, so
+  // this waits until both hold: the note is set and no answer is arriving.
   useEffect(() => {
-    if (stopNote !== null) {
+    if (stopNote !== null && !busy) {
       messageRef.current?.focus();
     }
-  }, [stopNote]);
+  }, [stopNote, busy]);
 
   /* New text arrived. A reader who scrolled up is told, and is not moved. */
   function noteNewText() {

@@ -190,8 +190,9 @@ describe("chat view", () => {
     const log = screen.getByRole("log", { name: "Conversation" });
     expect(within(log).getByText("About two")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Stop the answer" })).not.toBeInTheDocument();
-    // The reader can go on with the keyboard.
-    expect(screen.getByLabelText("Your message")).toHaveFocus();
+    // The reader can go on with the keyboard. The focus moves in an effect,
+    // which React can run a moment after the note is on the page.
+    await waitFor(() => expect(screen.getByLabelText("Your message")).toHaveFocus());
     expect(screen.getByLabelText("Your message")).toBeEnabled();
   });
 
