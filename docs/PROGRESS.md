@@ -56,7 +56,9 @@ Checked in a browser with Playwright scripts against the backend with the seed d
 - M4, with the synthetic demo reviews (`make seed-demo` in the backend): a clinician's queue lists the conversations that still need a review, red-flag hits first, with an ended live chat among the seed conversations; saving without grades names the missing grades; a label and a full review are saved; the link leads to the next conversation with an empty form; the saved review reopens with its five grades; a clinician who opens `/admin/agreement` lands on `/review`. An admin sees no figures without seed conversations, and the full tables with them.
 - M5, with the demo reviews: the results page says that there is nothing to count without seed conversations and shows four tables with them, without horizontal scroll at a width of 1280 pixels; an export with seed conversations is created and its file downloads through the proxy with 24 lines. This check found one error that the component tests had missed (decision F31).
 
-The M1 to M5 browser checks were scripts run by hand. The end-to-end test in `e2e/` is the one that stays in the repo.
+Keyboard check, run once after M5 as an admin on the login page and the 16 signed-in pages: a script pressed Tab through each page. Every visible control received focus, the focus order matched the order of the page, every focused control had a visible outline, and the login worked with the keyboard alone. The script did not complete every task with the keyboard, and nobody tested with a screen reader.
+
+The M1 to M5 browser checks and the keyboard check were scripts run by hand. The end-to-end test in `e2e/` is the one that stays in the repo.
 
 ## Left
 
