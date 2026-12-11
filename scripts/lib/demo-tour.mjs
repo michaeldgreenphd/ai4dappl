@@ -48,6 +48,11 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await signIn("mentor", "Admin", "/admin/");
     await visit("02-admin-overview");
   });
+  await step("method", async () => {
+    await open("/method/");
+    await page.getByRole("figure").getByText("Synthetic demo data", { exact: true }).waitFor();
+    await visit("55-method");
+  });
   await step("upload", async () => {
     await open("/admin/upload/");
     await visit("03-upload");

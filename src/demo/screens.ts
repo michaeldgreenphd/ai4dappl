@@ -14,6 +14,7 @@ import { chatScreen } from "@/app/(app)/chat/screen";
 import { consentScreen } from "@/app/(app)/chat/consent/screen";
 import { conversationsScreen } from "@/app/(app)/conversations/screen";
 import { labelingScreen } from "@/app/(app)/conversations/[id]/screen";
+import { methodScreen } from "@/app/(app)/method/screen";
 import { reviewQueueScreen } from "@/app/(app)/review/screen";
 import { reviewScreen } from "@/app/(app)/review/[id]/screen";
 import { taxonomyScreen } from "@/app/(app)/taxonomy/screen";
@@ -33,6 +34,7 @@ export const SCREENS = {
   "chat-consent": consentScreen,
   conversations: conversationsScreen,
   "conversations-detail": labelingScreen,
+  method: methodScreen,
   review: reviewQueueScreen,
   "review-detail": reviewScreen,
   taxonomy: taxonomyScreen,
