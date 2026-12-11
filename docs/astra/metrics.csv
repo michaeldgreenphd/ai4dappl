@@ -1175,3 +1175,5 @@ date,commit,metric,screen,value,method
 2026-12-11,f4df99b,rules_untested,70-weight-error,3,Rule IDs in docs/astra/audit/after/validation/rules.csv
 2026-12-11,f4df99b,focused_summaries,forms,9,9 refusal cases at 390 and 1440 including native validity only on Safety
 2026-12-11,f4df99b,linked_repairs,forms,12,12 field links at 390 and 1440 on Enter
+2026-12-11,32fb2f0,focused_summaries,forms,0,Matched 9 refusal cases per width at 390 and 1440
+2026-12-11,32fb2f0,linked_repairs,forms,0,Matched 12 links per width at 390 and 1440
