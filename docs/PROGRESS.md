@@ -38,6 +38,10 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 - Agreement page, "How often do two reviewers agree?": percent agreement and Cohen's kappa per category, for any label and per layer; agreement on each grade; same direction on two-sided categories; the limits of the method in the backend's words.
 - The stand-in page for `/review` is gone.
 
+### Method
+
+- Audit 14 and F81. The Method page links selection, labeling and agreement. In the local static demo, all three roles reached it by keyboard and followed the diagram to the agreement heading. With taxonomy 0.1, the page had 429 words for an admin or clinician and 387 for a tester. The count uses visible text inside `main`, split on whitespace, counting only items with a letter or digit. There was no document overflow at 320, 390, 720, 768, 769, 1024 or 1440 CSS pixels. No reader took part.
+
 ### M5. Results, export and the end-to-end test
 - Results page, "Where do the models fail?": failure labels by layer and category with a bar for the number of conversations; the directions on two-sided categories; failure labels and safety grades by model, with rotation models and uploader-reported names in separate groups; the red-flag hit rate in live chat with the limits of the check; the backend's method note. Seed conversations are left out unless the reader asks for them.
 - Export page, "Which data do you want to export?": the form (research or training export, sources, reviewed only, seed conversations), the list of exports with a download link each, and whether the route for scripts is switched on.
@@ -137,4 +141,4 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
 
-F74 verification. At 32fb2f0 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+F74 verification. At 2aefbd6 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.

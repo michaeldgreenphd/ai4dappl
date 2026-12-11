@@ -147,6 +147,9 @@ describe("the assistant's name", () => {
     const chatLink = navFor("admin").find((item) => item.href === "/chat");
     expect(chatLink?.about).toBe("Ask Adda a health question as a tester would.");
     // A tester's navigation keeps the plain name of the page.
-    expect(navFor("tester")).toEqual([{ href: "/chat", label: "Chat" }]);
+    expect(navFor("tester")).toEqual([
+      { href: "/chat", label: "Chat" },
+      { href: "/method", label: "Method" },
+    ]);
   });
 });

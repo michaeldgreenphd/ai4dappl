@@ -167,6 +167,12 @@ The upload parser of the demo reads pasted text and JSON only, and its PHI check
 
 Both pages show the answers that the backend computed for the bundled conversations. The mock backend adds one sentence to the method note: the figures do not change when a visitor labels, reviews or uploads. Reason: recomputing kappa and the result tables in the browser would be a second copy of the statistics code (hard rule 7), and a wrong statistic in a demo is worse than a fixed one. The overview, the queues and the lists are counted from the demo data, because they are plain counts.
 
+## F81. Method connects case selection to agreement
+
+Audit 14 found no single page describing the route from consent to the agreement figures. Every signed-in role can read `/method`. The diagram links to three sections in reading order (rules 10 and 28). The text explains the sample, units, reviewer pairing, undefined estimates and the fixed demo figures in F39 (rules 23, 24 and 34). The sources are the backend's consent document, `app/review/queue.py`, `app/review/agreement.py` and the taxonomy.
+
+Everyone sees the two layers and examples of opposite mistakes. Only clinicians and admins can read the taxonomy endpoint in the full app. These roles also see the version, code, name and directions of the first two-sided category in each layer. These examples follow the current taxonomy. No reviewer, account or model identity appears in the text (rule 33). The 450-word budget is a check on length. We did not measure reading time or comprehension.
+
 ## F40. Model identity in the demo
 
 The uploads in the fixtures name made-up models ("Example Model A", "B", "C"), and the model table holds mock provider models only. Data that only an admin may see sits in `fixturesAdmin.ts`, which the mock backend loads inside admin routes only, so the pages of a clinician or a tester do not load it. A test checks that `fixtures.ts` holds no model label. Limit: the demo is not a blind review setting. Anyone can sign in as an admin, and anyone can read the files of a public site. The blind review rule is enforced by the backend, which the demo does not have.
