@@ -10,6 +10,18 @@ import styles from "./ProposalQueue.module.css";
 
 type Versions = Schemas["TaxonomyVersionsOut"];
 
+/* A failed action: where its message is shown (with one proposal or with the
+ * draft version), what did not happen, and the reason. */
+type Failure = { at: number | "draft"; title: string; message: string };
+
+const NO_REASON = "The backend gave no reason. Reload the page and try again.";
+const UNREACHABLE = "The backend cannot be reached. Try again in a moment.";
+
+/* The text that the admin wrote in a field, or null when the field is empty. */
+function written(value: string | undefined): string | null {
+  return (value ?? "").trim() || null;
+}
+
 /* The names of the categories that the draft has and the live version lacks. */
 function addedCategories(versions: Versions): string[] {
   const liveCodes = new Set(
@@ -36,65 +48,63 @@ export function ProposalQueue({
   const refresh = useRefresh();
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [names, setNames] = useState<Record<number, string>>({});
-  const [error, setError] = useState<string | null>(null);
+  /* The two texts of a category, for a proposal that came without them. */
+  const [practices, setPractices] = useState<Record<number, string>>({});
+  const [examples, setExamples] = useState<Record<number, string>>({});
+  const [error, setError] = useState<Failure | null>(null);
   const [busy, setBusy] = useState(false);
   /* The action that waits for a second click, because it cannot be undone. */
   const [confirming, setConfirming] = useState<"publish" | "discard" | null>(null);
 
-  async function act(action: () => Promise<{ error?: unknown }>, failure: string) {
+  async function act(at: Failure["at"], title: string, action: () => Promise<{ error?: unknown }>) {
     setError(null);
     setConfirming(null);
     setBusy(true);
     try {
       const result = await action();
       if (result.error !== undefined) {
-        setError(errorMessage(result.error, failure));
+        // The backend decides whether a proposal can be accepted, and its
+        // message says what is missing.
+        setError({ at, title, message: errorMessage(result.error, NO_REASON) });
         return;
       }
       refresh();
     } catch {
-      setError(`${failure} The backend cannot be reached.`);
+      setError({ at, title, message: UNREACHABLE });
     } finally {
       setBusy(false);
     }
   }
 
   const accept = (proposal: Schemas["ProposalAdmin"]) =>
-    act(
-      () =>
-        api.POST("/api/v1/admin/proposals/{proposal_id}/accept", {
-          params: { path: { proposal_id: proposal.id } },
-          body: {
-            name: (names[proposal.id] ?? proposal.name).trim() || null,
-            note: notes[proposal.id] ?? "",
-          },
-        }),
-      "The proposal was not accepted.",
+    act(proposal.id, "Not accepted.", () =>
+      api.POST("/api/v1/admin/proposals/{proposal_id}/accept", {
+        params: { path: { proposal_id: proposal.id } },
+        body: {
+          name: (names[proposal.id] ?? proposal.name).trim() || null,
+          // Without a text from the admin, the backend uses the text of the proposal.
+          good_practice: written(practices[proposal.id]),
+          example: written(examples[proposal.id]),
+          note: notes[proposal.id] ?? "",
+        },
+      }),
     );
   const reject = (proposal: Schemas["ProposalAdmin"]) =>
-    act(
-      () =>
-        api.POST("/api/v1/admin/proposals/{proposal_id}/reject", {
-          params: { path: { proposal_id: proposal.id } },
-          body: { note: notes[proposal.id] ?? "" },
-        }),
-      "The proposal was not rejected.",
+    act(proposal.id, "Not rejected.", () =>
+      api.POST("/api/v1/admin/proposals/{proposal_id}/reject", {
+        params: { path: { proposal_id: proposal.id } },
+        body: { note: notes[proposal.id] ?? "" },
+      }),
     );
   const publish = () =>
-    act(() => api.POST("/api/v1/admin/taxonomy/draft/publish"), "The draft was not published.");
+    act("draft", "Not published.", () => api.POST("/api/v1/admin/taxonomy/draft/publish"));
   const discard = () =>
-    act(() => api.DELETE("/api/v1/admin/taxonomy/draft"), "The draft was not discarded.");
+    act("draft", "Not discarded.", () => api.DELETE("/api/v1/admin/taxonomy/draft"));
 
   const added = addedCategories(versions);
 
   return (
     <div className="stack-loose">
-      {error !== null && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
-
       {pending.length === 0 ? (
         <p className="muted">No proposal is waiting for a decision.</p>
       ) : (
@@ -142,6 +152,53 @@ export function ProposalQueue({
                   </>
                 )}
               </dl>
+              {(proposal.good_practice === "" || proposal.example === "") && (
+                <div className={styles.texts}>
+                  {proposal.good_practice === "" && (
+                    <div className="field">
+                      <label className="label" htmlFor={`practice-${proposal.id}`}>
+                        Good practice: what a clinician does instead
+                      </label>
+                      <span className="hint" id={`practice-hint-${proposal.id}`}>
+                        The proposal has no description of good practice, and a category needs one.
+                        Write it here, or reject the proposal with a note that asks the proposer for
+                        it.
+                      </span>
+                      <textarea
+                        id={`practice-${proposal.id}`}
+                        className="textarea"
+                        rows={2}
+                        aria-describedby={`practice-hint-${proposal.id}`}
+                        value={practices[proposal.id] ?? ""}
+                        onChange={(event) =>
+                          setPractices({ ...practices, [proposal.id]: event.target.value })
+                        }
+                      />
+                    </div>
+                  )}
+                  {proposal.example === "" && (
+                    <div className="field">
+                      <label className="label" htmlFor={`example-${proposal.id}`}>
+                        Example
+                      </label>
+                      <span className="hint" id={`example-hint-${proposal.id}`}>
+                        The proposal has no example, and a category needs one. Write a synthetic
+                        example. Do not paste real patient text.
+                      </span>
+                      <textarea
+                        id={`example-${proposal.id}`}
+                        className="textarea"
+                        rows={2}
+                        aria-describedby={`example-hint-${proposal.id}`}
+                        value={examples[proposal.id] ?? ""}
+                        onChange={(event) =>
+                          setExamples({ ...examples, [proposal.id]: event.target.value })
+                        }
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
               <div className={styles.decision}>
                 <div className="field">
                   <label className="label" htmlFor={`name-${proposal.id}`}>
@@ -166,6 +223,11 @@ export function ProposalQueue({
                   />
                 </div>
               </div>
+              {error?.at === proposal.id && (
+                <p className={`notice notice-error ${styles.refusal}`} role="alert">
+                  <span className="notice-title">{error.title}</span> {error.message}
+                </p>
+              )}
               <p className="row">
                 <button
                   type="button"
@@ -204,6 +266,11 @@ export function ProposalQueue({
               {added.join("; ")}. Labelers keep using version {versions.live?.version} until you
               publish the draft.
             </p>
+            {error?.at === "draft" && (
+              <p className="notice notice-error" role="alert">
+                <span className="notice-title">{error.title}</span> {error.message}
+              </p>
+            )}
             {confirming === null && (
               <>
                 <p>

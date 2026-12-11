@@ -27,10 +27,23 @@
   line-height: var(--leading-secondary);
 }
 
+/* The texts that a category needs and that the proposal came without. */
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
 .decision {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+/* The reason why a decision was not stored, above the buttons of its proposal. */
+.refusal {
   margin-top: var(--space-2);
 }
 
