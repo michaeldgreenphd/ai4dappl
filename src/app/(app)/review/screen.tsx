@@ -4,15 +4,19 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
+import { ReviewPermission } from "@/components/ReviewPermission";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 
 import styles from "./page.module.css";
 
 export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
-  const { data } = await api.GET("/api/v1/review/queue", {
+  const { data, response } = await api.GET("/api/v1/review/queue", {
     params: { query: { limit: 100 } },
   });
+  if (response?.status === 403) {
+    return <ReviewPermission />;
+  }
   const header = (
     <PageHeader
       title="Which conversations are waiting for your review?"

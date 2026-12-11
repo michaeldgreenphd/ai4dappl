@@ -8,8 +8,12 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ApiClient, Schemas } from "@/api/client";
+import { labelingScreen } from "@/app/(app)/conversations/[id]/screen";
 import { conversationsScreen, PAGE_SIZE } from "@/app/(app)/conversations/screen";
+import { reviewScreen } from "@/app/(app)/review/[id]/screen";
 import { reviewQueueScreen } from "@/app/(app)/review/screen";
+import { proposeScreen } from "@/app/(app)/taxonomy/propose/screen";
+import { taxonomyScreen } from "@/app/(app)/taxonomy/screen";
 import { KeyboardFocusInView } from "@/components/KeyboardFocusInView";
 import { BackLink, RememberList } from "@/components/ListMemory";
 import { ProposalQueue } from "@/components/ProposalQueue";
@@ -220,6 +224,31 @@ const context = (query: Record<string, string>) => ({
 function client(answer: unknown): ApiClient {
   return { GET: vi.fn().mockResolvedValue(answer) } as unknown as ApiClient;
 }
+
+describe("permission to label and review", () => {
+  it("distinguishes a refusal from a missing record and gives a way back to chat", async () => {
+    const denied = client({ response: new Response(null, { status: 403 }) });
+    const record = { ...context({}), params: { id: "4" } };
+    for (const read of [
+      conversationsScreen, labelingScreen, reviewQueueScreen, reviewScreen, taxonomyScreen, proposeScreen,
+    ]) {
+      const { unmount } = render(await read(denied, record));
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Who can use this page?");
+      expect(screen.getByText(/Only clinicians and admins/)).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Go to chat" })).toHaveAttribute("href", "/chat");
+      expect(screen.queryByRole("textbox")).toBeNull();
+      unmount();
+    }
+  });
+
+  it("still reports an absent record to a labeler", async () => {
+    const absent = client({ response: new Response(null, { status: 404 }) });
+    const record = { ...context({}), params: { id: "40" } };
+    for (const read of [labelingScreen, reviewScreen]) {
+      await expect(read(absent, record)).rejects.toThrow("not found");
+    }
+  });
+});
 
 describe("conversation list", () => {
   it("states the count, the order and the active filters in the caption of the table", async () => {

@@ -37,6 +37,7 @@ from app.db import Base, utcnow
 from app.main import create_app
 from app.models import Conversation
 from app.review.demo import DEMO_NOTE, _grades, _second_reader
+from app.safety.identity import MASK, _PATTERN
 from app.safety.red_flags import load_rules
 from app.seed import seed_models, seed_system_prompts
 from app.taxonomy.loader import load_taxonomy_dir
@@ -232,6 +233,14 @@ def ts_module(name: str, type_name: str, value: Any) -> str:
     )
 
 
+def capture_identity_rules() -> None:
+    # Keep the generic list of names separate from model assignments. This
+    # file names no conversation, active model or reviewer.
+    rules = {"pattern": _PATTERN.pattern, "replacement": MASK}
+    path = OUT_PUBLIC.with_name("identityRules.json")
+    path.write_text(json.dumps(rules, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         settings = Settings(
@@ -244,6 +253,7 @@ def main() -> None:
             export_api_token=None,
         )
         capture(settings)
+        capture_identity_rules()
 
 
 def capture(settings: Settings) -> None:

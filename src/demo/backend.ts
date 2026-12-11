@@ -24,6 +24,7 @@ import type { paths } from "@/api/schema";
 
 import { replyChunks, scriptedReply } from "./chat";
 import { FIXTURES } from "./fixtures";
+import { blindConversation, blindText } from "./identity";
 import { STORAGE_KEY } from "./keys";
 import { alone, tryHold } from "./locks";
 import { checkRedFlags } from "./safety";
@@ -241,7 +242,7 @@ function summary(
   const { conversation } = item;
   return {
     id: conversation.id,
-    title: conversation.title,
+    title: blindText(conversation.title),
     source: conversation.source,
     created_at: conversation.created_at,
     turn_count: conversation.turns.length,
@@ -262,7 +263,7 @@ function queueItem(
   const mine = reviews.find((review) => review.reviewer_id === userId);
   return {
     id: item.conversation.id,
-    title: item.conversation.title,
+    title: blindText(item.conversation.title),
     turn_count: item.conversation.turns.length,
     has_red_flag: hasHit(state, item.conversation.id),
     has_other_review: reviews.some((review) => review.reviewer_id !== userId),
@@ -454,7 +455,7 @@ const ROUTES: Routes = {
   },
 
   "GET /api/v1/taxonomy": ({ state }) => {
-    currentUser(state);
+    labeler(state);
     return state.live;
   },
   "GET /api/v1/proposals": ({ state }) => {
@@ -532,7 +533,7 @@ const ROUTES: Routes = {
     const user = labeler(state);
     const item = readyConversation(state, params[0]);
     return {
-      conversation: item.conversation,
+      conversation: blindConversation(item.conversation),
       labels: myLabels(state, item.conversation.id, user.id).map(labelOut),
     };
   },
@@ -653,7 +654,7 @@ const ROUTES: Routes = {
     const { conversation } = readyConversation(state, params[0]);
     const mine = reviewsOf(state, conversation.id).find((review) => review.reviewer_id === user.id);
     return {
-      conversation,
+      conversation: blindConversation(conversation),
       review: mine === undefined ? null : reviewOut(mine),
       labels: myLabels(state, conversation.id, user.id).map(labelOut),
       open_for_review: openFor(state, conversation.id, user.id),

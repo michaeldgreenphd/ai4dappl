@@ -137,4 +137,6 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
 
-F74 verification. At 32fb2f0 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+### Blind reading and access by role
+
+F75 covers audit rows 01 and 11. Tests cover masking new uploads and ended chats, retaining the original text, the saved queue, six screens that handle refusals, and missing records. The Playwright walk now opens a masked upload in both views and checks direct visits as a Tester. No API or taxonomy definition changed.

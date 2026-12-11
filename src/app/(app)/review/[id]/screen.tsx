@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { BackLink } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
+import { ReviewPermission } from "@/components/ReviewPermission";
 import { ReviewView } from "@/components/ReviewView";
 import { plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
@@ -21,6 +22,9 @@ export async function reviewScreen(api: ApiClient, context: ScreenContext): Prom
     api.GET("/api/v1/taxonomy"),
     api.GET("/api/v1/review/queue", { params: { query: { limit: 2 } } }),
   ]);
+  if (detail.response?.status === 403 || taxonomy.response?.status === 403) {
+    return <ReviewPermission />;
+  }
   if (detail.data === undefined || taxonomy.data === undefined) {
     context.notFound();
   }
