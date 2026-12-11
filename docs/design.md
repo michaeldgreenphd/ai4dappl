@@ -66,6 +66,7 @@ The radio buttons and checkboxes are drawn by the stylesheet and not by the brow
 | `RememberList`, `BackLink` | the link back from a record returns to the list with its filters |
 | `ShellMenu` | the navigation behind a "Menu" button at 48rem and below |
 | `KeyboardFocusInView` | brings a text field into view when the Tab key reaches it |
+| `Wordmark` | the product name in the sidebar and as the heading of the login page: the name in the strong weight, its last word in the regular weight and the secondary text color; type only, no logo |
 | `useUnsavedWarning` | asks before a person leaves a review with changes that are not saved |
 
 Tables: the column headings stay in view while a table that fits the screen scrolls with the page. Inside a scroll area, at narrow widths, they do not (`docs/design-pass.md`, check 11). The standard row is 48px with 16px text. The compact variant (40px, 14px) is used once, for the count of labels by model and category on the results page. It has not been tested with users (rule 16 asks for that test). Conversation text, rubric text and dosing text never use it.
