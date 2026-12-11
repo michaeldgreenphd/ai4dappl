@@ -20,6 +20,7 @@ A ratio is rounded down. Token names come from `src/styles/tokens.css`.
 | text-secondary (#53605a) | accent-tint (#e6f2ef) | 14px | 5.74 to 1 | 4.5 to 1 | Pass | 07-labeling-error |
 | text-secondary (#53605a) | error-tint (#fcedec) | 16px | 5.79 to 1 | 4.5 to 1 | Pass | 25-chat, 31-chat-writing, 32-chat-stopped |
 | accent (#006b5e) | subtle (#f3f4f2) | 16px | 5.83 to 1 | 4.5 to 1 | Pass | 04-upload-blocked, 06-labeling, 07-labeling-error and 11 more |
+| text-secondary (#53605a) | success-tint (#eaf4ec) | 14px | 5.84 to 1 | 4.5 to 1 | Pass | 33-export-created |
 | text-secondary (#53605a) | subtle (#f3f4f2) | 14px, 16px strong | 5.96 to 1 | 4.5 to 1 | Pass | 03-upload, 06-labeling, 07-labeling-error and 12 more |
 | accent (#006b5e) | paper (#fafaf8) | 14px, 16px | 6.15 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
 | text-secondary (#53605a) | paper (#fafaf8) | 14px, 14px strong, 16px, 28px | 6.30 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
@@ -31,7 +32,7 @@ A ratio is rounded down. Token names come from `src/styles/tokens.css`.
 | error (#a32622) | paper (#fafaf8) | 16px strong | 7.03 to 1 | 4.5 to 1 | Pass | 21-review-missing, 22-review-focus |
 | text (#202624) | accent-tint (#e6f2ef) | 16px, 16px strong | 13.42 to 1 | 4.5 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 33 more |
 | text (#202624) | error-tint (#fcedec) | 16px | 13.53 to 1 | 4.5 to 1 | Pass | 04-upload-blocked, 07-labeling-error, 21-review-missing and 5 more |
-| text (#202624) | success-tint (#eaf4ec) | 16px | 13.67 to 1 | 4.5 to 1 | Pass | 30-review-completed, 33-export-created |
+| text (#202624) | success-tint (#eaf4ec) | 14px strong, 16px | 13.67 to 1 | 4.5 to 1 | Pass | 30-review-completed, 33-export-created |
 | text (#202624) | subtle (#f3f4f2) | 16px, 16px strong | 13.95 to 1 | 4.5 to 1 | Pass | 04-upload-blocked, 06-labeling, 07-labeling-error and 18 more |
 | text (#202624) | warning-tint (#fff4d6) | 16px, 16px strong | 14.04 to 1 | 4.5 to 1 | Pass | 04-upload-blocked |
 | text (#202624) | paper (#fafaf8) | 14px, 14px strong, 16px, 16px strong, 18px strong, 22px strong, 28px strong | 14.73 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
@@ -51,7 +52,6 @@ to it. The better of the two figures is the one that counts.
 | a | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 38-conversations-first-page, 39-conversations-last-page |
 | button | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 35 more |
 | button | control (#7a847e) | subtle (#f3f4f2) | paper (#fafaf8) | 3.70 to 1 | 1.05 to 1 | Pass | 03-upload, 13-admin-safety, 23-chat-consent and 4 more |
-| chart mark or icon | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 14-admin-results, 35-results-categories |
 | checkbox | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 04-upload-blocked, 09-taxonomy-propose, 12-admin-models and 3 more |
 | checkbox | control (#7a847e) | subtle (#f3f4f2) | paper (#fafaf8) | 3.70 to 1 | 1.05 to 1 | Pass | 23-chat-consent |
 | input | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 6 more |
@@ -71,8 +71,6 @@ to it. The better of the two figures is the one that counts.
 | radio, chosen | accent (#006b5e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 6.15 to 1 | 1.04 to 1 | Pass | 01-login, 01-login-focus, 03-upload and 7 more |
 | mark inside a chosen radio button or checkbox | none | accent (#006b5e) | surface or on-accent (#ffffff) |  | 6.43 to 1 | Pass | 01-login, 01-login-focus, 03-upload and 7 more |
 | mark inside a chosen radio button or checkbox | surface or on-accent (#ffffff) | none | accent (#006b5e) | 6.43 to 1 |  | Pass | 04-upload-blocked, 15-admin-export, 33-export-created |
-| chart mark or icon | none | error (#a32622) | paper (#fafaf8) |  | 7.03 to 1 | Pass | 14-admin-results, 35-results-categories |
-| chart mark or icon | warning (#7a4b00) | warning-tint (#fff4d6) | paper (#fafaf8) | 7.09 to 1 | 1.04 to 1 | Pass | 14-admin-results, 35-results-categories |
 
 ## Focus ring
 
