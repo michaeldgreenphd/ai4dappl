@@ -1,3 +1,5 @@
+import assert from "node:assert/strict";
+
 /*
  * One walk through every screen of the static demo, in the states that the
  * design checks need: default, focused, error, empty, no results, changes
@@ -215,16 +217,24 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
   await step("chat", async () => {
     await signOut();
     await signIn("visitor", "Tester", "/chat/");
+    const research = page.getByRole("checkbox", { name: /used for research/i });
+    const training = page.getByRole("checkbox", { name: /train or improve/i });
+    const start = page.getByRole("button", { name: "Agree and start" });
+    const save = page.getByRole("button", { name: "Save my choices" });
+    const checkContext = async () => {
+      await page.getByText("This demo uses scripted replies.").waitFor();
+      await page.getByText(/Your messages and choices stay in this browser/).waitFor();
+      const care = page.getByRole("link", { name: "Call 911 for a U.S. emergency" });
+      assert.equal(await care.getAttribute("href"), "tel:911");
+    };
+    await checkContext();
     await visit("23-chat-consent");
-    await page
-      .getByLabel(/research/i)
-      .first()
-      .check();
-    await page
-      .getByRole("button", { name: /agree|continue|save/i })
-      .first()
-      .click();
+    assert.equal(await start.isDisabled(), true);
+    await research.check();
+    assert.equal(await training.isChecked(), false);
+    await start.click();
     await page.getByRole("textbox").first().waitFor();
+    await checkContext();
     await visit("24-chat-empty");
     await page
       .getByRole("textbox")
@@ -251,6 +261,38 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByRole("button", { name: "Stop the answer" }).click();
     await page.getByText(/You stopped the answer/).waitFor();
     await visit("32-chat-stopped");
+
+    await page.getByRole("link", { name: "Change your consent choices" }).click();
+    await save.waitFor();
+    await checkContext();
+    assert.equal(await research.isChecked(), true);
+    assert.equal(await training.isChecked(), false);
+    await visit("36-chat-consent-change");
+    await training.check();
+    await save.click();
+    await page.getByText("Your choices were saved.").waitFor();
+    await visit("45-chat-training");
+
+    await page.reload();
+    await save.waitFor();
+    assert.equal(await training.isChecked(), true);
+    await research.uncheck();
+    assert.equal(await training.isChecked(), false);
+    assert.equal(await training.isDisabled(), true);
+    await save.click();
+    await page.getByText("Your choices were saved.").waitFor();
+    await visit("46-chat-withdrawn");
+
+    await page.getByRole("link", { name: "Back to the chat" }).click();
+    await start.waitFor();
+    assert.equal(await start.isDisabled(), true);
+    assert.equal(await page.getByRole("textbox", { name: "Your message" }).count(), 0);
+    await visit("47-chat-consent-required");
+
+    // Leave the visitor with the initial choice of research use only.
+    await research.check();
+    await start.click();
+    await page.getByRole("textbox", { name: "Your message" }).waitFor();
   });
 
   return failures;
