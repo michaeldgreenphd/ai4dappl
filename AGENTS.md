@@ -100,6 +100,8 @@ Every chat screen states in one line that this is a research tool and not a clin
 - The demo build uses only the route files that end in `.demo.tsx`. A new page needs three files: `screen.tsx` (the body), `page.tsx` (calls `serverScreen`) and `page.demo.tsx` (renders `DemoScreen`). Add the screen to `src/demo/screens.ts`.
 - The mock backend is the one place in this repo that repeats backend rules. It is an exception to hard rule 7 and it exists in the demo build only. Do not copy a rule from it into a page.
 - The route table of the mock backend takes its types from `src/api/schema.d.ts`. After a contract change, regenerate the client, run `npm run demo:fixtures` and fix the type errors.
+- The mock backend answers one request at a time (`src/demo/locks.ts`), because each request reads the whole stored state and writes it back. A route handler must not wait for another request of the mock backend. The reply of a chat message is sent after its request has ended.
+- A message of the backend that the mock backend repeats comes from the fixtures. Add the request that produces it to `scripts/capture_demo_fixtures.py`. Do not type the message into `src/demo/`.
 - Do not edit `src/demo/fixtures.ts` or `src/demo/fixturesAdmin.ts` by hand. The capture script writes them from the backend's synthetic seed file. Hard rule 1 covers them.
 - Keep the mock backend out of the full application. Shared code loads it only through `demoFetch` in `src/api/client.ts`. `npm run build` checks the result (`scripts/check-full-build.mjs`) and refuses `DEMO_MODE=true`.
 - The demo gets no backend address, no key and no secret. `scripts/check-demo-bundle.mjs` stops the demo build when it finds one. Do not remove it from `build-demo.mjs`.

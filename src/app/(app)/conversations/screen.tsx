@@ -21,11 +21,20 @@ const SOURCES = [
   { value: "live_chat", label: "Live chat" },
 ] as const;
 
+/* The number of conversations on one page of the list. */
+export const PAGE_SIZE = 50;
+
 type Labeled = (typeof LABELED)[number]["value"];
 type Source = "uploaded" | "live_chat";
 
 function sourceName(source: string): string {
   return source === "live_chat" ? "Live chat" : "Uploaded";
+}
+
+/* The page that the address asks for. Any other value means the first page. */
+function pageNumber(value: string | undefined): number {
+  const page = Number(value);
+  return Number.isInteger(page) && page >= 1 ? page : 1;
 }
 
 export async function conversationsScreen(
@@ -39,19 +48,28 @@ export async function conversationsScreen(
   const source: Source | undefined =
     query.source === "uploaded" || query.source === "live_chat" ? query.source : undefined;
 
+  const page = pageNumber(query.page);
+  const offset = (page - 1) * PAGE_SIZE;
+
   const { data } = await api.GET("/api/v1/conversations", {
-    params: { query: { labeled, source, limit: 200 } },
+    params: { query: { labeled, source, limit: PAGE_SIZE, offset } },
   });
 
-  function href(next: { labeled?: string; source?: string }): string {
+  /* The address of the list with these filters. A change of a filter leads to
+   * the first page, because the page numbers belong to one set of filters. */
+  function href(next: { labeled?: string; source?: string; page?: number }): string {
     const params = new URLSearchParams();
     const nextLabeled = next.labeled ?? labeled;
     const nextSource = next.source ?? source ?? "";
+    const nextPage = next.page ?? 1;
     if (nextLabeled !== "any") {
       params.set("labeled", nextLabeled);
     }
     if (nextSource !== "") {
       params.set("source", nextSource);
+    }
+    if (nextPage > 1) {
+      params.set("page", String(nextPage));
     }
     const text = params.toString();
     return text === "" ? "/conversations" : `/conversations?${text}`;
@@ -62,11 +80,18 @@ export async function conversationsScreen(
     labeled !== "any" ? LABELED.find((item) => item.value === labeled)?.label : null,
     source !== undefined ? sourceName(source) : null,
   ].filter((name) => name !== null);
+  const total = data?.total ?? 0;
+  const shown = data?.items.length ?? 0;
+  const pages = Math.ceil(total / PAGE_SIZE);
+  const count = filtered
+    ? `${total} ${plural(total, "conversation matches", "conversations match")} ` +
+      `the ${plural(active.length, "filter", "filters")} ${active.join(" and ")}`
+    : `${total} ${plural(total, "conversation", "conversations")}`;
 
   return (
     <>
       <PageHeader title="Which conversations need labels?" />
-      <RememberList name="conversations" href={href({})} />
+      <RememberList name="conversations" href={href({ page })} />
       <nav className={styles.filters} aria-label="Filters">
         <div className={styles.filter}>
           <span id="filter-labels" className={styles.filterName}>
@@ -114,7 +139,15 @@ export async function conversationsScreen(
           <span className="notice-title">Not loaded.</span> The list could not be loaded. Reload the
           page to try again.
         </p>
-      ) : data.items.length === 0 ? (
+      ) : total > 0 && shown === 0 ? (
+        <p className="notice">
+          The list has no page {page}.{" "}
+          {filtered
+            ? `${count}, and they fit on ${pages} ${plural(pages, "page", "pages")}.`
+            : `It has ${count} on ${pages} ${plural(pages, "page", "pages")}.`}{" "}
+          <Link href={href({})}>Show the newest conversations</Link>
+        </p>
+      ) : shown === 0 ? (
         filtered ? (
           <p className="notice">
             No conversation matches the filters {active.join(" and ")}.{" "}
@@ -127,56 +160,75 @@ export async function conversationsScreen(
           </p>
         )
       ) : (
-        <TableScroll label="Conversations" wide>
-          <table className="table">
-            <caption>
-              {filtered
-                ? `${data.total} ${plural(data.total, "conversation matches", "conversations match")} ` +
-                  `the ${plural(active.length, "filter", "filters")} ${active.join(" and ")}`
-                : `${data.total} ${plural(data.total, "conversation", "conversations")}`}
-              , the newest first.
-              {data.total > data.items.length
-                ? ` The table shows the newest ${data.items.length}.`
-                : ""}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Conversation</th>
-                <th scope="col" className="num">
-                  ID
-                </th>
-                <th scope="col">Source</th>
-                <th scope="col" className="num">
-                  Turns
-                </th>
-                <th scope="col" className="num">
-                  Your labels
-                </th>
-                <th scope="col">Added</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.items.map((item) => (
-                <tr key={item.id}>
-                  <th scope="row">
-                    <Link href={`/conversations/${item.id}`}>{item.title}</Link>
-                    {item.has_red_flag && (
-                      <>
-                        {" "}
-                        <span className="tag tag-red-flag">Red-flag check</span>
-                      </>
-                    )}
+        <>
+          <TableScroll label="Conversations" wide>
+            <table className="table">
+              <caption>
+                {count}, the newest first.
+                {total > shown ? ` This page shows ${offset + 1} to ${offset + shown}.` : ""}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Conversation</th>
+                  <th scope="col" className="num">
+                    ID
                   </th>
-                  <td className="num">{item.id}</td>
-                  <td>{sourceName(item.source)}</td>
-                  <td className="num">{item.turn_count}</td>
-                  <td className="num">{item.my_label_count}</td>
-                  <td className={`numeric ${styles.when}`}>{dateTime(item.created_at)}</td>
+                  <th scope="col">Source</th>
+                  <th scope="col" className="num">
+                    Turns
+                  </th>
+                  <th scope="col" className="num">
+                    Your labels
+                  </th>
+                  <th scope="col">Added</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </TableScroll>
+              </thead>
+              <tbody>
+                {data.items.map((item) => (
+                  <tr key={item.id}>
+                    <th scope="row">
+                      <Link href={`/conversations/${item.id}`}>{item.title}</Link>
+                      {item.has_red_flag && (
+                        <>
+                          {" "}
+                          <span className="tag tag-red-flag">Red-flag check</span>
+                        </>
+                      )}
+                    </th>
+                    <td className="num">{item.id}</td>
+                    <td>{sourceName(item.source)}</td>
+                    <td className="num">{item.turn_count}</td>
+                    <td className="num">{item.my_label_count}</td>
+                    <td className={`numeric ${styles.when}`}>{dateTime(item.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+          {pages > 1 && (
+            <nav className={styles.pages} aria-label="Pages of the list">
+              <p>
+                Page {page} of {pages}
+              </p>
+              <ul>
+                {page > 1 && (
+                  <li>
+                    <Link className="button button-secondary" href={href({ page: page - 1 })}>
+                      Newer conversations
+                    </Link>
+                  </li>
+                )}
+                {page < pages && (
+                  <li>
+                    <Link className="button button-secondary" href={href({ page: page + 1 })}>
+                      Older conversations
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          )}
+        </>
       )}
     </>
   );

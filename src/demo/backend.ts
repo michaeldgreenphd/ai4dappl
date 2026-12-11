@@ -8,8 +8,9 @@
  *
  * This is the one place in the frontend that repeats rules of the backend
  * (who may read what, the direction rule of a two-sided category, consent
- * before chat, two reviews per conversation). It exists only so that the demo
- * can be clicked through. The backend stays the source of every rule: the
+ * before chat, one chat message at a time, two reviews per conversation, the
+ * two texts that a category needs, the fixed call settings of a model that
+ * conversations use). It exists only so that the demo can be clicked through. The backend stays the source of every rule: the
  * messages and the red-flag rules are copied from its answers, and
  * tests/demo.test.ts compares this file with them. The full application never
  * loads this file.
@@ -23,6 +24,8 @@ import type { paths } from "@/api/schema";
 
 import { replyChunks, scriptedReply } from "./chat";
 import { FIXTURES } from "./fixtures";
+import { STORAGE_KEY } from "./keys";
+import { alone, tryHold } from "./locks";
 import { checkRedFlags } from "./safety";
 import { MAX_CONVERSATION_ID } from "./slots";
 import { loadState, saveState, shiftDates } from "./state";
@@ -82,6 +85,11 @@ type Category = Schemas["CategoryOut"];
 
 const MESSAGES = FIXTURES.messages;
 const SETTINGS = FIXTURES.settings;
+
+/* Held while one request reads the stored state, changes it and writes it. */
+const STATE_LOCK = `${STORAGE_KEY}:state`;
+/* Held from a chat message until its answer is stored or stopped. */
+const answerLock = (conversationId: number): string => `${STORAGE_KEY}:answer:${conversationId}`;
 const MINUTE_MS = 60 * 1000;
 const WEEK_MS = 7 * 24 * 60 * MINUTE_MS;
 
@@ -366,6 +374,22 @@ function unusableReason(
   // The demo has no server and no keys, so a model of a real provider can
   // never be called here.
   return keyMissing.replace("{name}", model.api_key_env);
+}
+
+/* The same value, for a call setting of a model. An empty value counts as
+ * none, and the order of the keys of the settings does not matter. */
+function sameSetting(a: unknown, b: unknown): boolean {
+  const plain = (value: unknown): unknown => {
+    if (value === null || value === undefined || value === "") {
+      return null;
+    }
+    if (typeof value !== "object" || Array.isArray(value)) {
+      return value;
+    }
+    const entries = Object.entries(value).sort(([x], [y]) => x.localeCompare(y));
+    return entries.length === 0 ? null : entries.map(([key, item]) => [key, plain(item)]);
+  };
+  return JSON.stringify(plain(a)) === JSON.stringify(plain(b));
 }
 
 function withShares(models: Schemas["ModelConfigOut"][]): Schemas["ModelConfigOut"][] {
@@ -859,6 +883,27 @@ const ROUTES: Routes = {
     if (label !== undefined && data.models.some((item) => item.label === label && item !== model)) {
       refuse(409, `Another model is already named '${label}'.`);
     }
+    // A conversation keeps its model, so the call settings of a model that
+    // conversations use do not change. A null is ignored, except for the
+    // address, where it means "none".
+    const changed = (["model_name", "base_url", "params"] as const).some(
+      (key) =>
+        body[key] !== undefined &&
+        !(body[key] === null && key !== "base_url") &&
+        !sameSetting(body[key], model[key]),
+    );
+    if (changed && model.conversation_count > 0) {
+      const count = model.conversation_count;
+      refuse(
+        409,
+        ADMIN_FIXTURES.messages.modelInUse.replace(
+          "{conversations}",
+          count === 1
+            ? "1 conversation uses"
+            : `${count.toLocaleString("en-US")} conversations use`,
+        ),
+      );
+    }
     const next = {
       ...model,
       ...(label !== undefined ? { label } : {}),
@@ -969,7 +1014,18 @@ const ROUTES: Routes = {
   "POST /api/v1/admin/proposals/{proposal_id}/accept": async ({ state, body, params }) => {
     admin(state);
     const data = await adminState(state);
+    const { ADMIN_FIXTURES } = await import("./fixturesAdmin");
     const proposal = findProposal(state, params[0]);
+    // A proposal may leave these two texts out. A category may not.
+    const goodPractice = (body.good_practice ?? proposal.good_practice).trim();
+    const example = (body.example ?? proposal.example).trim();
+    if (goodPractice === "" || example === "") {
+      const texts = ADMIN_FIXTURES.messages.proposalTextsMissing;
+      refuse(
+        409,
+        goodPractice !== "" ? texts.example : example !== "" ? texts.goodPractice : texts.both,
+      );
+    }
     if (state.draft === null) {
       let version = nextVersion(state.live.version);
       while (data.versions.some((item) => item.version === version)) {
@@ -1019,8 +1075,8 @@ const ROUTES: Routes = {
       code,
       name,
       definition: (body.definition || proposal.definition).trim(),
-      good_practice: (body.good_practice ?? proposal.good_practice).trim(),
-      example: (body.example ?? proposal.example).trim(),
+      good_practice: goodPractice,
+      example,
       boundaries: "",
       severity_scale: { ...FIXTURES.defaultSeverityScale },
       has_direction: proposal.has_direction,
@@ -1194,12 +1250,12 @@ const CHUNK_DELAY_MS = 40;
  * stream starts, as in the backend. The red-flag check runs on the message
  * first, and its guidance is sent ahead of the scripted reply.
  */
-function chatMessage(
+async function chatMessage(
   state: DemoState,
   id: string | undefined,
   body: unknown,
   signal?: AbortSignal,
-): Response {
+): Promise<Response> {
   const user = currentUser(state);
   const item = ownChat(state, user, id);
   requireChatConsent(state, user);
@@ -1221,7 +1277,33 @@ function chatMessage(
   if (conversation.turns.length >= SETTINGS.maxChatTurns) {
     refuse(409, "This conversation has reached its length limit. Start a new one.");
   }
+  // A conversation takes one message at a time, as in the backend. The lock
+  // is held until the answer to this message is stored or stopped.
+  const endWait = await tryHold(answerLock(conversation.id));
+  if (endWait === null) {
+    refuse(429, MESSAGES.answerPending);
+  }
 
+  try {
+    return startAnswer(state, item, text, signal, endWait);
+  } catch (error) {
+    endWait();
+    throw error;
+  }
+}
+
+/*
+ * Stores the user turn and returns the stream of the scripted reply. The
+ * stream calls `endWait` when the reply is stored or stopped.
+ */
+function startAnswer(
+  state: DemoState,
+  item: StoredConversation,
+  text: string,
+  signal: AbortSignal | undefined,
+  endWait: () => void,
+): Response {
+  const { conversation } = item;
   const index = conversation.turns.length;
   const guidance = recordRedFlags(state, conversation.id, index, text);
   const userTurn: Schemas["TurnPublic"] = {
@@ -1243,36 +1325,39 @@ function chatMessage(
   const encoder = new TextEncoder();
   const send = (controller: ReadableStreamDefaultController<Uint8Array>, event: unknown) =>
     controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
-  const stream = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      send(controller, { type: "user_turn", turn: userTurn });
-      if (guidance.length > 0) {
-        send(controller, { type: "red_flag", items: guidance });
+  /* Sends the scripted reply piece by piece, then stores it. */
+  const answerTo = async (controller: ReadableStreamDefaultController<Uint8Array>) => {
+    send(controller, { type: "user_turn", turn: userTurn });
+    if (guidance.length > 0) {
+      send(controller, { type: "red_flag", items: guidance });
+    }
+    let shown = "";
+    let stopped = false;
+    for (const chunk of replyChunks(reply)) {
+      await wait(CHUNK_DELAY_MS);
+      if (signal?.aborted) {
+        stopped = true;
+        break;
       }
-      let shown = "";
-      let stopped = false;
-      for (const chunk of replyChunks(reply)) {
-        await wait(CHUNK_DELAY_MS);
-        if (signal?.aborted) {
-          stopped = true;
-          break;
-        }
-        shown += chunk;
-        send(controller, { type: "delta", text: chunk });
-      }
-      // The tester stopped the answer before any of it arrived: store nothing,
-      // as the backend does.
-      if (stopped && shown === "") {
-        controller.error(new DOMException("The answer was stopped.", "AbortError"));
-        return;
-      }
-      // Read the state again: another request may have changed it meanwhile.
+      shown += chunk;
+      send(controller, { type: "delta", text: chunk });
+    }
+    // The tester stopped the answer before any of it arrived: store nothing,
+    // as the backend does.
+    if (stopped && shown === "") {
+      endWait();
+      controller.error(new DOMException("The answer was stopped.", "AbortError"));
+      return;
+    }
+    // Other requests may have changed the state while the reply was sent, so
+    // the answer is added to the state as it is stored now.
+    const answer = await alone(STATE_LOCK, async () => {
       const latest = loadState();
       const stored = latest.conversations.find(
         (entry) => entry.conversation.id === conversation.id,
       );
       // A stopped answer keeps the part that had arrived, as in the backend.
-      const answer: Schemas["TurnPublic"] = {
+      const turn: Schemas["TurnPublic"] = {
         id: newId(latest),
         index: index + 1,
         role: "assistant",
@@ -1281,16 +1366,29 @@ function chatMessage(
         created_at: nowIso(),
       };
       if (stored !== undefined) {
-        stored.conversation.turns.push(answer);
-        stored.last_activity_at = answer.created_at;
+        stored.conversation.turns.push(turn);
+        stored.last_activity_at = turn.created_at;
         saveState(latest);
       }
-      if (stopped) {
-        controller.error(new DOMException("The answer was stopped.", "AbortError"));
-        return;
-      }
-      send(controller, { type: "done", turn: answer });
-      controller.close();
+      return turn;
+    });
+    // The wait ends when the answer is stored, before the page learns that
+    // the answer is complete. The page can then send the next message.
+    endWait();
+    if (stopped) {
+      controller.error(new DOMException("The answer was stopped.", "AbortError"));
+      return;
+    }
+    send(controller, { type: "done", turn: answer });
+    controller.close();
+  };
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      // The stream starts, and the request returns, before the reply is sent.
+      // The wait also ends when sending or storing the reply fails.
+      void answerTo(controller)
+        .catch((error: unknown) => controller.error(error))
+        .finally(endWait);
     },
   });
   return new Response(stream, {
@@ -1316,8 +1414,20 @@ async function exportDownload(state: DemoState, id: string | undefined): Promise
   });
 }
 
-/* Answers one request of the typed client, as the backend would. */
-export async function handleDemoRequest(request: Request): Promise<Response> {
+/*
+ * Answers one request of the typed client, as the backend would.
+ *
+ * Requests run one after another. Each request reads the stored state,
+ * changes it and writes all of it back, so a request that overlapped with
+ * another one would write its copy over the change of the other one. The
+ * reply of a chat message is sent after its request has ended, so a long
+ * reply does not hold up other requests.
+ */
+export function handleDemoRequest(request: Request): Promise<Response> {
+  return alone(STATE_LOCK, () => answerRequest(request));
+}
+
+async function answerRequest(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const method = request.method.toUpperCase();
   const path = url.pathname.replace(/\/$/, "");
@@ -1325,7 +1435,7 @@ export async function handleDemoRequest(request: Request): Promise<Response> {
   try {
     const message = /^\/api\/v1\/chat\/conversations\/([^/]+)\/messages$/.exec(path);
     if (method === "POST" && message !== null) {
-      return chatMessage(state, message[1], await readBody(request), request.signal);
+      return await chatMessage(state, message[1], await readBody(request), request.signal);
     }
     const download = /^\/api\/v1\/admin\/exports\/([^/]+)\/download$/.exec(path);
     if (method === "GET" && download !== null) {

@@ -159,7 +159,7 @@ Rules of the research document that the pass does not meet, outside the checklis
 
 - Rule 16: the compact table has not been tested with users. It is used once, for counts.
 - Rule 18: no column can be sorted. The order of each list is fixed and stated.
-- Rule 20: the link back to a list restores its filters, not the scroll position.
+- Rule 20: the link back to a list restores its filters and, since the follow-up below, its page. It does not restore the scroll position.
 - Rule 30: the review form has no autosave and keeps no draft. It warns before a person closes or reloads the page, or follows a link in the app, with changes that are not saved. The Back button of the browser is not covered.
 - Rule 38: after a reload, a stopped answer looks like a complete answer. The contract has no field for it.
 - Rules 19 and 25 do not apply: no screen has batch actions or sparklines.
@@ -185,3 +185,45 @@ The research document lists tests to run apart from the screenshots.
 | Interrupting an answer | In the demo (states 31 and 32) and against the backend with the mock provider: the part of the answer that had arrived is stored, the page says that the tester stopped the answer, and the next message is answered. |
 
 Not tested at all: the tasks of the research document with intended users (upload, locate, grade, resume, correct); a screen reader; a browser other than Chromium; the system setting for forced colors; conversations and answers much longer than the fixtures.
+
+## Follow-up after the pass
+
+A later change touched two screens: the conversation list and the proposal queue (decisions F67 and F69 in `docs/DECISIONS.md`). This section records that change. The sections above describe the state at the end of the pass, apart from the two images that are named below.
+
+What changed on the screens:
+
+- Conversation list: pages of 50. The caption states the range of the page, and two links under the table lead to the newer and to the older page. An address that names a page after the last one gets its own message.
+- Proposal queue: an entry has a field for each text of a category that the proposal came without. A refusal of the backend appears with the proposal that it belongs to, or with the draft version, and no longer above the whole queue.
+
+The walk has four more states, 40 in all. To reach a second page of the list, the walk uploads 40 short synthetic conversations in the demo, which then holds its maximum of 54. `npm run screenshots` wrote 158 images at the four widths, and no page scrolls sideways.
+
+| Screen | State | 1440px | 390px |
+|---|---|---|---|
+| Proposal queue | default, with a proposal that lacks both texts (replaces the image of the pass) | [after](design-pass/after-1440/10-admin-taxonomy.png) | none |
+| Proposal queue | the backend refused an acceptance without the two texts | [after](design-pass/after-1440/37-taxonomy-texts-missing.png) | [after](design-pass/after-390/37-taxonomy-texts-missing.png) |
+| Proposal queue | publishing asks once more (replaces the image of the pass) | [after](design-pass/after-1440/34-taxonomy-confirm.png) | none |
+| Conversations | the first of two pages | [after](design-pass/after-1440/38-conversations-first-page.png) | none |
+| Conversations | the last page | [after](design-pass/after-1440/39-conversations-last-page.png) | [after](design-pass/after-390/39-conversations-last-page.png) |
+| Conversations | a page after the last one | [after](design-pass/after-1440/40-conversations-no-such-page.png) | none |
+
+The checklist for the two screens. The author of the change looked at the six states at 1440, 1024, 390 and 320px.
+
+| Screen | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Conversations | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | P | n/a | n/a | n/a | Y | n/a | Y | Y |
+| Proposal queue | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | P | n/a | n/a | P | P | Y | Y | Y |
+
+No result changed. What the change adds to single checks:
+
+- Check 10, conversations: the caption states the count, the order, the filters and the range of the page, and the line under the table states the page and the number of pages.
+- Check 15, conversations: a page after the last one has its own message with a next step.
+- Check 14, proposal queue: still met in part. Each new field has a visible label, and its hint stands before the field. A refusal appears with the proposal, above its buttons, and not at one of the two fields. The page does not check the texts itself, so it cannot tell which field the refusal is about. The message of the backend names the missing text.
+- Check 11 is unchanged: at 390px and 320px the column headings of the list do not stay in view inside the scroll area of the table.
+
+The three checks on the final state of the change:
+
+- `npm run contrast`: 79 states, 23 pairs of text and background, lowest ratio 5.60 to 1; 29 boundaries of controls and marks, lowest ratio 3.50 to 1.
+- `npm run access`: 119 states at three widths, 2,759 controls measured, 2,797 stops of the Tab key forward and back.
+- `npm run screenshots`: 158 images, no page scrolls sideways.
+
+Limits: as for the pass, one person judged the images, and no clinician, tester or researcher has used the changed screens. Nobody listened to the new messages with a screen reader.

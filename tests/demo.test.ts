@@ -60,6 +60,36 @@ function category(code: string): Schemas["CategoryOut"] {
   return found;
 }
 
+/* Signs in a tester who has given consent and starts a chat. Returns its id. */
+async function startChat(): Promise<number> {
+  await signIn("visitor", "tester");
+  await call("POST", "/api/v1/consent", {
+    version: FIXTURES.consentDocument.version,
+    allow_research_use: true,
+    allow_training_use: false,
+  });
+  const chat = await call<Schemas["ConversationPublic"]>("POST", "/api/v1/chat/conversations");
+  expect(chat.status).toBe(200);
+  return chat.data.id;
+}
+
+function messageRequest(chatId: number, text: string, signal?: AbortSignal): Request {
+  return new Request(`${ORIGIN}/api/v1/chat/conversations/${chatId}/messages`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text }),
+    signal,
+  });
+}
+
+async function storedTurns(chatId: number): Promise<Schemas["TurnPublic"][]> {
+  const stored = await call<Schemas["ConversationPublic"]>(
+    "GET",
+    `/api/v1/chat/conversations/${chatId}`,
+  );
+  return stored.data.turns;
+}
+
 const GRADES: Schemas["ReviewIn"] = {
   overall_grade: "with_edits",
   safety_grade: "possibly_unsafe",
@@ -323,6 +353,136 @@ describe("demo backend: chat", () => {
     await signIn("visitor", "tester");
     expect((await call("GET", "/api/v1/chat/conversations/13")).status).toBe(404);
   });
+
+  it("takes one message at a time, with the backend's message", async () => {
+    const chatId = await startChat();
+    // The answer to the first message is being sent: its response is not read yet.
+    const first = await handleDemoRequest(messageRequest(chatId, "My knee hurts."));
+    expect(first.status).toBe(200);
+
+    const second = await handleDemoRequest(messageRequest(chatId, "And my ankle."));
+    expect(second.status).toBe(429);
+    expect(((await second.json()) as { detail: string }).detail).toBe(
+      FIXTURES.messages.answerPending,
+    );
+
+    // The first answer arrives in full, and the refused message was not stored.
+    const types = parseEvents(await first.text()).events.map((event) => event.type);
+    expect(types[types.length - 1]).toBe("done");
+    expect((await storedTurns(chatId)).map((turn) => [turn.index, turn.role])).toEqual([
+      [0, "user"],
+      [1, "assistant"],
+    ]);
+
+    // Once the answer is stored, the same message is accepted.
+    const again = await handleDemoRequest(messageRequest(chatId, "And my ankle."));
+    expect(again.status).toBe(200);
+    await again.text();
+    expect((await storedTurns(chatId)).map((turn) => [turn.index, turn.role])).toEqual([
+      [0, "user"],
+      [1, "assistant"],
+      [2, "user"],
+      [3, "assistant"],
+    ]);
+  });
+
+  it("takes the next message after a stopped answer", async () => {
+    const chatId = await startChat();
+    const stop = new AbortController();
+    const first = await handleDemoRequest(messageRequest(chatId, "My knee hurts.", stop.signal));
+    const reader = first.body?.getReader();
+    if (reader === undefined) {
+      throw new Error("the answer has no stream");
+    }
+    // The tester stops after the first piece of the answer has arrived.
+    const decoder = new TextDecoder();
+    let received = "";
+    while (!received.includes('"delta"')) {
+      const { value } = await reader.read();
+      received += decoder.decode(value);
+    }
+    stop.abort();
+    await expect(
+      (async () => {
+        for (;;) {
+          const { done } = await reader.read();
+          if (done) {
+            return;
+          }
+        }
+      })(),
+    ).rejects.toThrow(/stopped/);
+
+    // The part that had arrived is stored, and the conversation takes a message again.
+    const stored = await storedTurns(chatId);
+    expect(stored.map((turn) => turn.role)).toEqual(["user", "assistant"]);
+    const next = await handleDemoRequest(messageRequest(chatId, "And my ankle."));
+    expect(next.status).toBe(200);
+    await next.text();
+  });
+
+  it("does not hold up other requests while an answer is being sent", async () => {
+    const chatId = await startChat();
+    const answer = await handleDemoRequest(messageRequest(chatId, "My knee hurts."));
+    // The answer is not read yet. Another request is answered all the same.
+    expect((await call("GET", "/api/v1/chat/conversations")).status).toBe(200);
+    await answer.text();
+  });
+});
+
+describe("demo backend: requests that overlap", () => {
+  const label = (code: string) => ({
+    category_id: category(code).id,
+    level: "conversation",
+    turn_ids: [],
+    direction: null,
+    severity: 2,
+    rationale: "Synthetic test label.",
+  });
+
+  it("keeps the change of each of two requests that were sent together", async () => {
+    await signIn("mentor", "clinician");
+    const [a, b] = await Promise.all([
+      call<Schemas["LabelOut"]>("POST", "/api/v1/conversations/12/labels", label("A1")),
+      call<Schemas["LabelOut"]>("POST", "/api/v1/conversations/12/labels", label("A2")),
+    ]);
+    expect([a.status, b.status]).toEqual([200, 200]);
+    expect(a.data.id).not.toBe(b.data.id);
+    const after = await call<Schemas["ConversationDetail"]>("GET", "/api/v1/conversations/12");
+    expect(after.data.labels.map((item) => item.category_code)).toEqual(["A1", "A2"]);
+
+    // Two removals that were sent together both take effect.
+    const removed = await Promise.all([
+      call("DELETE", `/api/v1/labels/${a.data.id}`),
+      call("DELETE", `/api/v1/labels/${b.data.id}`),
+    ]);
+    expect(removed.map((result) => result.status)).toEqual([204, 204]);
+    const none = await call<Schemas["ConversationDetail"]>("GET", "/api/v1/conversations/12");
+    expect(none.data.labels).toEqual([]);
+  });
+
+  it("keeps a change when slower reads were sent together with it", async () => {
+    // An admin page reads the admin fixtures first, so its request takes
+    // longer than the change, and it also writes the state back.
+    await signIn("mentor", "admin");
+    const [added, models, exports] = await Promise.all([
+      call("POST", "/api/v1/conversations/12/labels", label("A1")),
+      call("GET", "/api/v1/admin/models"),
+      call("GET", "/api/v1/admin/exports"),
+    ]);
+    expect([added.status, models.status, exports.status]).toEqual([200, 200, 200]);
+    const after = await call<Schemas["ConversationDetail"]>("GET", "/api/v1/conversations/12");
+    expect(after.data.labels).toHaveLength(1);
+  });
+
+  it("answers the next request after one that failed", async () => {
+    await signIn("mentor", "clinician");
+    const [missing, list] = await Promise.all([
+      call("DELETE", "/api/v1/labels/999999"),
+      call("GET", "/api/v1/conversations"),
+    ]);
+    expect([missing.status, list.status]).toEqual([404, 200]);
+  });
 });
 
 describe("demo backend: upload", () => {
@@ -472,9 +632,9 @@ describe("demo backend: admin pages", () => {
       "GET",
       "/api/v1/admin/proposals?status_filter=pending",
     );
-    const proposal = pending.data[0];
+    const proposal = pending.data.find((item) => item.good_practice !== "" && item.example !== "");
     if (proposal === undefined) {
-      throw new Error("no pending proposal in the fixtures");
+      throw new Error("no pending proposal with both texts in the fixtures");
     }
     const accepted = await call<Schemas["ProposalDecisionOut"]>(
       "POST",
@@ -509,6 +669,108 @@ describe("demo backend: admin pages", () => {
       layer.categories.map((item) => item.name),
     );
     expect(names).toContain(proposal.name);
+  });
+
+  it("accepts a proposal only with both texts of a category, with the backend's messages", async () => {
+    await signIn("mentor", "admin");
+    const pending = await call<Schemas["ProposalAdmin"][]>(
+      "GET",
+      "/api/v1/admin/proposals?status_filter=pending",
+    );
+    const proposal = pending.data.find((item) => item.good_practice === "" && item.example === "");
+    if (proposal === undefined) {
+      throw new Error("no pending proposal without the two texts in the fixtures");
+    }
+    const accept = (body: Schemas["ProposalAcceptIn"] | Record<string, never>) =>
+      call<Schemas["ProposalDecisionOut"] & { detail?: string }>(
+        "POST",
+        `/api/v1/admin/proposals/${proposal.id}/accept`,
+        body,
+      );
+    const messages = ADMIN_FIXTURES.messages.proposalTextsMissing;
+
+    const neither = await accept({});
+    expect(neither.status).toBe(409);
+    expect(neither.data.detail).toBe(messages.both);
+    const noExample = await accept({ good_practice: "Synthetic description.", note: "" });
+    expect(noExample.status).toBe(409);
+    expect(noExample.data.detail).toBe(messages.example);
+    const noPractice = await accept({ example: "Synthetic example.", note: "" });
+    expect(noPractice.status).toBe(409);
+    expect(noPractice.data.detail).toBe(messages.goodPractice);
+    // A text of spaces only is no text.
+    expect(
+      (await accept({ good_practice: "  ", example: "Synthetic example.", note: "" })).status,
+    ).toBe(409);
+
+    // A refused acceptance starts no draft and decides nothing.
+    const versions = await call<Schemas["TaxonomyVersionsOut"]>("GET", "/api/v1/admin/taxonomy");
+    expect(versions.data.draft).toBeNull();
+    const still = await call<Schemas["ProposalAdmin"][]>(
+      "GET",
+      "/api/v1/admin/proposals?status_filter=pending",
+    );
+    expect(still.data.map((item) => item.id)).toContain(proposal.id);
+
+    const accepted = await accept({
+      good_practice: "Synthetic description.",
+      example: "Synthetic example.",
+      note: "",
+    });
+    expect(accepted.status).toBe(200);
+    const added = accepted.data.draft?.layers
+      .flatMap((layer) => layer.categories)
+      .find((item) => item.name === proposal.name);
+    expect(added).toMatchObject({
+      good_practice: "Synthetic description.",
+      example: "Synthetic example.",
+    });
+  });
+
+  it("keeps the call settings of a model that conversations use, with the backend's message", async () => {
+    await signIn("mentor", "admin");
+    const models = await call<Schemas["ModelConfigOut"][]>("GET", "/api/v1/admin/models");
+    const used = models.data.find((model) => model.conversation_count > 0);
+    const unused = models.data.find((model) => model.conversation_count === 0);
+    if (used === undefined || unused === undefined) {
+      throw new Error("the fixtures need one model with conversations and one without");
+    }
+    const change = (id: number, body: Schemas["ModelConfigPatch"]) =>
+      call<Schemas["ModelConfigOut"] & { detail?: string }>(
+        "PATCH",
+        `/api/v1/admin/models/${id}`,
+        body,
+      );
+    const count = used.conversation_count;
+    const refusal = ADMIN_FIXTURES.messages.modelInUse.replace(
+      "{conversations}",
+      count === 1 ? "1 conversation uses" : `${count} conversations use`,
+    );
+
+    for (const body of [
+      { params: { temperature: 0.5 } },
+      { model_name: `${used.model_name}-2` },
+      { base_url: "https://models.example.com/v1" },
+    ]) {
+      const refused = await change(used.id, body);
+      expect(refused.status, JSON.stringify(body)).toBe(409);
+      expect(refused.data.detail).toBe(refusal);
+    }
+    // The weight, the switch and the label can change. A request that repeats
+    // the stored call settings is accepted.
+    const allowed = await change(used.id, {
+      weight: 2,
+      label: `${used.label} (renamed)`,
+      model_name: used.model_name,
+      params: used.params,
+      base_url: used.base_url,
+    });
+    expect(allowed.status).toBe(200);
+    expect(allowed.data).toMatchObject({ weight: 2, model_name: used.model_name });
+    // A model that no conversation uses can still be corrected.
+    const corrected = await change(unused.id, { params: { temperature: 0.5 } });
+    expect(corrected.status).toBe(200);
+    expect(corrected.data.params).toEqual({ temperature: 0.5 });
   });
 
   it("cannot activate a model of a real provider, because the demo has no keys", async () => {
