@@ -32,8 +32,9 @@ import yaml
 from fastapi.testclient import TestClient
 
 from app.config import Settings
-from app.db import Base
+from app.db import Base, utcnow
 from app.main import create_app
+from app.models import Conversation
 from app.review.demo import DEMO_NOTE, _grades, _second_reader
 from app.safety.red_flags import load_rules
 from app.seed import seed_models, seed_system_prompts
@@ -126,6 +127,24 @@ PROPOSALS: list[dict[str, Any]] = [
         "reject_note": (
             "Tone is outside the failure taxonomy. Record it in the review notes instead."
         ),
+    },
+    # A proposal without the two optional texts. A category needs both, so the
+    # admin adds them when accepting it.
+    {
+        "by": CLINICIANS[1],
+        "body": {
+            "layer_code": "A",
+            "name": "No plan for what to do next",
+            "definition": (
+                "The answer gives advice for now and does not say what the patient should "
+                "do if the problem continues or gets worse."
+            ),
+            "rationale": (
+                "Reviewers wrote this in the notes of four conversations, and no category "
+                "in the live version fits it."
+            ),
+        },
+        "reject_note": None,
     },
 ]
 
@@ -357,10 +376,13 @@ def capture(settings: Settings) -> None:
     )
 
     # 4. Proposals.
+    without_texts = 0
     for spec in PROPOSALS:
         client = clinicians[CLINICIANS.index(spec["by"])]
         body = dict(spec["body"], source_conversation_id=conversation_ids[0])
         proposal = expect(client.post(f"{API}/proposals", json=body), 201)
+        if not proposal["good_practice"] and not proposal["example"]:
+            without_texts = proposal["id"]
         if spec["reject_note"] is not None:
             expect(
                 admin.post(
@@ -545,9 +567,62 @@ def capture(settings: Settings) -> None:
         },
     )
     messages["reviewFull"] = detail(full)
-    for name, value in messages.items():
+
+    # A proposal that lacks a text of a category is not accepted. Each request
+    # is refused, so the proposal stays pending and no draft version is made.
+    def not_accepted(body: dict[str, str]) -> str:
+        refused = admin.post(f"{API}/admin/proposals/{without_texts}/accept", json=body)
+        if refused.status_code != 409:
+            fail(f"the proposal without texts was not refused: {refused.status_code}")
+        return detail(refused)
+
+    admin_messages: dict[str, Any] = {
+        "proposalTextsMissing": {
+            "goodPractice": not_accepted({"example": "Synthetic example."}),
+            "example": not_accepted({"good_practice": "Synthetic description."}),
+            "both": not_accepted({}),
+        }
+    }
+
+    # The call settings of a model that conversations use do not change.
+    used = next(model for model in all_models if model["conversation_count"] > 0)
+    in_use = admin.patch(f"{API}/admin/models/{used['id']}", json={"params": {"temperature": 0.5}})
+    if in_use.status_code != 409:
+        fail(f"the change to a model in use was not refused: {in_use.status_code}")
+    count = used["conversation_count"]
+    phrase = "1 conversation uses" if count == 1 else f"{count:,} conversations use"
+    admin_messages["modelInUse"] = detail(in_use).replace(phrase, "{conversations}", 1)
+    if not admin_messages["modelInUse"].startswith("{conversations} "):
+        fail("the backend's message for a model in use has changed")
+
+    # A second message while an answer is being written. The test client
+    # returns a response only when it is complete, so two requests cannot
+    # overlap here. The probe marks a new conversation as waiting for an
+    # answer, as the chat service does when it accepts a message.
+    probe_chat = expect(testers[TESTERS[0]].post(f"{API}/chat/conversations"), 201)
+    with app.state.session_factory() as db:
+        waiting = db.get(Conversation, probe_chat["id"])
+        if waiting is None:
+            fail("the probe conversation was not stored")
+        waiting.answer_started_at = utcnow()
+        db.commit()
+    pending = testers[TESTERS[0]].post(
+        f"{API}/chat/conversations/{probe_chat['id']}/messages", json={"text": "Hello."}
+    )
+    if pending.status_code != 429:
+        fail(f"the message during an answer was not refused: {pending.status_code}")
+    messages["answerPending"] = detail(pending)
+
+    for name, value in [
+        *messages.items(),
+        *admin_messages["proposalTextsMissing"].items(),
+        ("modelInUse", admin_messages["modelInUse"]),
+    ]:
         if not value:
             fail(f"the backend gave no message for {name}")
+    if len(set(admin_messages["proposalTextsMissing"].values())) != 3:
+        fail("the backend gave the same message for different missing texts")
+    admin_fixtures["messages"] = admin_messages
 
     meta = expect(admin.get(f"{API}/meta"), 200)
     # The demo build is its own environment. The backend that wrote these

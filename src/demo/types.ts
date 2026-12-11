@@ -33,6 +33,15 @@ export type DemoMessages = {
   uploadBlockedCode: string;
   researchUseRequired: string;
   reviewFull: string;
+  answerPending: string;
+};
+
+/* Messages of the backend that only an admin can receive. */
+export type DemoAdminMessages = {
+  /* "{conversations}" stands for "1 conversation uses" or "N conversations use". */
+  modelInUse: string;
+  /* A proposal that lacks one of the two texts of a category, or both. */
+  proposalTextsMissing: { goodPractice: string; example: string; both: string };
 };
 
 export type DemoFixtures = {
@@ -71,6 +80,7 @@ export type DemoAdminFixtures = {
   taxonomyYaml: Schemas["TaxonomyYamlOut"];
   models: Schemas["ModelConfigOut"][];
   modelKeyMissing: string;
+  messages: DemoAdminMessages;
   systemPrompts: Schemas["SystemPromptOut"][];
   results: Schemas["ResultsOut"];
   agreement: Schemas["AgreementOut"];
