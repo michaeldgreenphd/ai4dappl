@@ -58,3 +58,19 @@
 .when {
   white-space: nowrap;
 }
+
+/* Under the table: which page of the list this is, and the links to the page
+   with newer and with older conversations. */
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.pages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

@@ -8,7 +8,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ApiClient, Schemas } from "@/api/client";
-import { conversationsScreen } from "@/app/(app)/conversations/screen";
+import { conversationsScreen, PAGE_SIZE } from "@/app/(app)/conversations/screen";
 import { reviewQueueScreen } from "@/app/(app)/review/screen";
 import { KeyboardFocusInView } from "@/components/KeyboardFocusInView";
 import { BackLink, RememberList } from "@/components/ListMemory";
@@ -235,7 +235,7 @@ describe("conversation list", () => {
     const table = screen.getByRole("table");
     expect(within(table).getByText(/12 conversations match the filters/)).toHaveTextContent(
       "12 conversations match the filters Not labeled by you and Uploaded, the newest first. " +
-        "The table shows the newest 2.",
+        "This page shows 1 to 2.",
     );
     // The chosen value of each filter is marked for assistive technology too.
     const labels = screen.getByRole("list", { name: "Your labels" });
@@ -275,6 +275,101 @@ describe("conversation list", () => {
     render(await conversationsScreen(client({ data: undefined }), context({})));
     expect(screen.getByRole("alert")).toHaveTextContent("Not loaded.");
   });
+
+  it("asks for the page in the address and links to the newer and the older page", async () => {
+    const items = Array.from({ length: PAGE_SIZE }, (_, index) => listItem(100 + index, "Cough"));
+    const api = client({ data: { items, total: 2 * PAGE_SIZE + 4 } });
+    render(await conversationsScreen(api, context({ labeled: "by_me", page: "2" })));
+
+    expect(api.GET).toHaveBeenCalledWith("/api/v1/conversations", {
+      params: {
+        query: { labeled: "by_me", source: undefined, limit: PAGE_SIZE, offset: PAGE_SIZE },
+      },
+    });
+    expect(screen.getByRole("table")).toHaveTextContent(
+      `${2 * PAGE_SIZE + 4} conversations match the filter Labeled by you, the newest first. ` +
+        `This page shows ${PAGE_SIZE + 1} to ${2 * PAGE_SIZE}.`,
+    );
+    const pages = screen.getByRole("navigation", { name: "Pages of the list" });
+    expect(pages).toHaveTextContent("Page 2 of 3");
+    // The first page has no page number in its address. The filter stays.
+    expect(within(pages).getByRole("link", { name: "Newer conversations" })).toHaveAttribute(
+      "href",
+      "/conversations?labeled=by_me",
+    );
+    expect(within(pages).getByRole("link", { name: "Older conversations" })).toHaveAttribute(
+      "href",
+      "/conversations?labeled=by_me&page=3",
+    );
+    // A change of a filter leads to the first page of the new list.
+    expect(screen.getByRole("link", { name: "Live chat" })).toHaveAttribute(
+      "href",
+      "/conversations?labeled=by_me&source=live_chat",
+    );
+    // The link back from a conversation returns to this page of the list.
+    expect(JSON.parse(window.sessionStorage.getItem("afp-list-address") ?? "{}")).toEqual({
+      conversations: "/conversations?labeled=by_me&page=2",
+    });
+  });
+
+  it("offers only the link that leads somewhere on the first and on the last page", async () => {
+    const items = [listItem(7, "Chest tightness")];
+    const answer = { data: { items, total: PAGE_SIZE + 1 } };
+    const { unmount } = render(await conversationsScreen(client(answer), context({})));
+    let pages = screen.getByRole("navigation", { name: "Pages of the list" });
+    expect(pages).toHaveTextContent("Page 1 of 2");
+    expect(within(pages).getByRole("link", { name: "Older conversations" })).toHaveAttribute(
+      "href",
+      "/conversations?page=2",
+    );
+    expect(within(pages).queryByRole("link", { name: "Newer conversations" })).toBeNull();
+    unmount();
+
+    render(await conversationsScreen(client(answer), context({ page: "2" })));
+    pages = screen.getByRole("navigation", { name: "Pages of the list" });
+    expect(screen.getByRole("table")).toHaveTextContent(
+      `This page shows ${PAGE_SIZE + 1} to ${PAGE_SIZE + 1}.`,
+    );
+    expect(within(pages).getByRole("link", { name: "Newer conversations" })).toHaveAttribute(
+      "href",
+      "/conversations",
+    );
+    expect(within(pages).queryByRole("link", { name: "Older conversations" })).toBeNull();
+  });
+
+  it("shows no page links for a list that fits on one page", async () => {
+    const items = [listItem(7, "Chest tightness"), listItem(8, "Ankle sprain")];
+    render(await conversationsScreen(client({ data: { items, total: 2 } }), context({})));
+    expect(screen.getByRole("table")).toHaveTextContent("2 conversations, the newest first.");
+    expect(screen.getByRole("table")).not.toHaveTextContent("This page shows");
+    expect(screen.queryByRole("navigation", { name: "Pages of the list" })).toBeNull();
+  });
+
+  it("says so when the address names a page after the last one", async () => {
+    const api = client({ data: { items: [], total: PAGE_SIZE + 4 } });
+    render(await conversationsScreen(api, context({ source: "uploaded", page: "3" })));
+
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.getByText(/The list has no page 3\./)).toHaveTextContent(
+      `The list has no page 3. ${PAGE_SIZE + 4} conversations match the filter Uploaded, ` +
+        "and they fit on 2 pages. Show the newest conversations",
+    );
+    expect(screen.getByRole("link", { name: "Show the newest conversations" })).toHaveAttribute(
+      "href",
+      "/conversations?source=uploaded",
+    );
+  });
+
+  it.each(["0", "-1", "1.5", "two", ""])(
+    "reads the page value %j in the address as the first page",
+    async (value) => {
+      const api = client({ data: { items: [listItem(7, "Chest tightness")], total: 1 } });
+      render(await conversationsScreen(api, context({ page: value })));
+      expect(api.GET).toHaveBeenCalledWith("/api/v1/conversations", {
+        params: { query: { labeled: "any", source: undefined, limit: PAGE_SIZE, offset: 0 } },
+      });
+    },
+  );
 });
 
 describe("review queue", () => {
