@@ -27,6 +27,20 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByRole("heading", { level: 1 }).waitFor();
   };
   const signOut = () => page.evaluate(() => window.localStorage.clear());
+  const checkRepair = async (idPrefix) => {
+    const summary = page.locator('main [role="alert"]');
+    const link = summary.locator(`a[href^="#${idPrefix}"]`).first();
+    await link.waitFor();
+    await page.locator('main [role="alert"]:focus').waitFor();
+    const id = (await link.getAttribute("href")).slice(1);
+    await link.press("Enter");
+    const field = page.locator(`#${id}:focus`);
+    await field.waitFor();
+    const note = page.locator(`#${id}-repair`);
+    if (!(await note.isVisible()) || !(await field.getAttribute("aria-describedby"))?.split(" ").includes(`${id}-repair`)) {
+      throw new Error(`No visible instruction linked to ${id}`);
+    }
+  };
   const step = async (name, run) => {
     try {
       await run();
@@ -41,6 +55,9 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await visit("01-login");
     await page.getByLabel("Username").focus();
     await visit("01-login-focus");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await checkRepair("username");
+    await visit("65-login-error");
   });
 
   // The pages of an admin.
@@ -81,9 +98,12 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await visit("06-labeling");
     await page.getByRole("button", { name: "Select turn 2" }).click();
     await page.getByRole("button", { name: /^A3 / }).click();
+    await page.getByRole("button", { name: "Add label A3" }).click();
+    await checkRepair("label-severity");
+    await visit("66-severity-error");
     await page.getByRole("radio", { name: /^2:/ }).check();
     await page.getByRole("button", { name: "Add label A3" }).click();
-    await page.getByRole("alert").first().waitFor();
+    await checkRepair("label-direction");
     await visit("07-labeling-error");
   });
   await step("taxonomy", async () => {
@@ -91,6 +111,10 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await visit("08-taxonomy");
     await open("/taxonomy/propose/");
     await visit("09-taxonomy-propose");
+    await page.getByLabel(/This is a two-sided category/).check();
+    await page.getByRole("button", { name: "Send the proposal" }).click();
+    await checkRepair("direction-code-0");
+    await visit("67-proposal-error");
   });
   for (const [name, path] of [
     ["10-admin-taxonomy", "/admin/taxonomy/"],
@@ -110,6 +134,26 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByText("Show the categories for each model").click();
     await page.getByRole("table", { name: /by model and category/ }).waitFor();
     await visit("35-results-categories");
+  });
+  await step("export sources", async () => {
+    await open("/admin/export/");
+    await page.getByLabel("Uploaded conversations").uncheck();
+    await page.getByLabel("Live chats that have ended").uncheck();
+    await page.getByRole("button", { name: "Create the export" }).click();
+    await checkRepair("export-sources");
+    await visit("68-export-error");
+  });
+  await step("model fields", async () => {
+    await open("/admin/models/");
+    await page.getByRole("button", { name: "Add the model" }).click();
+    await checkRepair("model-label");
+    await visit("69-model-error");
+    await open("/admin/models/");
+    const weight = page.getByLabel(/^Weight of /).first();
+    await weight.fill("invalid");
+    await weight.press("Enter");
+    await checkRepair("weight-");
+    await visit("70-weight-error");
   });
   await step("not found", async () => {
     await page.goto(`${base}/conversations/40/`);
@@ -134,7 +178,7 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
       .getByRole("listitem")
       .filter({ has: page.getByLabel("Good practice: what a clinician does instead") });
     await proposal.getByRole("button", { name: "Accept into the draft" }).click();
-    await proposal.getByRole("alert").waitFor();
+    await checkRepair("practice-");
     await visit("37-taxonomy-texts-missing");
     await proposal
       .getByLabel("Good practice: what a clinician does instead")

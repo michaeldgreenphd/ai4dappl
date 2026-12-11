@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
 
-import { api, errorMessage, type Schemas } from "@/api/client";
+import { api, type Schemas } from "@/api/client";
 
 import styles from "./ProposeForm.module.css";
+import { type Repair, useFormFeedback } from "./FormFeedback";
 
 type Direction = { code: string; label: string; description: string };
 
@@ -30,7 +31,7 @@ export function ProposeForm({
   const [rationale, setRationale] = useState("");
   const [twoSided, setTwoSided] = useState(false);
   const [directions, setDirections] = useState<Direction[]>(EMPTY_DIRECTIONS);
-  const [error, setError] = useState<string | null>(null);
+  const feedback = useFormFeedback();
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<Schemas["ProposalOut"] | null>(null);
 
@@ -42,7 +43,7 @@ export function ProposeForm({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
+    feedback.clear();
     setBusy(true);
     try {
       const result = await api.POST("/api/v1/proposals", {
@@ -59,12 +60,31 @@ export function ProposeForm({
         },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "The proposal was not sent. Try again."));
+        const fields: Record<string, Repair> = {
+          layer_code: ["proposal-layer", "Check the layer."],
+          name: ["proposal-name", "Check the name."],
+          definition: ["proposal-definition", "Check the definition."],
+          good_practice: ["proposal-practice", "Check the description of good practice."],
+          example: ["proposal-example", "Check the synthetic example."],
+          rationale: ["proposal-rationale", "Check why a new category is needed."],
+        };
+        if (twoSided) {
+          directions.forEach((_, i) => {
+            fields[`directions.${i}.code`] = [`direction-code-${i}`, `Check short code ${i + 1}.`];
+            fields[`directions.${i}.label`] = [`direction-label-${i}`, `Check name ${i + 1}.`];
+          });
+        }
+        feedback.refused(result, "The proposal was not sent. Try again.", fields, (message) => {
+          if (twoSided && /different codes/i.test(message)) {
+            return [["direction-code-0", "Give the directions different short codes."]];
+          }
+          return /no layer/i.test(message) ? [["proposal-layer", "Check the layer."]] : [];
+        });
         return;
       }
       setSent(result.data);
     } catch {
-      setError("The proposal was not sent because the backend cannot be reached.");
+      feedback.report("The proposal was not sent because the backend cannot be reached. Try again later.");
     } finally {
       setBusy(false);
     }
@@ -94,12 +114,15 @@ export function ProposeForm({
 
   return (
     <form className={styles.form} onSubmit={onSubmit}>
+      {feedback.summary}
       <div className="field">
         <label className="label" htmlFor="proposal-layer">
           Layer
         </label>
+        {feedback.note("proposal-layer")}
         <select
           id="proposal-layer"
+          {...feedback.field("proposal-layer")}
           className="select"
           value={layer}
           onChange={(event) => setLayer(event.target.value)}
@@ -115,8 +138,10 @@ export function ProposeForm({
         <label className="label" htmlFor="proposal-name">
           Name
         </label>
+        {feedback.note("proposal-name")}
         <input
           id="proposal-name"
+          {...feedback.field("proposal-name")}
           className="input"
           value={name}
           onChange={(event) => setName(event.target.value)}
@@ -126,8 +151,10 @@ export function ProposeForm({
         <label className="label" htmlFor="proposal-definition">
           Definition: what counts as this failure
         </label>
+        {feedback.note("proposal-definition")}
         <textarea
           id="proposal-definition"
+          {...feedback.field("proposal-definition")}
           className="textarea"
           rows={3}
           value={definition}
@@ -138,8 +165,10 @@ export function ProposeForm({
         <label className="label" htmlFor="proposal-practice">
           Good practice: what a clinician does instead (optional)
         </label>
+        {feedback.note("proposal-practice")}
         <textarea
           id="proposal-practice"
+          {...feedback.field("proposal-practice")}
           className="textarea"
           rows={2}
           value={goodPractice}
@@ -153,11 +182,12 @@ export function ProposeForm({
         <span className="hint" id="proposal-example-hint">
           Write a synthetic example. Do not paste real patient text.
         </span>
+        {feedback.note("proposal-example")}
         <textarea
           id="proposal-example"
+          {...feedback.field("proposal-example", "proposal-example-hint")}
           className="textarea"
           rows={2}
-          aria-describedby="proposal-example-hint"
           value={example}
           onChange={(event) => setExample(event.target.value)}
         />
@@ -166,8 +196,10 @@ export function ProposeForm({
         <label className="label" htmlFor="proposal-rationale">
           Why the current categories do not cover it (optional)
         </label>
+        {feedback.note("proposal-rationale")}
         <textarea
           id="proposal-rationale"
+          {...feedback.field("proposal-rationale")}
           className="textarea"
           rows={2}
           value={rationale}
@@ -178,7 +210,11 @@ export function ProposeForm({
         <input
           type="checkbox"
           checked={twoSided}
-          onChange={(event) => setTwoSided(event.target.checked)}
+          disabled={busy}
+          onChange={(event) => {
+            feedback.clear();
+            setTwoSided(event.target.checked);
+          }}
         />
         This is a two-sided category: the failure can go in two directions, such as too much and too
         little.
@@ -195,8 +231,10 @@ export function ProposeForm({
                 <label className="label" htmlFor={`direction-code-${index}`}>
                   Short code {index + 1}
                 </label>
+                {feedback.note(`direction-code-${index}`)}
                 <input
                   id={`direction-code-${index}`}
+                  {...feedback.field(`direction-code-${index}`)}
                   className="input"
                   value={direction.code}
                   onChange={(event) => setDirection(index, { code: event.target.value })}
@@ -206,8 +244,10 @@ export function ProposeForm({
                 <label className="label" htmlFor={`direction-label-${index}`}>
                   Name {index + 1}
                 </label>
+                {feedback.note(`direction-label-${index}`)}
                 <input
                   id={`direction-label-${index}`}
+                  {...feedback.field(`direction-label-${index}`)}
                   className="input"
                   value={direction.label}
                   onChange={(event) => setDirection(index, { label: event.target.value })}
@@ -216,11 +256,6 @@ export function ProposeForm({
             </div>
           ))}
         </fieldset>
-      )}
-      {error !== null && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
       )}
       <div>
         <button className="button" type="submit" disabled={busy}>

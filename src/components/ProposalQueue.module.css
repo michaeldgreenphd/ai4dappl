@@ -42,11 +42,6 @@
   margin-top: var(--space-2);
 }
 
-/* The reason why a decision was not stored, above the buttons of its proposal. */
-.refusal {
-  margin-top: var(--space-2);
-}
-
 /* The step before an action that cannot be undone. */
 .confirm {
   display: flex;
