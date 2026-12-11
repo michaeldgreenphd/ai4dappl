@@ -128,10 +128,54 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
   });
   await step("publish confirm", async () => {
     await open("/admin/taxonomy/");
-    await page.getByRole("button", { name: "Accept into the draft" }).first().click();
+    // The newest proposal came without the two texts that a category needs.
+    // Accepting it as it is shows the refusal next to the proposal.
+    const proposal = page
+      .getByRole("listitem")
+      .filter({ has: page.getByLabel("Good practice: what a clinician does instead") });
+    await proposal.getByRole("button", { name: "Accept into the draft" }).click();
+    await proposal.getByRole("alert").waitFor();
+    await visit("37-taxonomy-texts-missing");
+    await proposal
+      .getByLabel("Good practice: what a clinician does instead")
+      .fill("The answer says what to do if the problem continues or gets worse.");
+    await proposal
+      .getByLabel("Example")
+      .fill("Synthetic example: the answer advises rest and names no point to check back.");
+    await proposal.getByRole("button", { name: "Accept into the draft" }).click();
     await page.getByRole("button", { name: /^Publish version/ }).click();
     await page.getByRole("group", { name: "Confirm" }).waitFor();
     await visit("34-taxonomy-confirm");
+  });
+  await step("conversation list on several pages", async () => {
+    // The list shows 50 conversations on a page. The demo starts with 14, so
+    // the walk uploads 40 short synthetic ones to reach a second page.
+    const many = Array.from(
+      { length: 40 },
+      (_, index) =>
+        `Title: Synthetic question ${index + 1}\n` +
+        `User: This is synthetic question ${index + 1} about a cough.\n` +
+        `Assistant: This is synthetic answer ${index + 1}.`,
+    ).join("\n---\n");
+    await open("/admin/upload/");
+    await page.getByLabel("Transcript", { exact: true }).fill(many);
+    await page.getByRole("button", { name: "Preview" }).click();
+    await page.getByText(/simplified parser/).waitFor();
+    await page.getByLabel(/may be used for research/).check();
+    await page.getByRole("button", { name: "Save 40 conversations" }).click();
+    await page
+      .getByRole("status")
+      .filter({ hasText: /40 conversations/ })
+      .waitFor();
+    await open("/conversations/");
+    await page.getByRole("navigation", { name: "Pages of the list" }).waitFor();
+    await visit("38-conversations-first-page");
+    await page.getByRole("link", { name: "Older conversations" }).click();
+    await page.getByText("Page 2 of 2").waitFor();
+    await visit("39-conversations-last-page");
+    await open("/conversations/?page=5");
+    await page.getByText(/The list has no page 5/).waitFor();
+    await visit("40-conversations-no-such-page");
   });
 
   // The pages of a clinician.
