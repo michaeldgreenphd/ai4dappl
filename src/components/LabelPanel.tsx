@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type KeyboardEvent, type RefObject, useRef, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
 import { describeTurns, labelTitle } from "@/lib/labels";
@@ -8,6 +8,7 @@ import { describeTurns, labelTitle } from "@/lib/labels";
 import styles from "./LabelPanel.module.css";
 
 type Props = {
+  categoryRef: RefObject<HTMLButtonElement | null>;
   taxonomy: Schemas["TaxonomyOut"];
   conversationId: number;
   turns: Schemas["TurnPublic"][];
@@ -26,6 +27,7 @@ type Props = {
  * rule (direction, turns, live version); this component shows its answer.
  */
 export function LabelPanel({
+  categoryRef,
   taxonomy,
   conversationId,
   turns,
@@ -41,12 +43,32 @@ export function LabelPanel({
   const [rationale, setRationale] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState("");
+  const picker = useRef<HTMLElement>(null);
+  const entry = openId ?? taxonomy.layers.find((layer) => layer.categories.length)?.categories[0]?.id;
+
+  function move(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const buttons = Array.from(picker.current?.querySelectorAll<HTMLButtonElement>("[data-layer]") ?? []);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const next = buttons.indexOf(event.currentTarget) + (event.key === "ArrowDown" ? 1 : -1);
+      buttons[next]?.focus();
+    } else if (event.key.length === 1) {
+      const first = buttons.find((button) => button.dataset.layer === event.key.toUpperCase());
+      if (first) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  }
 
   const selectedIndexes = turns
     .filter((turn) => selected.includes(turn.id))
     .map((turn) => turn.index);
 
   function open(categoryId: number) {
+    setSaved("");
     setOpenId(openId === categoryId ? null : categoryId);
     setDirection(null);
     setSeverity(null);
@@ -79,6 +101,7 @@ export function LabelPanel({
         return;
       }
       onAdded(result.data);
+      setSaved(`Saved ${result.data.category_code} on ${describeTurns(result.data.turn_indexes)}.`);
       setOpenId(null);
     } catch {
       setError("The label was not saved because the backend cannot be reached.");
@@ -88,6 +111,7 @@ export function LabelPanel({
   }
 
   async function remove(label: Schemas["LabelOut"]) {
+    setSaved("");
     setError(null);
     try {
       const result = await api.DELETE("/api/v1/labels/{label_id}", {
@@ -137,15 +161,19 @@ export function LabelPanel({
         )}
       </section>
 
-      <section aria-labelledby="add-label">
+      <section ref={picker} aria-labelledby="add-label">
         <h2 id="add-label" className={styles.heading}>
           Add a label
         </h2>
+        <p aria-live="polite">{saved}</p>
         <p aria-live="polite">
           The label will point to <strong>{describeTurns(selectedIndexes)}</strong>.{" "}
           <span className="muted">A label can point to at most two turns.</span>
         </p>
         <p className="muted small">Taxonomy version {taxonomy.version}</p>
+        <p className="hint">
+          On a category, use Up or Down to move. Type a layer letter to reach its first category.
+        </p>
         {taxonomy.layers.map((layer) => (
           <div key={layer.code} className={styles.layer}>
             <h3 className={styles.layerName}>
@@ -157,9 +185,12 @@ export function LabelPanel({
                 return (
                   <li key={category.id}>
                     <button
+                      ref={entry === category.id ? categoryRef : undefined}
                       type="button"
                       className={styles.category}
+                      data-layer={layer.code}
                       aria-expanded={isOpen}
+                      onKeyDown={move}
                       onClick={() => open(category.id)}
                     >
                       {/* The spaces keep the words apart in the button's accessible name. */}

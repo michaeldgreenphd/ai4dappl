@@ -137,4 +137,10 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
 
-F74 verification. At 32fb2f0 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+F74 verification. At 2aefbd6 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+
+### Annotated conversations
+
+F79 covers audit row 12 on labeling and review. In the local synthetic demo, the keyboard script saved A3 under and B1 under-trusted on turn 2 of conversation 4. Each label had severity 2 and no rationale. All three runs persisted both labels after reload. The script used 29 keys each time. The median of 149.51, 186.42 and 139.03 ms was 149.51 ms. These times include Playwright overhead. No people took part.
+
+The demo tour checks both labels on one turn in state 49 and one label on two turns in state 50. The component tests also cover whole-conversation labels, removal, failed saves, focus return and read-only review. Lint, type checking, the scan, 192 tests and the static build passed.
