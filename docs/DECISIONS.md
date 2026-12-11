@@ -332,3 +332,7 @@ On the chat page each answer has the speaker "Adda", the status line says "Adda 
 The labeling and review pages keep the word "Assistant". An uploaded conversation comes from another chatbot, and a reviewer does not learn the source of a conversation. The name Adda on an answer would tell the source. The backend also replaces both names in the text that these pages receive (decision D62 of the backend). The login page does not name Adda, because clinicians and admins sign in there too.
 
 Limits: the replies of the demo are scripted, and the fixtures were captured with the mock provider, which does not read the system prompt. No page of the demo therefore shows an answer in which a model uses the name. No model was called with the new system prompt.
+
+## F74. Apply the type rules to the whole table
+
+The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.

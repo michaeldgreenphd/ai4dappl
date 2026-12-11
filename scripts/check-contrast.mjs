@@ -9,7 +9,7 @@
  * walk in scripts/lib/demo-tour.mjs, and reads the colors from the computed
  * styles of the page. It covers:
  *
- * - text: 4.5 to 1, or 3 to 1 for large text (success criterion 1.4.3);
+ * - text: 4.5 to 1, including headings (rule 05);
  * - the boundary or fill of each control, chart marks and the marks of the
  *   selected state: 3 to 1 against the color next to them (1.4.11);
  * - the focus ring against every background that the pages use (1.4.11);
@@ -270,7 +270,7 @@ for (const [width, height] of [
         if (item.image) {
           problems.push(`${name}: text over a background image (${item.sample})`);
         }
-        const required = requiredTextRatio(item.size, item.weight);
+        const required = Math.max(4.5, requiredTextRatio(item.size, item.weight));
         const key = `${color} ${background} ${required}`;
         const pair = textPairs.get(key) ?? {
           color,
@@ -339,6 +339,7 @@ const lines = [
   "WCAG 2.2. Level AA asks for 4.5 to 1 for text, 3 to 1 for large text (24px and larger), and",
   "3 to 1 for the boundary of a control, for a chart mark and for a focus ring.",
   "",
+  "Rule 05 also requires 4.5 to 1 for large text.",
   "A ratio is rounded down. Token names come from `src/styles/tokens.css`.",
   "",
   "## Text",

@@ -132,3 +132,7 @@ From the follow-up (decisions F67 to F70): an admin cannot reword a text that a 
 From the design pass: the five checks that are met in part, and the rules that are not met (`docs/design-pass.md`, "Checks that are not met"). No clinician or tester has used the redesigned screens, and nobody has tested them with a screen reader.
 
 Nothing from the plan. The final report for both repos is `docs/REPORT.md` in the backend repo (`ai4dappl-backend`). It lists what works, the test results, the known gaps and the decisions for the researchers.
+
+### Audit and type tokens
+
+See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.

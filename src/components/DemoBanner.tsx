@@ -25,7 +25,7 @@ export function DemoBanner() {
   }
 
   return (
-    <div className={`${styles.banner} ${styles.demo}`}>
+    <header className={`${styles.banner} ${styles.demo}`} aria-label="Demo information">
       <p>
         <strong>Demo: synthetic data only.</strong> Demo login: anyone can sign in. Your changes
         stay in this browser.
@@ -33,6 +33,6 @@ export function DemoBanner() {
       <button type="button" className="button-plain" onClick={reset}>
         Reset demo data
       </button>
-    </div>
+    </header>
   );
 }
