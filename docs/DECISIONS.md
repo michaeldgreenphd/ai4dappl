@@ -336,3 +336,11 @@ Limits: the replies of the demo are scripted, and the fixtures were captured wit
 ## F74. Apply the type rules to the whole table
 
 The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.
+
+## F78. Explain the demo before consent and keep a route to care
+
+Audit 06, rules 10, 26, 33 and 34. The demo describes scripted replies and browser storage before the study text on both consent screens. The form names the version before the introduction and explains that demo choices apply only there. The introduction, sections and permissions still come from the backend. A change in version clears selections. Withdrawing research permission clears the training choice. A later edit clears the saved message so it cannot describe an unsaved choice.
+
+Audit 07, rules 10, 27 and 38. Chat and consent show a link to call 911 for a U.S. emergency and a line about contacting a clinician for medical care. The number comes from the study consent text. Tests inspect the link without placing a call. The backend still supplies emergency guidance above the answer. The controls for stopping and following a reply stay in place.
+
+Rules 01, 02, 09 and 36. Speaker names and turns share the 68ch reading column with the message field. A rule separates turns. The transcript preserves the original text and line breaks at the body size. No reading test with people has taken place.

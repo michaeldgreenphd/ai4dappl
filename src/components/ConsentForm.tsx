@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
+import { DEMO_MODE } from "@/lib/demo";
 import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ConsentForm.module.css";
@@ -70,6 +71,11 @@ export function ConsentForm({
 
   return (
     <form className={styles.form} onSubmit={onSubmit}>
+      <div className={styles.intro}>
+        <p className="muted small">Study consent text version {document.version}</p>
+        {DEMO_MODE && <p>Your choices here apply only to the demo.</p>}
+        <p>{document.intro}</p>
+      </div>
       {recorded !== null && recorded !== undefined && !sameVersion && (
         <p className="notice">
           The consent text has changed since you last agreed (version {recorded.version}). Please
@@ -85,13 +91,23 @@ export function ConsentForm({
         ))}
       </dl>
 
-      <fieldset className={styles.choices}>
+      <fieldset
+        className={styles.choices}
+        disabled={busy}
+        onChange={() => {
+          setSaved(false);
+          setError(null);
+        }}
+      >
         <legend className="label">What do you agree to?</legend>
         <label className="choice">
           <input
             type="checkbox"
             checked={research}
-            onChange={(event) => setResearch(event.target.checked)}
+            onChange={(event) => {
+              setResearch(event.target.checked);
+              if (!event.target.checked) setTraining(false);
+            }}
           />
           <span>{document.research_use_statement}</span>
         </label>
@@ -108,8 +124,8 @@ export function ConsentForm({
 
       {mode === "change" && !research && (
         <p className="notice">
-          Without the first permission you cannot use the chat. Your earlier conversations are then
-          also left out of later exports.
+          Without permission for research, you cannot use the chat. Later exports will leave out
+          your earlier conversations.
         </p>
       )}
       {error !== null && (
@@ -119,7 +135,7 @@ export function ConsentForm({
       )}
       {saved && (
         <p className="notice notice-success" role="status">
-          <span className="notice-title">Saved.</span> Your choices were saved.
+          Your choices were saved.
         </p>
       )}
       <div className="row">
@@ -127,10 +143,9 @@ export function ConsentForm({
           {mode === "first" ? "Agree and start" : "Save my choices"}
         </button>
         {mode === "first" && !research && (
-          <span className="muted">Tick the first box to start.</span>
+          <span className="muted">Research use is required to start. Training is optional.</span>
         )}
       </div>
-      <p className="muted small">Consent text version {document.version}</p>
     </form>
   );
 }
