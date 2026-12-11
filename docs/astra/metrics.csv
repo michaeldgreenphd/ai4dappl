@@ -986,3 +986,107 @@ date,commit,metric,screen,value,method
 2026-12-11,32fb2f0,rules_fail,40-conversations-no-such-page,2,Rule IDs in docs/astra/audit/after/tokens/rules.csv
 2026-12-11,32fb2f0,rules_na,40-conversations-no-such-page,19,Rule IDs in docs/astra/audit/after/tokens/rules.csv
 2026-12-11,32fb2f0,rules_untested,40-conversations-no-such-page,1,Rule IDs in docs/astra/audit/after/tokens/rules.csv
+2026-12-11,c150674,js_gzip_kb,local-login,183.171,"Unique responses, gzip 9, median of 3"
+2026-12-11,c150674,cls,local-login,0.00043195,"Largest shift window, median of 3"
+2026-12-11,c150674,axe_critical,23-chat-consent,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,23-chat-consent,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,23-chat-consent,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,23-chat-consent,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,23-chat-consent,5.96,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,23-chat-consent,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,23-chat-consent,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,23-chat-consent,15,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,23-chat-consent,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,23-chat-consent,18,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,23-chat-consent,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,24-chat-empty,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,24-chat-empty,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,24-chat-empty,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,24-chat-empty,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,24-chat-empty,5.96,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,24-chat-empty,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,24-chat-empty,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,24-chat-empty,17,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,24-chat-empty,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,24-chat-empty,16,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,24-chat-empty,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,25-chat,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,25-chat,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,25-chat,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,25-chat,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,25-chat,5.65,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,25-chat,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,25-chat,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,25-chat,17,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,25-chat,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,25-chat,16,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,25-chat,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,31-chat-writing,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,31-chat-writing,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,31-chat-writing,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,31-chat-writing,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,31-chat-writing,5.65,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,31-chat-writing,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,31-chat-writing,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,31-chat-writing,17,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,31-chat-writing,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,31-chat-writing,16,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,31-chat-writing,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,32-chat-stopped,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,32-chat-stopped,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,32-chat-stopped,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,32-chat-stopped,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,32-chat-stopped,5.65,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,32-chat-stopped,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,32-chat-stopped,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,32-chat-stopped,17,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,32-chat-stopped,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,32-chat-stopped,16,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,32-chat-stopped,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,36-chat-consent-change,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,36-chat-consent-change,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,36-chat-consent-change,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,36-chat-consent-change,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,36-chat-consent-change,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,36-chat-consent-change,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,36-chat-consent-change,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,36-chat-consent-change,15,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,36-chat-consent-change,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,36-chat-consent-change,18,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,36-chat-consent-change,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,45-chat-training,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,45-chat-training,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,45-chat-training,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,45-chat-training,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,45-chat-training,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,45-chat-training,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,45-chat-training,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,45-chat-training,15,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,45-chat-training,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,45-chat-training,18,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,45-chat-training,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,46-chat-withdrawn,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,46-chat-withdrawn,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,46-chat-withdrawn,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,46-chat-withdrawn,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,46-chat-withdrawn,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,46-chat-withdrawn,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,46-chat-withdrawn,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,46-chat-withdrawn,15,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,46-chat-withdrawn,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,46-chat-withdrawn,18,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,46-chat-withdrawn,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,axe_critical,47-chat-consent-required,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_serious,47-chat-consent-required,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_moderate,47-chat-consent-required,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,axe_minor,47-chat-consent-required,0,axe 4.14.0 rules at 1440
+2026-12-11,c150674,min_text_contrast,47-chat-consent-required,5.96,"Computed RGB, floor 2 decimals"
+2026-12-11,c150674,overflow_px,47-chat-consent-required,0,"Max document excess, all captures"
+2026-12-11,c150674,tabular_missing,47-chat-consent-required,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,c150674,rules_pass,47-chat-consent-required,15,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_fail,47-chat-consent-required,1,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_na,47-chat-consent-required,18,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,rules_untested,47-chat-consent-required,4,Rule IDs in docs/astra/audit/after/patient-chat/rules.csv
+2026-12-11,c150674,chat_steps,24-chat-empty,6,"Tester to composer, training off"
+2026-12-11,c150674,chat_steps,25-chat,8,Tester through Send and scripted reply
+2026-12-11,c150674,scripted_disclosures,consent,2,Initial screen and change screen
