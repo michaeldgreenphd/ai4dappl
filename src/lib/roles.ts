@@ -1,6 +1,8 @@
 /* Role names, the page each role lands on, and the navigation for each role. */
 import type { Role } from "@/api/client";
 
+import { ASSISTANT_NAME } from "./brand";
+
 export const ROLES: { value: Role; label: string }[] = [
   { value: "admin", label: "Admin" },
   { value: "clinician", label: "Clinician" },
@@ -35,7 +37,11 @@ const ADMIN_NAV: NavItem[] = [
   { href: "/admin/taxonomy", label: "Taxonomy", about: "Decide on proposals and versions." },
   { href: "/admin/models", label: "Models", about: "Set which models answer chat messages." },
   { href: "/admin/safety", label: "Safety", about: "See red-flag hits and the system prompt." },
-  { href: "/chat", label: "Chat", about: "Ask a health question as a tester would." },
+  {
+    href: "/chat",
+    label: "Chat",
+    about: `Ask ${ASSISTANT_NAME} a health question as a tester would.`,
+  },
 ];
 const CLINICIAN_NAV: NavItem[] = [
   { href: "/review", label: "Review" },

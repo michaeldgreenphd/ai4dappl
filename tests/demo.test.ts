@@ -180,7 +180,11 @@ describe("demo backend: login and roles", () => {
 
   it("reports open login, as the banner needs", async () => {
     const meta = await call<Schemas["MetaOut"]>("GET", "/api/v1/meta");
-    expect(meta.data).toMatchObject({ open_login: true, environment: "demo" });
+    expect(meta.data).toMatchObject({
+      open_login: true,
+      environment: "demo",
+      product: "Real Answer AI",
+    });
   });
 
   it("refuses a blank username or password", async () => {
@@ -621,6 +625,13 @@ describe("demo backend: admin pages", () => {
     for (const user of FIXTURES.users) {
       expect(file.text).not.toContain(user.username);
     }
+    // The file of a new export is named as the backend names it.
+    const download = await handleDemoRequest(
+      new Request(`${ORIGIN}/api/v1/admin/exports/${job.data.id}/download`),
+    );
+    expect(download.headers.get("content-disposition")).toBe(
+      `attachment; filename="real-answer-ai-research-export-${job.data.id}.jsonl"`,
+    );
     const jobs = await call<Schemas["ExportJobsOut"]>("GET", "/api/v1/admin/exports");
     expect(jobs.data.jobs[0]?.id).toBe(job.data.id);
     expect(jobs.data.api_token_configured).toBe(false);
@@ -731,10 +742,17 @@ describe("demo backend: admin pages", () => {
     await signIn("mentor", "admin");
     const models = await call<Schemas["ModelConfigOut"][]>("GET", "/api/v1/admin/models");
     const used = models.data.find((model) => model.conversation_count > 0);
-    const unused = models.data.find((model) => model.conversation_count === 0);
-    if (used === undefined || unused === undefined) {
-      throw new Error("the fixtures need one model with conversations and one without");
+    if (used === undefined) {
+      throw new Error("the fixtures need a model with conversations");
     }
+    // A model that no conversation uses yet.
+    const unused = await call<Schemas["ModelConfigOut"]>("POST", "/api/v1/admin/models", {
+      label: "Synthetic test model",
+      provider: "mock",
+      model_name: used.model_name,
+      is_active: false,
+    });
+    expect(unused.status).toBe(200);
     const change = (id: number, body: Schemas["ModelConfigPatch"]) =>
       call<Schemas["ModelConfigOut"] & { detail?: string }>(
         "PATCH",
@@ -768,7 +786,7 @@ describe("demo backend: admin pages", () => {
     expect(allowed.status).toBe(200);
     expect(allowed.data).toMatchObject({ weight: 2, model_name: used.model_name });
     // A model that no conversation uses can still be corrected.
-    const corrected = await change(unused.id, { params: { temperature: 0.5 } });
+    const corrected = await change(unused.data.id, { params: { temperature: 0.5 } });
     expect(corrected.status).toBe(200);
     expect(corrected.data.params).toEqual({ temperature: 0.5 });
   });

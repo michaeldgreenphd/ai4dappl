@@ -8,6 +8,7 @@ import styles from "./AppShell.module.css";
 import { NavLinks } from "./NavLinks";
 import { OpenLoginBanner } from "./OpenLoginBanner";
 import { ShellMenu } from "./ShellMenu";
+import { Wordmark } from "./Wordmark";
 
 /* The frame around every signed-in page: navigation, account menu, banner. */
 export function AppShell({
@@ -25,7 +26,9 @@ export function AppShell({
         Skip to the page content
       </a>
       <aside className={styles.sidebar}>
-        <p className={styles.product}>AI for People</p>
+        <p className={styles.product}>
+          <Wordmark />
+        </p>
         <ShellMenu>
           <nav aria-label="Main">
             <NavLinks items={navFor(user.role)} />

@@ -4,7 +4,7 @@ Read this file and `docs/PROGRESS.md` before you change anything. This file is w
 
 ## 1. What this is
 
-AI for People is a research platform for studying how AI chatbots answer health questions. Two researchers use it to collect conversations, label them against a failure taxonomy, have clinicians grade them without knowing which model wrote them, and export the results as datasets. It is a research tool, not a clinical service.
+Real Answer AI is a research platform for studying how AI chatbots answer health questions. Its chat assistant is called Adda: in the live chat every model answers under that name. Two researchers use the platform to collect conversations, label them against a failure taxonomy, have clinicians grade them without knowing which model wrote them, and export the results as datasets. It is a research tool, not a clinical service.
 
 This repo (`ai4dappl`) owns every page and the interface text. The backend repo (`ai4dappl-backend`) owns the data model, login, the taxonomy, the model provider adapters, the safety layer, the PHI check, the agreement statistics, the exports and the API contract (`openapi.json`).
 
@@ -93,6 +93,13 @@ The backend supplies two pieces of text that this repo only displays: the consen
 
 Every chat screen states in one line that this is a research tool and not a clinical service.
 
+### The two names
+
+- `src/lib/brand.ts` holds the product name (Real Answer AI) and the assistant's name (Adda). Interface text takes both from there. The backend holds the same names, and its system prompt gives the model the name Adda.
+- The name Adda appears on the chat page, where a tester reads their own conversation, and on admin pages. The chat page says that Adda is an AI assistant, that different AI models answer under the name, and that the study does not show which one.
+- The labeling and review pages say "Assistant", never Adda. An uploaded conversation comes from another chatbot, and a reviewer does not learn the source of a conversation. The backend replaces both names in the text that these pages receive.
+- The product name is set with the `Wordmark` component in the sidebar and on the login page. It is type only. The product has no logo.
+
 ### The static demo
 
 `npm run build:demo` writes a static site for GitHub Pages. It has no backend. A mock backend in `src/demo/backend.ts` runs in the browser, answers the typed client from synthetic fixtures and keeps changes in `localStorage`. `docs/DECISIONS.md` (F33 to F45) gives the reasons and the limits.
@@ -141,7 +148,7 @@ These rules apply to interface text, code comments, docs, commits and PRs.
 - Avoid three or more nouns in a row. Spell out the relation between them.
 - Keep "that" and "which" where they help the reader parse the sentence.
 - Do not give objects verbs of people ("the model thinks", "the data says"). Name the actor or state the relation.
-- Define a term once and keep using the same term. The terms in this repo: open login, safety layer, red-flag check, PHI check, two-sided category, direction, live version, labeler, reviewer.
+- Define a term once and keep using the same term. The terms in this repo: open login, safety layer, red-flag check, PHI check, two-sided category, direction, live version, labeler, reviewer, Adda (the name under which every model answers in the live chat).
 - No em-dashes. No emoji. Interface text uses plain words that a patient or a physician would understand.
 
 ## 8. Design rules

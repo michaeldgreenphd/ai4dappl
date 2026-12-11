@@ -8,7 +8,7 @@ Each heading is the question that the page answers (design rule 1).
 
 | Path | Heading | Role | First thing on the page | Backend routes |
 |---|---|---|---|---|
-| `/login` | AI for People | anyone | The sign-in form | `POST /auth/login`, `GET /meta` |
+| `/login` | Real Answer AI | anyone | The sign-in form | `POST /auth/login`, `GET /meta` |
 | `/admin` | What needs attention? | admin | Counts that link to the work: conversations awaiting review, uploads without labels, red-flag hits, category proposals | `GET /admin/overview` |
 | `/admin/upload` | Which conversations do you want to add? | admin | The paste box and the file picker | `POST /admin/uploads/parse`, `/check`, `POST /admin/uploads` |
 | `/conversations` | Which conversations need labels? | admin, clinician | The list, unlabeled first | `GET /conversations` |

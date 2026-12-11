@@ -61,7 +61,7 @@ async function exportRecords(page: Page, kind: "Research" | "Training"): Promise
   }
   const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
   expect(download.suggestedFilename()).toMatch(
-    new RegExp(`^afp-${kind.toLowerCase()}-export-\\d+\\.jsonl$`),
+    new RegExp(`^real-answer-ai-${kind.toLowerCase()}-export-\\d+\\.jsonl$`),
   );
   const text = fs.readFileSync(await download.path(), "utf8");
   return text.split("\n").filter((line) => line.trim() !== "");
