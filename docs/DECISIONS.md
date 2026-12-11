@@ -274,3 +274,41 @@ The table class uses separate borders with no spacing. Reason: with collapsed bo
 ## F66. The note after a stopped answer states only what the backend confirmed
 
 After the tester stops an answer, the chat page says one of five things: a part of the answer was saved; no part was saved and the message was saved; the message was not saved; the message was saved and the answer could not be checked; nothing could be checked. A message counts as saved when the backend sent the stored message back in the stream, or when the conversation that the page reads after the stop holds it. When the message is not saved, or when the page cannot find out, the message goes back into the message field. A stop that arrives while the conversation is still being started sends nothing and keeps the message in the field. Reason: a review of the pull request found that a stop during the start of a conversation emptied the field, sent nothing and then said that the message was saved. Section 8 of `AGENTS.md` asks that the page keeps what was entered and shows a saved state only after the backend confirmed it. Limit: the page reads the conversation twice, 250 ms and 1 second after the stop. A message that the backend stores later than that is reported as not saved, and sending it again would store it twice. The demo cannot show the three new notes, because its mock backend starts a conversation and stores a message at once.
+
+## F67. The conversation list has pages of 50
+
+The list asks the backend for 50 conversations at a time. The address holds the page (`?page=2`), the caption states the range ("This page shows 51 to 100."), and two links under the table lead to the newer and to the older page. A change of a filter leads to the first page. The link back from a conversation returns to the page of the list that the reader came from. An address that names a page after the last one gets its own message, with a link to the newest conversations.
+
+Reason: the page asked for the newest 200 conversations and gave no way to reach an older one. The review of pull request 1 found this. The size is 50 and not 200 for two reasons. 50 rows are 2,400px of table, which a reader can scan. The demo holds at most 54 conversations, so 50 is the largest round size with which the design checks can open a second page.
+
+Limits: the backend cuts the pages by position. A conversation that is added while a reader moves between pages shifts every later row by one, so the reader can see one row twice. The list has no jump to a page by its number.
+
+## F68. The mock backend of the demo answers one request at a time
+
+Each request of the mock backend reads the whole demo state from `localStorage`, changes it and writes it back. Two requests that overlapped started from the same copy, and the later write removed the change of the other request. The review of pull request 1 found this. Two tests reproduce it: without the change, one of two labels that were sent together was lost.
+
+`src/demo/locks.ts` now runs the requests one after another. It uses the Web Locks API where the browser has it, so the order also holds between two tabs of the demo. Elsewhere it uses a queue inside the tab. The reply of a chat message is sent after its request has ended, and the answer is stored in a second step, so a reply does not hold up other requests.
+
+Limits: in a browser without the Web Locks API, and on a page that is not served over HTTPS, two tabs can still overwrite each other's change. The check with two tabs ran in Chromium only.
+
+## F69. The proposal queue asks for a text of a category only where the proposal lacks it
+
+A proposal may come without a description of good practice and without an example. A category needs both (decision D57 of the backend). The entry of such a proposal now has a field for each missing text, with a hint that says why the text is needed. The field for the example repeats that the example must be synthetic.
+
+The page sends what the admin wrote, and the backend decides. The page does not check the texts itself (hard rule 7). A refusal of the backend appears with the proposal that it belongs to, after the words "Not accepted.", and what was entered stays in the fields. A refusal to publish or to discard appears with the draft version. Before this change, every such message appeared above the whole queue.
+
+Limits: the page has no field for a text that the proposal already has, so an admin cannot reword it there, although the API accepts a new wording. The page does not mark which of the two fields a refusal is about. The message of the backend names the missing text.
+
+## F70. The mock backend repeats three more rules of the backend, with the backend's messages
+
+The three rules: a proposal is accepted only with both texts of a category; the model name, the address and the settings of a model that conversations use do not change; a conversation takes one chat message at a time, and a second message gets 429 until the answer is stored or stopped.
+
+The capture script (`scripts/capture_demo_fixtures.py`) now asks the backend for each refusal and stores its message in the fixtures. `tests/demo.test.ts` compares the mock backend with these messages. The fixtures have a third synthetic proposal, without the two texts, so that the demo shows the new fields of F69.
+
+The wait for an answer is a lock for each conversation (F68). The browser gives the lock back when the tab closes or reloads, which matches the backend, where the wait ends when the tester leaves. The mock backend therefore does not repeat the backend's time limit of five minutes.
+
+Limits:
+- The capture script cannot send two requests that overlap, because its test client returns a response only when the response is complete. For the 429 message it marks a conversation as waiting for an answer in the database, as the chat service does, and then sends a message.
+- The mock backend does not repeat the check at publishing (D57). Every category of a draft in the demo passed the check at acceptance.
+- The models page changes the weight and the switch only, so the rule for the call settings cannot be reached from a demo page. Only the tests reach it.
+- Without the Web Locks API, the rule for chat messages holds inside one tab only. Inside one tab the page already shows "Stop the answer" in place of "Send" while an answer arrives.
