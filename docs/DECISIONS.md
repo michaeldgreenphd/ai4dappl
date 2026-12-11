@@ -336,3 +336,11 @@ Limits: the replies of the demo are scripted, and the fixtures were captured wit
 ## F74. Apply the type rules to the whole table
 
 The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.
+
+## F75. Mask the copy for blind reading and explain a role refusal
+
+Audit 01, rules 33 and 36. The static demo stored new uploads and chats as entered and returned their text to reviewers. Its mock backend now masks titles in both lists and masks titles and turns in both detail views. This applies to an admin reading the same views. The tester still sees their own message. The mock backend changes no stored text.
+
+The fixture script copies the backend's generic pattern and replacement into `src/demo/identityRules.json`. It stores no assignment of a model to a conversation there. The two names of the study come from `src/lib/brand.ts`. The finite pattern may miss names and mask unrelated words. JavaScript and Python can interpret some Unicode characters differently. Open login and local storage mean the demo cannot provide a blind study environment.
+
+Audit 11, rule 31. Use the response of the typed client in both builds. When the backend refuses access with 403, identify the roles that can use the page and link to chat. This keeps a refusal separate from a missing record. The demo now requires a labeler for the taxonomy, as the server does in `app/routers/taxonomy.py`. This also prevents a Tester from filling out a proposal that the backend will refuse.

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
+import { ReviewPermission } from "@/components/ReviewPermission";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
@@ -51,9 +52,12 @@ export async function conversationsScreen(
   const page = pageNumber(query.page);
   const offset = (page - 1) * PAGE_SIZE;
 
-  const { data } = await api.GET("/api/v1/conversations", {
+  const { data, response } = await api.GET("/api/v1/conversations", {
     params: { query: { labeled, source, limit: PAGE_SIZE, offset } },
   });
+  if (response?.status === 403) {
+    return <ReviewPermission />;
+  }
 
   /* The address of the list with these filters. A change of a filter leads to
    * the first page, because the page numbers belong to one set of filters. */
