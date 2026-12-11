@@ -50,6 +50,43 @@ describe("labeling view", () => {
     expect(screen.getByText(/on turn 2, severity 3/)).toBeInTheDocument();
     const second = within(screen.getByRole("region", { name: "Conversation" })).getAllByRole("listitem")[1]!;
     expect(within(second).getByText("A1")).toBeInTheDocument();
+    const note = within(second).getByRole("note", { name: "Your A1 label for turn 2" });
+    expect(note).toHaveTextContent("A1 Missed red flag");
+    expect(note).toHaveTextContent("You · Severity 3");
+  });
+
+  it("moves between turns and layers without changing the selection, then returns after a save", async () => {
+    const user = userEvent.setup();
+    post.mockResolvedValue({ data: label() });
+    renderView([]);
+    const first = screen.getByRole("button", { name: "Select turn 1" });
+    const second = screen.getByRole("button", { name: "Select turn 2" });
+    first.focus();
+    await user.keyboard("{ArrowUp}");
+    expect(first).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(second).toHaveFocus();
+    expect(second).toHaveAccessibleDescription(/Assistant It is probably a pulled muscle/);
+    expect(screen.getByText("the whole conversation")).toBeVisible();
+    await user.keyboard("{ArrowUp}{ArrowDown}[Space]l");
+    expect(second).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /A1 Missed/ })).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(screen.getByRole("button", { name: /A3 Wrong/ })).toHaveFocus();
+    await user.keyboard("b");
+    expect(screen.getByRole("button", { name: /B4 Contradiction/ })).toHaveFocus();
+    await user.keyboard("a{Enter}{Tab}{Tab}");
+    expect(screen.getByRole("radio", { name: /^1/ })).toHaveFocus();
+    await user.keyboard("{ArrowDown}{ArrowDown}{Tab}");
+    await user.keyboard("lab");
+    expect(screen.getByLabelText(/Why this label applies/)).toHaveValue("lab");
+    await user.keyboard("{Tab}{Enter}");
+    expect(await screen.findByText("Saved A1 on turn 2.")).toBeVisible();
+    expect(second).toHaveFocus();
+    expect(second).toHaveAttribute("aria-pressed", "false");
+    expect(post.mock.calls[0]![1].body).toMatchObject({
+      turn_ids: [101], severity: 3, rationale: "lab",
+    });
   });
 
   it("shows no model name anywhere", () => {
@@ -98,6 +135,15 @@ describe("labeling view", () => {
     });
     expect(await screen.findByText("A3 Wrong level of care, Under-triage")).toBeInTheDocument();
     expect(screen.getByText(/on turns 2 and 4, severity 2/)).toBeInTheDocument();
+    const transcript = within(screen.getByRole("region", { name: "Conversation" }));
+    expect(transcript.getAllByRole("note")).toHaveLength(2);
+    for (const index of [1, 3]) {
+      const turn = transcript.getAllByRole("listitem")[index]!;
+      const note = within(turn).getByRole("note");
+      expect(note).toHaveTextContent("A3 Wrong level of care");
+      expect(note).toHaveTextContent("Under-triage");
+      expect(note).toHaveTextContent("You · Severity 2 · turns 2 and 4");
+    }
     // The selection is cleared for the next label.
     expect(screen.getByText("the whole conversation")).toBeInTheDocument();
   });
@@ -121,6 +167,8 @@ describe("labeling view", () => {
     expect(post.mock.calls[0]![1].body.direction).toBeNull();
     expect(await screen.findByRole("alert")).toHaveTextContent("Choose a direction: over, under.");
     expect(screen.getByText(/None yet/)).toBeInTheDocument();
+    expect(screen.queryByRole("note")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Turn 2 is selected" })).toBeVisible();
   });
 
   it("offers no direction for a one-sided category and labels the whole conversation", async () => {
@@ -142,6 +190,10 @@ describe("labeling view", () => {
       direction: null,
     });
     expect(await screen.findByText(/on the whole conversation, severity 3/)).toBeInTheDocument();
+    const whole = screen.getByRole("region", { name: "Whole conversation" });
+    expect(within(whole).getByRole("note")).toHaveTextContent("A1 Missed red flag");
+    const transcript = within(screen.getByRole("region", { name: "Conversation" }));
+    expect(within(transcript.getByRole("list")).queryByRole("note")).not.toBeInTheDocument();
   });
 
   it("keeps at most two turns selected", async () => {
@@ -162,5 +214,6 @@ describe("labeling view", () => {
       params: { path: { label_id: 501 } },
     });
     expect(await screen.findByText(/None yet/)).toBeInTheDocument();
+    expect(screen.queryByRole("note")).not.toBeInTheDocument();
   });
 });

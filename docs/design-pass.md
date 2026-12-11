@@ -256,3 +256,7 @@ The author of the change looked at the login page, the chat page in its four sta
 The three checks on the final state of the rename: `npm run contrast` passes with 79 states and 24 pairs of text and background; `npm run access` passes with 119 states at three widths, 2,761 controls and 2,803 stops of the Tab key; `npm run screenshots` wrote 158 images, and no page scrolls sideways.
 
 Limits: one person judged the images. The demo shows scripted replies, so no image shows an answer in which a model uses the name Adda.
+
+### Annotated conversations, F79
+
+The local demo tour recorded 166 screenshots at 1440, 1024, 390 and 320px with no page overflow. In states 49 and 50 the notes were beside the turns at 1440px and under the turns at the other three widths. The second turn retained the focus ring after adding the review label in state 50. Checklist item 14 remains open for the direction error in state 07. Audit row 16 tracks the missing linked summary. No screen reader or clinician evaluation was performed.

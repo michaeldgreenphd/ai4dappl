@@ -336,3 +336,11 @@ Limits: the replies of the demo are scripted, and the fixtures were captured wit
 ## F74. Apply the type rules to the whole table
 
 The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.
+
+## F79. Attach the reviewer’s notes to the source turns
+
+Rules 33 and 36 require attribution without exposing another reviewer or the model. The conversation and review endpoints return the signed-in reader’s labels. Each note says “You” and shows the supplied code, name, direction when present and severity. A label for two turns appears beside both and names both turns. The index retains one removal action and the rationale for each saved label. Whole-conversation notes have a separate heading. The original words and red flags stay in the transcript.
+
+The transcript reserves a 12rem margin when it has turn labels and at least 36rem of space beside the rubric. That leaves at least 20rem for source text after padding and the gap. Below that threshold notes follow the cited turn. The same order applies when the rubric stacks below the transcript. The text retains the 68ch limit.
+
+Rules 20 and 28 guide focus. Up and Down move among turn buttons. L on a turn includes it in the selection and focuses the open or first category. Up and Down on a category move among categories. Its layer letter reaches the first category in that layer. These keys have no effect in text fields. The shortcut returns focus to the originating turn only after a confirmed save. Ordinary Tab and button activation remain available.
