@@ -255,6 +255,12 @@ A control that stands on its own is at least 44px by 44px. A link or button insi
 
 Each contact stands in its own column with its description next to it, and on a phone above it. The heading is a second-level heading. The text and the contacts still come from the backend unchanged, and the block still sits above the model's answer.
 
+## F84. Link a refused submission to the field that needs attention
+
+In audit 16, the reason for a refusal appeared once, without a link to its field. Under rules 26, 28 and 29, the form now moves keyboard focus to a summary and links each known problem to the control or group. A visible instruction beside the field joins any existing hint in `aria-describedby`. No new check runs while the person types.
+
+The server still decides whether to accept the submission. The form uses the field locations in validation responses and the browser's existing constraints. Login refusals link both credentials without indicating which was wrong. For some responses the server sends a sentence without a field location. The form recognizes the current wording for direction and proposal errors. If that wording changes the field links may disappear. A service failure or unrecognized refusal keeps the summary without assigning an error to a field (rule 31).
+
 ## F62. A text field reached with the Tab key is scrolled into view
 
 A browser scrolls to the caret of a text field, not to the field, so a tall field could stay mostly below the window at 200% zoom. `KeyboardFocusInView` scrolls the field into view after the Tab key only.

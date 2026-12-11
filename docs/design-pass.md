@@ -155,7 +155,18 @@ The author of the pass looked at these images after the pass: at 1440px the logi
 4. **Check 15, states without an image.** The demo fixtures always hold data, so the walk never reaches an empty list, and the demo has no backend that can fail. The "Loading." line exists in the demo only and is on screen too briefly to capture. Rule 31 also asks for a view for a missing permission. The app has none: a person who opens a page of another role is sent to the first page of their own role.
 5. **Check 16, three saved states.** The walk does not send a proposal, change a model or save a system prompt version, and no component test covers the message after those saves.
 
-Rules of the research document that the pass does not meet, outside the checklist:
+### Follow-up on check 14
+
+Audit 16 and F84 cover nine forms. A local Chromium check compared the static demo before this change (application code at 2aefbd6) and after it at 390 and 1440 CSS pixels. Each width had the same results.
+
+| Check | Before | After |
+|---|---:|---:|
+| Refusals that focused the summary | 0 of 9 | 9 of 9 |
+| Links that moved focus on Enter to a field with a visible, associated instruction | 0 of 12 | 12 of 12 |
+
+The nine cases on eight forms were empty login, missing severity, missing direction, duplicate direction codes on a proposal, both missing texts on a decision, no export source, missing model fields, a nonnumeric weight and a missing note on Safety. For Safety, the script called the note field's native validity check without changing or submitting the prompt. Tests simulated the ninth form's refusal with a changed consent version. The demo cannot reproduce that server change. Unknown server messages may lack field locations. No screen reader or person took part.
+
+### Other limits of the design pass
 
 - Rule 16: the compact table has not been tested with users. It is used once, for counts.
 - Rule 18: no column can be sorted. The order of each list is fixed and stated.
