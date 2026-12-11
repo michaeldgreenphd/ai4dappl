@@ -312,3 +312,23 @@ Limits:
 - The mock backend does not repeat the check at publishing (D57). Every category of a draft in the demo passed the check at acceptance.
 - The models page changes the weight and the switch only, so the rule for the call settings cannot be reached from a demo page. Only the tests reach it.
 - Without the Web Locks API, the rule for chat messages holds inside one tab only. Inside one tab the page already shows "Stop the answer" in place of "Send" while an answer arrives.
+
+## F71. The product is called Real Answer AI, and its chat assistant is called Adda
+
+The researchers renamed the product on 2026-12-11. Before that it was called AI for People. `src/lib/brand.ts` holds both names, and the interface takes them from there: the title of every page, the login page and the sidebar. The earlier entries of this file were written under the old name and describe the same product.
+
+Limits: the repository, the address of the demo (`/ai4dappl`), the package name and the keys in the browser's storage (`afp-demo-state`, `afp-list-address`) keep the old short form. No tester or clinician reads them. A new name for the repository changes the address of the published demo, which is a decision for the researchers.
+
+## F72. The wordmark is type only
+
+The product name stands in the sidebar and as the heading of the login page. The `Wordmark` component sets it: the name in the strong weight, and its last word, "AI", in the regular weight and the secondary text color. Reason: the design rules allow no logo, no illustration and no color of its own on the login page, and the type system has exactly these two weights. The lighter word has 6.30 to 1 against the page background.
+
+Limit: nobody has tested how readers take the two weights. A screen reader reads the three words in their order.
+
+## F73. Adda is named on the chat page and not on the labeling and review pages
+
+On the chat page each answer has the speaker "Adda", the status line says "Adda is writing an answer.", and the text before the first message says that Adda is the AI assistant of the study, that different AI models answer as Adda, and that the study does not show which one. That sentence keeps what the consent text says, so the one name does not suggest one model. The models page tells an admin that every model answers as Adda.
+
+The labeling and review pages keep the word "Assistant". An uploaded conversation comes from another chatbot, and a reviewer does not learn the source of a conversation. The name Adda on an answer would tell the source. The backend also replaces both names in the text that these pages receive (decision D62 of the backend). The login page does not name Adda, because clinicians and admins sign in there too.
+
+Limits: the replies of the demo are scripted, and the fixtures were captured with the mock provider, which does not read the system prompt. No page of the demo therefore shows an answer in which a model uses the name. No model was called with the new system prompt.

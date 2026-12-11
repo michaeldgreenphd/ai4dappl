@@ -1,6 +1,6 @@
-# AI for People: frontend
+# Real Answer AI: frontend
 
-AI for People is a research platform for studying how AI chatbots answer health questions. Researchers collect conversations, label them against a failure taxonomy, have clinicians grade them without knowing which model wrote them, and export the results as datasets. It is a research tool, not a clinical service.
+Real Answer AI is a research platform for studying how AI chatbots answer health questions. Its chat assistant is called Adda: in the live chat every model answers under that name. Researchers collect conversations, label them against a failure taxonomy, have clinicians grade them without knowing which model wrote them, and export the results as datasets. It is a research tool, not a clinical service.
 
 This repo holds every page and the interface text. The backend repo, `ai4dappl-backend`, holds the data model, login, the taxonomy, the model providers, the safety layer, the PHI check, the statistics, the exports and the API contract.
 

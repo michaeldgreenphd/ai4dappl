@@ -176,9 +176,7 @@ describe("chat view", () => {
     await userEvent.type(screen.getByLabelText("Your message"), "How much water should I drink?");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
 
-    expect(await screen.findByRole("status")).toHaveTextContent(
-      "The assistant is writing an answer.",
-    );
+    expect(await screen.findByRole("status")).toHaveTextContent("Adda is writing an answer.");
     await userEvent.click(screen.getByRole("button", { name: "Stop the answer" }));
 
     expect(

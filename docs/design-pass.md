@@ -227,3 +227,32 @@ The three checks on the final state of the change:
 - `npm run screenshots`: 158 images, no page scrolls sideways.
 
 Limits: as for the pass, one person judged the images, and no clinician, tester or researcher has used the changed screens. Nobody listened to the new messages with a screen reader.
+
+## The rename to Real Answer AI
+
+On 2026-12-11 the product was renamed to Real Answer AI, and its chat assistant was named Adda (decisions F71 to F73). Three things changed on the screens:
+
+- The product name stands in the sidebar of every signed-in page and as the heading of the login page, set as a wordmark: the name in the strong weight, its last word in the regular weight and the secondary text color. No logo and no new color.
+- Chat page: the speaker of an answer is "Adda", and the text before the first message introduces Adda as the AI assistant of the study.
+- Models page: one more sentence in the lead.
+
+These images were written again. Every other image of this folder still shows the earlier name in the sidebar.
+
+| Screen | State | 1440px | 390px |
+|---|---|---|---|
+| Login | default | [after](design-pass/after-1440/01-login.png) | none |
+| Login | the username field has the focus | [after](design-pass/after-1440/01-login-focus.png) | none |
+| Models | default | [after](design-pass/after-1440/12-admin-models.png) | none |
+| Chat | no message yet | [after](design-pass/after-1440/24-chat-empty.png) | none |
+| Chat | emergency guidance above a scripted reply | [after](design-pass/after-1440/25-chat.png) | [after](design-pass/after-390/25-chat.png) |
+| Chat | an answer is arriving | [after](design-pass/after-1440/31-chat-writing.png) | none |
+| Chat | the tester stopped the answer | [after](design-pass/after-1440/32-chat-stopped.png) | none |
+
+The author of the change looked at the login page, the chat page in its four states, the overview and the models page at 1440, 1024, 390 and 320px. No result of the checklist changed for the login page, the chat page or the models page. Two points on single checks:
+
+- Check 07: the lighter word of the wordmark is the secondary text color on the page background, 6.30 to 1 at 28px on the login page and at 16px in the sidebar. `npm run contrast` lists the new pair.
+- Check 08: the two weights of the wordmark carry no status and no selection, so the check does not apply to it.
+
+The three checks on the final state of the rename: `npm run contrast` passes with 79 states and 24 pairs of text and background; `npm run access` passes with 119 states at three widths, 2,761 controls and 2,803 stops of the Tab key; `npm run screenshots` wrote 158 images, and no page scrolls sideways.
+
+Limits: one person judged the images. The demo shows scripted replies, so no image shows an answer in which a model uses the name Adda.

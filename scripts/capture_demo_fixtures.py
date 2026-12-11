@@ -23,6 +23,7 @@ They are not a clinician's judgment.
 from __future__ import annotations
 
 import json
+import random
 import sys
 import tempfile
 from pathlib import Path
@@ -247,6 +248,10 @@ def main() -> None:
 
 def capture(settings: Settings) -> None:
     app = create_app(settings)
+    # The chat service draws a model for each new conversation. A fixed start
+    # value gives the same draws on every capture, so the fixtures change only
+    # when the backend or this script changes.
+    app.state.rng = random.Random(1)
     Base.metadata.create_all(app.state.engine)
     with app.state.session_factory() as db:
         load_taxonomy_dir(db, settings.taxonomy_dir)

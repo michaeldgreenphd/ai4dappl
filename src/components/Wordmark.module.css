@@ -1,0 +1,12 @@
+/* The product name: two weights of the one family, no mark and no color of
+   its own. The lighter last word keeps the secondary text color, which has
+   6.30 to 1 on the page background. */
+.wordmark {
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+
+.last {
+  color: var(--color-text-secondary);
+  font-weight: var(--weight-regular);
+}

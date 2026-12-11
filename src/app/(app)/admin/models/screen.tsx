@@ -3,13 +3,18 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { AddModelForm, ModelRotation } from "@/components/ModelRotation";
 import { PageHeader } from "@/components/PageHeader";
+import { ASSISTANT_NAME } from "@/lib/brand";
 
 export async function modelsScreen(api: ApiClient): Promise<ReactNode> {
   const { data } = await api.GET("/api/v1/admin/models");
   const header = (
     <PageHeader
       title="Which models answer chat messages?"
-      lead="Each new conversation gets one model by a weighted random draw. Testers and reviewers never see which model answered."
+      lead={
+        "Each new conversation gets one model by a weighted random draw. " +
+        `In the chat every model answers as ${ASSISTANT_NAME}. ` +
+        "Testers and reviewers never see which model answered."
+      }
     />
   );
   if (data === undefined) {

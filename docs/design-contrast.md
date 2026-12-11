@@ -22,6 +22,7 @@ A ratio is rounded down. Token names come from `src/styles/tokens.css`.
 | text-secondary (#53605a) | subtle (#f3f4f2) | 14px, 16px strong | 5.96 to 1 | 4.5 to 1 | Pass | 03-upload, 06-labeling, 07-labeling-error and 12 more |
 | accent (#006b5e) | paper (#fafaf8) | 14px, 16px | 6.15 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
 | text-secondary (#53605a) | paper (#fafaf8) | 14px, 14px strong, 16px | 6.30 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
+| text-secondary (#53605a) | paper (#fafaf8) | 28px | 6.30 to 1 | 3 to 1 | Pass | 01-login, 01-login-focus |
 | surface or on-accent (#ffffff) | accent (#006b5e) | 16px strong | 6.43 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 16 more |
 | accent (#006b5e) | surface or on-accent (#ffffff) | 16px | 6.43 to 1 | 4.5 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 35 more |
 | error (#a32622) | error-tint (#fcedec) | 14px strong, 16px strong, 18px strong | 6.46 to 1 | 4.5 to 1 | Pass | 05-conversations, 17-review-queue, 18-review-saved and 9 more |

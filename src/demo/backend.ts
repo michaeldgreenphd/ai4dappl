@@ -1199,7 +1199,8 @@ const ROUTES: Routes = {
     data.exports.push({
       job,
       file: lines.length > 0 ? `${lines.join("\n")}\n` : "",
-      file_name: `afp-${body.kind}-export-${id}.jsonl`,
+      // The name of the backend's file for this kind, with the number of this export.
+      file_name: base.file_name.replace(/-export-\d+\.jsonl/, `-export-${id}.jsonl`),
     });
     return job;
   },

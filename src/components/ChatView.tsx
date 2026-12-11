@@ -7,6 +7,7 @@ import { api, errorMessage, type Schemas } from "@/api/client";
 import { EmergencyGuidance } from "@/components/EmergencyGuidance";
 import { ChatRequestError, sendMessage } from "@/lib/chatStream";
 import { dateTime } from "@/lib/format";
+import { ASSISTANT_NAME } from "@/lib/brand";
 import { replaceUrlQuietly } from "@/lib/demo";
 
 import styles from "./ChatView.module.css";
@@ -322,8 +323,9 @@ export function ChatView({ conversation, earlier }: Props) {
       <div role="log" aria-label="Conversation">
         {turns.length === 0 && !busy && (
           <p>
-            Describe what is going on in your own words. The answer comes from an AI model. The
-            study does not show which one.
+            Describe what is going on in your own words. {ASSISTANT_NAME}, the AI assistant of this
+            study, answers. Different AI models answer as {ASSISTANT_NAME}, and the study does not
+            show which one.
           </p>
         )}
         {(turns.length > 0 || busy) && (
@@ -331,9 +333,9 @@ export function ChatView({ conversation, earlier }: Props) {
             {turns.map((turn) => (
               <li key={turn.id} className={styles.item}>
                 <div className={styles.turn} data-role={turn.role}>
-                  <p className={styles.speaker}>{turn.role === "user" ? "You" : "Assistant"}</p>
+                  <p className={styles.speaker}>{turn.role === "user" ? "You" : ASSISTANT_NAME}</p>
                   {turn.text.trim() === "" ? (
-                    <p className="muted">The assistant gave no answer to this message.</p>
+                    <p className="muted">{ASSISTANT_NAME} gave no answer to this message.</p>
                   ) : (
                     <p className={styles.text}>{turn.text}</p>
                   )}
@@ -352,7 +354,7 @@ export function ChatView({ conversation, earlier }: Props) {
               // The finished answer is announced from the log when it is complete.
               <li className={styles.item} aria-hidden="true">
                 <div className={styles.turn} data-role="assistant">
-                  <p className={styles.speaker}>Assistant</p>
+                  <p className={styles.speaker}>{ASSISTANT_NAME}</p>
                   <p className={styles.text}>{streaming}</p>
                 </div>
               </li>
@@ -363,7 +365,7 @@ export function ChatView({ conversation, earlier }: Props) {
 
       {busy && (
         <div className={styles.writing}>
-          <p role="status">The assistant is writing an answer.</p>
+          <p role="status">{ASSISTANT_NAME} is writing an answer.</p>
           <button type="button" className="button button-secondary" onClick={stop}>
             Stop the answer
           </button>
