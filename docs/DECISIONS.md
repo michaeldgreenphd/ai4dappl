@@ -336,3 +336,11 @@ Limits: the replies of the demo are scripted, and the fixtures were captured wit
 ## F74. Apply the type rules to the whole table
 
 The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.
+
+## F77. Keep the source with each count
+
+Audit rows 05 and 10, rules 21 to 24 and 33. A table can be read apart from the banner. Put “Synthetic demo data” in the caption and beside counts outside tables. Distinguish records in this browser from the fixed figures for all dates at capture. The demo has no separate seed set to include, so omit that choice on Results, Agreement and Export. Keep the seed controls in the full application.
+
+Keep one zero-based scale for category counts. List each safety grade above its count. The keyed strip repeated the counts and required looking up the meaning of three marks.
+
+Prefix demo downloads with `synthetic-demo-`. The backend defines the JSONL record, so preserve its bytes and warn that a copy without the filename loses this disclosure. A synthetic demonstration of a reviewer is not evidence of clinical performance.

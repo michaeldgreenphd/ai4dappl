@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
+import { DataSource } from "@/components/DataSource";
 import { PageHeader } from "@/components/PageHeader";
 import { plural } from "@/lib/format";
 import { navFor } from "@/lib/roles";
@@ -76,6 +77,7 @@ export async function adminOverviewScreen(api: ApiClient): Promise<ReactNode> {
   return (
     <>
       <PageHeader title="What needs attention?" />
+      <DataSource />
       <ul className={styles.attention}>
         {items.map((item) => (
           <li key={item.text} className={item.count === 0 ? styles.none : undefined}>

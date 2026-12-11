@@ -1410,7 +1410,7 @@ async function exportDownload(state: DemoState, id: string | undefined): Promise
     status: 200,
     headers: {
       "content-type": "application/x-ndjson",
-      "content-disposition": `attachment; filename="${name}"`,
+      "content-disposition": `attachment; filename="synthetic-demo-${name}"`,
     },
   });
 }

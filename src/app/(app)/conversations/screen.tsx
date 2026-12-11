@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
+import { DataSource, TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
@@ -134,6 +135,7 @@ export async function conversationsScreen(
         )}
       </nav>
 
+      {data !== undefined && shown === 0 && <DataSource />}
       {data === undefined ? (
         <p className="notice notice-error" role="alert">
           <span className="notice-title">Not loaded.</span> The list could not be loaded. Reload the
@@ -163,10 +165,10 @@ export async function conversationsScreen(
         <>
           <TableScroll label="Conversations" wide>
             <table className="table">
-              <caption>
+              <TableCaption>
                 {count}, the newest first.
                 {total > shown ? ` This page shows ${offset + 1} to ${offset + shown}.` : ""}
-              </caption>
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Conversation</th>

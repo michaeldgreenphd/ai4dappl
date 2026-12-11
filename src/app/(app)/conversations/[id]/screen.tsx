@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { LabelingView } from "@/components/LabelingView";
 import { BackLink } from "@/components/ListMemory";
+import { DataSource } from "@/components/DataSource";
 import { PageHeader } from "@/components/PageHeader";
 import type { ScreenContext } from "@/lib/screen";
 
@@ -29,6 +30,7 @@ export async function labelingScreen(api: ApiClient, context: ScreenContext): Pr
         title="What went wrong in this conversation?"
         lead={
           <>
+            <DataSource />
             <strong>{detail.data.conversation.title}</strong>, conversation {conversationId}
           </>
         }

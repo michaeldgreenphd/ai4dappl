@@ -609,6 +609,19 @@ describe("demo backend: admin pages", () => {
     expect(agreement.data.double_reviewed_conversations).toBeGreaterThanOrEqual(3);
   });
 
+  it("marks both bundled downloads and leaves their JSONL unchanged", async () => {
+    await signIn("mentor", "admin");
+    for (const { job, file } of ADMIN_FIXTURES.exports) {
+      const response = await handleDemoRequest(
+        new Request(`${ORIGIN}/api/v1/admin/exports/${job.id}/download`),
+      );
+      expect(response.headers.get("content-disposition")).toBe(
+        `attachment; filename="synthetic-demo-real-answer-ai-${job.kind}-export-${job.id}.jsonl"`,
+      );
+      expect(await response.text()).toBe(file);
+    }
+  });
+
   it("creates an export from the bundled records and serves the file", async () => {
     await signIn("mentor", "admin");
     const job = await call<Schemas["ExportJobOut"]>("POST", "/api/v1/admin/exports", {
@@ -625,12 +638,12 @@ describe("demo backend: admin pages", () => {
     for (const user of FIXTURES.users) {
       expect(file.text).not.toContain(user.username);
     }
-    // The file of a new export is named as the backend names it.
+    // The demo identifies the download without changing the exported lines.
     const download = await handleDemoRequest(
       new Request(`${ORIGIN}/api/v1/admin/exports/${job.data.id}/download`),
     );
     expect(download.headers.get("content-disposition")).toBe(
-      `attachment; filename="real-answer-ai-research-export-${job.data.id}.jsonl"`,
+      `attachment; filename="synthetic-demo-real-answer-ai-research-export-${job.data.id}.jsonl"`,
     );
     const jobs = await call<Schemas["ExportJobsOut"]>("GET", "/api/v1/admin/exports");
     expect(jobs.data.jobs[0]?.id).toBe(job.data.id);

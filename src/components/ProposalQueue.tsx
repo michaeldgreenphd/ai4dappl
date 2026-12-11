@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
+import { DataSource } from "@/components/DataSource";
 import { plural } from "@/lib/format";
 import { useRefresh } from "@/lib/refresh";
 
@@ -261,6 +262,7 @@ export function ProposalQueue({
         ) : (
           <>
             <p className="reading">
+              <DataSource />
               Draft version {versions.draft.version} adds {added.length}{" "}
               {plural(added.length, "category", "categories")} to version {versions.live?.version}:{" "}
               {added.join("; ")}. Labelers keep using version {versions.live?.version} until you
