@@ -19,6 +19,7 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 
 ### M2. Upload and labeling
 - Upload page in three steps: paste or choose a transcript (pasted text, JSON, CSV); check the preview that the backend parsed, with editable titles, speakers and text; resolve the PHI check and save. The findings of the PHI check are marked in the preview. The uploader redacts them or confirms that the text is synthetic or de-identified. A save that the backend blocks (409) shows the backend's findings.
+- F76 covers audit 02 to 04. An edit requires a new check and new decisions. Replacing the source removes the preview. Add more clears both permissions. In Chromium at 390, 768, 1440 and 720 CSS pixels with scale 2 for the last size, 9 of 9 upload checks passed in the static demo, up from 6 of 9. All 6 redaction checks passed before and after. Only synthetic examples were tested.
 - Conversation list with filters (all, not labeled by you, labeled by you; source).
 - Labeling view: the conversation on the left, the taxonomy on the right grouped by layer. A label points to the whole conversation, to one turn or to two turns. A two-sided category shows its directions, and the backend's message appears when a direction is missing.
 - Taxonomy reference page with the reader's own proposals, and the form for proposing a category.
@@ -136,5 +137,3 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 ### Audit and type tokens
 
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
-
-F74 verification. At 32fb2f0 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.

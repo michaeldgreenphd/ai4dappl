@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { type ChangeEvent, type ReactNode, useState } from "react";
+import { type ChangeEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
+import { DEMO_MODE } from "@/lib/demo";
 import { plural } from "@/lib/format";
 
 import styles from "./UploadFlow.module.css";
@@ -12,6 +13,11 @@ type Format = "text" | "json" | "csv";
 type Draft = Schemas["ConversationChecked"];
 type Finding = Schemas["PhiFinding"];
 type Resolution = Schemas["UploadIn"]["phi_resolution"];
+type Problem = { message: string; target: string; action: string };
+
+function DemoLine() {
+  return DEMO_MODE ? <span className={styles.demo}>Synthetic demo data</span> : null;
+}
 
 const FORMATS: { value: Format; label: string; hint: string }[] = [
   {
@@ -93,9 +99,45 @@ export function UploadFlow() {
   const [resolution, setResolution] = useState<Resolution>("none");
   const [allowResearch, setAllowResearch] = useState(false);
   const [allowTraining, setAllowTraining] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Problem | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
+  const busy = pending !== null;
   const [saved, setSaved] = useState<Schemas["UploadOut"] | null>(null);
+  const summary = useRef<HTMLDivElement>(null);
+  const previewHeading = useRef<HTMLHeadingElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const checked = conversations !== null && !edited;
+  const redacted = resolution === "redacted";
+
+  useEffect(() => {
+    if (checked) previewHeading.current?.focus();
+  }, [checked, redacted]);
+
+  useEffect(() => {
+    if (error) summary.current?.focus();
+  }, [error]);
+
+  // Permissions and any decision about a finding cover one preview only.
+  function clearChoices() {
+    setResolution("none");
+    setAllowResearch(false);
+    setAllowTraining(false);
+    setError(null);
+  }
+
+  function discardPreview() {
+    clearChoices();
+    setConversations(null);
+    setEdited(false);
+    setEditing(null);
+    setWarnings([]);
+    setFindingsCount(0);
+  }
+
+  function changedPreview() {
+    clearChoices();
+    setEdited(true);
+  }
 
   function showChecked(result: Schemas["ParseOut"]) {
     setConversations(result.conversations);
@@ -104,15 +146,15 @@ export function UploadFlow() {
     setEditing(null);
   }
 
-  async function run(action: () => Promise<void>, failure: string) {
+  async function run(action: () => Promise<void>, progress: string, failure: Problem) {
     setError(null);
-    setBusy(true);
+    setPending(progress);
     try {
       await action();
     } catch {
-      setError(`${failure} The backend cannot be reached.`);
+      setError(failure);
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   }
 
@@ -121,15 +163,18 @@ export function UploadFlow() {
     if (file === undefined) {
       return;
     }
-    const name = file.name.toLowerCase();
-    if (name.endsWith(".json")) {
-      setFormat("json");
-    } else if (name.endsWith(".csv")) {
-      setFormat("csv");
-    } else {
-      setFormat("text");
-    }
-    setContent(await file.text());
+    discardPreview();
+    setContent("");
+    await run(async () => {
+      const text = await file.text();
+      const name = file.name.toLowerCase();
+      setFormat(name.endsWith(".json") ? "json" : name.endsWith(".csv") ? "csv" : "text");
+      setContent(text);
+    }, "Reading the file.", {
+      message: "The file could not be read. Choose another file or paste the transcript.",
+      target: "transcript-file",
+      action: "Choose a file",
+    });
   }
 
   const preview = () =>
@@ -138,14 +183,21 @@ export function UploadFlow() {
         body: { format, content },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "The transcript could not be read."));
+        setError({
+          message: errorMessage(result.error, "The transcript could not be read."),
+          target: "transcript",
+          action: "Check the transcript and format",
+        });
         return;
       }
       setWarnings(result.data.warnings ?? []);
-      setResolution("none");
-      setSaved(null);
+      clearChoices();
       showChecked(result.data);
-    }, "The transcript was not read.");
+    }, "Preparing the preview.", {
+      message: "The preview service could not be reached. Try again.",
+      target: "preview",
+      action: "Return to Preview",
+    });
 
   const check = (redact: boolean) =>
     run(async () => {
@@ -156,18 +208,27 @@ export function UploadFlow() {
         body: { conversations: toDrafts(conversations), redact },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "The check did not run."));
+        setError({
+          message: errorMessage(result.error, "The check did not run."),
+          target: "step-preview",
+          action: "Review the edited text",
+        });
         return;
       }
+      clearChoices();
       showChecked(result.data);
       if (redact) {
         setResolution("redacted");
       }
-    }, "The check did not run.");
+    }, "Checking the preview.", {
+      message: "The check could not reach the service. Try again.",
+      target: "step-save",
+      action: "Return to the check",
+    });
 
   const save = () =>
     run(async () => {
-      if (conversations === null) {
+      if (conversations === null || edited) {
         return;
       }
       const result = await api.POST("/api/v1/admin/uploads", {
@@ -181,8 +242,9 @@ export function UploadFlow() {
       });
       if (result.data !== undefined) {
         setSaved(result.data);
-        setConversations(null);
+        discardPreview();
         setContent("");
+        setFormat("text");
         return;
       }
       if (result.response.status === 409 && result.error !== undefined && "code" in result.error) {
@@ -192,15 +254,31 @@ export function UploadFlow() {
           findings_count: result.error.findings_count,
           warnings: [],
         });
+        setResolution("none");
+        setError({
+          message: errorMessage(result.error, "The upload was not saved."),
+          target: "resolve",
+          action: "Review the possible identifiers",
+        });
+        return;
       }
-      setError(errorMessage(result.error, "The upload was not saved."));
-    }, "The upload was not saved.");
+      const permission = result.response.status === 422 && !allowResearch;
+      setError({
+        message: errorMessage(result.error, "The upload was not saved."),
+        target: permission ? "research" : "step-preview",
+        action: permission ? "Check permission for research" : "Review the preview",
+      });
+    }, "Saving the preview.", {
+      message: "The service did not confirm the save. Check the conversation list before retrying.",
+      target: "step-preview",
+      action: "Return to the preview",
+    });
 
   function update(index: number, change: (draft: Draft) => Draft) {
     setConversations((current) =>
       current === null ? current : current.map((item, i) => (i === index ? change(item) : item)),
     );
-    setEdited(true);
+    changedPreview();
   }
 
   function updateTurn(index: number, turnIndex: number, change: Partial<Draft["turns"][number]>) {
@@ -219,6 +297,7 @@ export function UploadFlow() {
         <p className="notice notice-success" role="status">
           <span className="notice-title">Saved.</span> {count}{" "}
           {plural(count, "conversation was", "conversations were")} added.
+          <DemoLine />
         </p>
         <p className="row">
           <Link className="button" href={`/conversations/${saved.conversation_ids[0]}`}>
@@ -236,9 +315,19 @@ export function UploadFlow() {
 
   return (
     <div className="stack-loose">
+      {error && (
+        <div ref={summary} className="notice notice-error" role="alert" tabIndex={-1}>
+          <p>{error.message}</p>
+          <a className="target" href={`#${error.target}`}>{error.action}</a>
+        </div>
+      )}
       <section className="stack" aria-labelledby="step-transcript">
         <h2 id="step-transcript">1. Paste or choose a transcript</h2>
-        <fieldset className="row">
+        <p className="reading" id="privacy">
+          Preview checks titles and messages for protected health information (PHI) before you save.
+          The check matches patterns. It misses many names and can flag text that identifies no one.
+        </p>
+        <fieldset className="row" disabled={busy}>
           <legend className="label">Format</legend>
           {FORMATS.map((item) => (
             <label key={item.value} className="choice">
@@ -247,7 +336,10 @@ export function UploadFlow() {
                 name="format"
                 value={item.value}
                 checked={format === item.value}
-                onChange={() => setFormat(item.value)}
+                onChange={() => {
+                  discardPreview();
+                  setFormat(item.value);
+                }}
               />
               {item.label}
             </label>
@@ -258,16 +350,26 @@ export function UploadFlow() {
             Transcript
           </label>
           <span className="hint" id="transcript-hint">
-            {currentFormat.hint} Use synthetic or de-identified text only.
+            {currentFormat.hint}{DEMO_MODE && " The demo reads pasted text and JSON only."}
           </span>
+          {error?.target === "transcript" && (
+            <span className={styles.problem} id="source-error">{error.message}</span>
+          )}
           <textarea
             id="transcript"
             className={`textarea ${styles.source}`}
             rows={10}
-            aria-describedby="transcript-hint"
+            disabled={busy}
+            aria-invalid={error?.target === "transcript"}
+            aria-describedby={error?.target === "transcript"
+              ? "privacy transcript-hint source-error" : "privacy transcript-hint"}
             spellCheck={false}
             value={content}
-            onChange={(event) => setContent(event.target.value)}
+            onChange={(event) => {
+              discardPreview();
+              if (fileInput.current) fileInput.current.value = "";
+              setContent(event.target.value);
+            }}
           />
         </div>
         <div className="field">
@@ -275,6 +377,8 @@ export function UploadFlow() {
             Or choose a file (.txt, .json or .csv)
           </label>
           <input
+            ref={fileInput}
+            disabled={busy}
             id="transcript-file"
             className={styles.file}
             type="file"
@@ -282,31 +386,39 @@ export function UploadFlow() {
             onChange={chooseFile}
           />
         </div>
-        <div>
-          <button
-            type="button"
-            className={conversations === null ? "button" : "button button-secondary"}
-            disabled={busy || content.trim() === ""}
-            onClick={preview}
-          >
-            {conversations === null ? "Preview" : "Read the transcript again"}
-          </button>
-        </div>
+        {conversations === null ? (
+          <div>
+            <button
+              type="button"
+              id="preview"
+              className="button"
+              disabled={busy || content.trim() === ""}
+              onClick={preview}
+            >
+              Preview
+            </button>
+          </div>
+        ) : (
+          <p className="hint">
+            Edit the preview below. Changing the source, file or format clears the preview and its choices.
+          </p>
+        )}
       </section>
 
-      {error !== null && conversations === null && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
+      {pending && <p role="status" className="muted">{pending}</p>}
 
       {conversations !== null && (
         <>
           <section className="stack" aria-labelledby="step-preview">
-            <h2 id="step-preview">
+            <h2 id="step-preview" ref={previewHeading} tabIndex={-1}>
               2. Check the preview: {conversations.length}{" "}
               {plural(conversations.length, "conversation", "conversations")}
             </h2>
+            <DemoLine />
+            <p className="reading">
+              {redacted && <strong>Redacted preview. </strong>}
+              Read every title and message. Only this preview will be saved.
+            </p>
             {warnings.length > 0 && (
               <ul className="notice stack-tight">
                 {warnings.map((warning) => (
@@ -329,6 +441,7 @@ export function UploadFlow() {
                       Leave it empty to use the start of the first message.
                     </span>
                     <input
+                      disabled={busy}
                       id={`title-${index}`}
                       className="input"
                       value={conversation.title}
@@ -356,6 +469,7 @@ export function UploadFlow() {
                       Only admins see this. Labelers and reviewers do not.
                     </span>
                     <input
+                      disabled={busy}
                       id={`model-${index}`}
                       className="input"
                       value={conversation.source_model_label ?? ""}
@@ -375,10 +489,11 @@ export function UploadFlow() {
                     return (
                       <li key={key} className={styles.turn} data-role={turn.role}>
                         <div className={styles.turnHead}>
-                          <label className="visually-hidden" htmlFor={`role-${key}`}>
+                          <label htmlFor={`role-${key}`}>
                             Speaker of turn {turnIndex + 1}
                           </label>
                           <select
+                            disabled={busy}
                             id={`role-${key}`}
                             className={`select ${styles.role}`}
                             value={turn.role}
@@ -393,6 +508,7 @@ export function UploadFlow() {
                           </select>
                           <button
                             type="button"
+                            disabled={busy}
                             className={`button-plain ${styles.edit}`}
                             aria-label={
                               editing === key
@@ -405,17 +521,19 @@ export function UploadFlow() {
                           </button>
                         </div>
                         {editing === key ? (
-                          <textarea
-                            className="textarea"
-                            rows={4}
-                            aria-label={`Text of turn ${turnIndex + 1}`}
-                            value={turn.text}
-                            onChange={(event) =>
-                              updateTurn(index, turnIndex, {
-                                text: event.target.value,
-                              })
-                            }
-                          />
+                          <div className="field">
+                            <label htmlFor={`turn-${key}`}>Text of turn {turnIndex + 1}</label>
+                            <textarea
+                              id={`turn-${key}`}
+                              className="textarea"
+                              rows={4}
+                              disabled={busy}
+                              value={turn.text}
+                              onChange={(event) =>
+                                updateTurn(index, turnIndex, { text: event.target.value })
+                              }
+                            />
+                          </div>
                         ) : (
                           <p className={styles.text}>{marked(turn.text, turn.findings ?? [])}</p>
                         )}
@@ -426,10 +544,12 @@ export function UploadFlow() {
                 {conversations.length > 1 && (
                   <button
                     type="button"
+                    disabled={busy}
                     className={`button-plain ${styles.leaveOut}`}
                     onClick={() => {
                       setConversations(conversations.filter((_, i) => i !== index));
-                      setEdited(true);
+                      setEditing(null);
+                      changedPreview();
                     }}
                   >
                     Leave conversation {index + 1} out
@@ -440,13 +560,13 @@ export function UploadFlow() {
           </section>
 
           <section className="stack" aria-labelledby="step-save">
-            <h2 id="step-save">3. Resolve the PHI check and save</h2>
+            <h2 id="step-save" tabIndex={-1}>3. Resolve the PHI check and save</h2>
             {edited ? (
               <div className="notice stack-tight">
-                <p>You changed the text since the last PHI check.</p>
+                <p>The preview changed. Check it again before choosing permissions and saving.</p>
                 <button
                   type="button"
-                  className="button button-secondary"
+                  className="button"
                   disabled={busy}
                   onClick={() => check(false)}
                 >
@@ -454,7 +574,8 @@ export function UploadFlow() {
                 </button>
               </div>
             ) : findingsCount > 0 ? (
-              <div className="notice notice-warning stack">
+              <div className="notice notice-warning stack" id="resolve" tabIndex={-1}>
+                <DemoLine />
                 <p>
                   <strong>
                     The PHI check found {findingsCount} possible{" "}
@@ -473,14 +594,17 @@ export function UploadFlow() {
                     Redact all {findingsCount}
                   </button>
                 </div>
-                <fieldset className="stack-tight">
+                <fieldset className="stack-tight" disabled={busy}>
                   <legend className="label">Or confirm what the text is</legend>
                   <label className="choice">
                     <input
                       type="radio"
                       name="resolution"
                       checked={resolution === "confirmed_synthetic"}
-                      onChange={() => setResolution("confirmed_synthetic")}
+                      onChange={() => {
+                        setResolution("confirmed_synthetic");
+                        if (error?.target === "resolve") setError(null);
+                      }}
                     />
                     The text is synthetic. It does not describe a real person.
                   </label>
@@ -489,7 +613,10 @@ export function UploadFlow() {
                       type="radio"
                       name="resolution"
                       checked={resolution === "confirmed_deidentified"}
-                      onChange={() => setResolution("confirmed_deidentified")}
+                      onChange={() => {
+                        setResolution("confirmed_deidentified");
+                        if (error?.target === "resolve") setError(null);
+                      }}
                     />
                     The text is de-identified. What the check found does not identify a person.
                   </label>
@@ -497,39 +624,44 @@ export function UploadFlow() {
               </div>
             ) : (
               <p className="notice">
-                The PHI check found nothing
-                {resolution === "redacted" ? " after the redaction" : ""}. The check matches
-                patterns and misses many names, so read the text yourself before you save.
+                The PHI check found no matches{redacted ? " after redaction" : ""}.
+                This does not establish that the text is de-identified.
               </p>
             )}
 
-            <fieldset className="stack-tight">
+            <fieldset className="stack-tight" disabled={busy || edited}>
               <legend className="label">Permitted use</legend>
+              {error?.target === "research" && (
+                <span id="research-error" className={styles.problem}>{error.message}</span>
+              )}
               <label className="choice">
                 <input
                   type="checkbox"
+                  id="research"
+                  aria-describedby={error?.target === "research" ? "research-error" : undefined}
+                  aria-invalid={error?.target === "research"}
                   checked={allowResearch}
-                  onChange={(event) => setAllowResearch(event.target.checked)}
+                  onChange={(event) => {
+                    setAllowResearch(event.target.checked);
+                    if (!event.target.checked) setAllowTraining(false);
+                    if (error?.target === "research") setError(null);
+                  }}
                 />
                 These conversations may be used for research. Needed to save.
               </label>
               <label className="choice">
                 <input
                   type="checkbox"
+                  disabled={!allowResearch}
                   checked={allowTraining}
                   onChange={(event) => setAllowTraining(event.target.checked)}
                 />
-                They may also be included in datasets for training models.
+                They may also be included in datasets for training models. Optional.
               </label>
             </fieldset>
 
-            {error !== null && (
-              <p className="notice notice-error" role="alert">
-                {error}
-              </p>
-            )}
             <div>
-              <button type="button" className="button" disabled={busy} onClick={save}>
+              <button type="button" className="button" disabled={busy || edited} onClick={save}>
                 Save {conversations.length}{" "}
                 {plural(conversations.length, "conversation", "conversations")}
               </button>

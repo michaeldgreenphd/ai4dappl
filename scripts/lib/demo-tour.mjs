@@ -60,8 +60,20 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByText(/simplified parser/).waitFor();
     await page.getByLabel(/may be used for research/).check();
     await page.getByRole("button", { name: "Save 1 conversation" }).click();
-    await page.getByRole("alert").first().waitFor();
+    await page.getByRole("main").getByRole("alert").waitFor();
     await visit("04-upload-blocked");
+    await page.getByLabel(/The text is synthetic/).check();
+    await page.getByRole("button", { name: "Edit the text of turn 1" }).click();
+    await page.getByLabel("Text of turn 1").fill("Synthetic test at changed@example.com.");
+    await page.getByRole("button", { name: "Finish editing turn 1" }).click();
+    await visit("46-upload-edited");
+    await page.getByRole("button", { name: "Check again" }).click();
+    await page.getByRole("button", { name: "Redact all 1" }).click();
+    await page.getByText(/Redacted preview/).waitFor();
+    await visit("47-upload-redacted");
+    await page.getByLabel("Transcript", { exact: true }).fill("User: A different synthetic question.");
+    await page.getByRole("button", { name: "Preview" }).waitFor();
+    await visit("48-upload-new-source");
   });
   await step("conversations", async () => {
     await open("/conversations/");
