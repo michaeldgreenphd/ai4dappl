@@ -128,7 +128,7 @@ type Props = {
 export function ReviewView({ detail, taxonomy, nextId }: Props) {
   const existing = detail.review;
   const [labels, setLabels] = useState(detail.labels);
-  const { selected, toggle, clear } = useTurnSelection();
+  const { selected, toggle, clear, categoryRef, chooseCategory } = useTurnSelection();
   const [safety, setSafety] = useState<Review["safety_grade"] | null>(
     existing?.safety_grade ?? null,
   );
@@ -220,6 +220,7 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
 
   const panel = (
     <LabelPanel
+      categoryRef={categoryRef}
       taxonomy={taxonomy}
       conversationId={detail.conversation.id}
       turns={detail.conversation.turns}
@@ -246,6 +247,7 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
           labels={labels}
           selected={detail.open_for_review ? selected : []}
           onToggle={detail.open_for_review ? toggle : undefined}
+          onLabel={detail.open_for_review ? chooseCategory : undefined}
         />
       </EvidencePane>
       <div className={layout.side}>

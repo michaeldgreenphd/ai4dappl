@@ -373,6 +373,14 @@ Audit 07, rules 10, 27 and 38. Chat and consent show a link to call 911 for a U.
 
 Rules 01, 02, 09 and 36. Speaker names and turns share the 68ch reading column with the message field. A rule separates turns. The transcript preserves the original text and line breaks at the body size. No reading test with people has taken place.
 
+## F79. Attach the reviewer’s notes to the source turns
+
+Rules 33 and 36 require attribution without exposing another reviewer or the model. The conversation and review endpoints return the signed-in reader’s labels. Each note says “You” and shows the supplied code, name, direction when present and severity. A label for two turns appears beside both and names both turns. The index retains one removal action and the rationale for each saved label. Whole-conversation notes have a separate heading. The original words and red flags stay in the transcript.
+
+The transcript reserves a 12rem margin when it has turn labels and at least 36rem of space beside the rubric. That leaves at least 20rem for source text after padding and the gap. Below that threshold notes follow the cited turn. The same order applies when the rubric stacks below the transcript. The text retains the 68ch limit.
+
+Rules 20 and 28 guide focus. Up and Down move among turn buttons. L on a turn includes it in the selection and focuses the open or first category. Up and Down on a category move among categories. Its layer letter reaches the first category in that layer. These keys have no effect in text fields. The shortcut returns focus to the originating turn only after a confirmed save. Ordinary Tab and button activation remain available.
+
 ## F80. Compare label frequencies only within the paired cohort
 
 For audit 13 and rules 21 to 24, ask how often either reviewer used each code. The length represents both plus first only plus second only, counted once per paired conversation. Use the same zero and endpoint for each panel. Keep the exact table and a direct link to it. A label frequency is not a rate of confirmed errors. Both bounds and the interval explanation come from the backend. If a bound is absent, show the reason. Do not compute agreement in the client. Rule 33 keeps the source on every panel.

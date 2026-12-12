@@ -286,6 +286,46 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
     await visit("30-review-completed");
   });
 
+  // Keep the grade controls out of the tab sequence when labeling in review.
+  const labelTurn = async (code) => {
+    const turn = page.getByRole("button", { name: "Select turn 2", exact: true });
+    if (!(await turn.evaluate((button) => button === document.activeElement))) {
+      throw new Error("Expected keyboard focus on turn 2");
+    }
+    const choose = code === "A3" ? ["ArrowDown", "ArrowDown"] : ["b"];
+    const options = ["Tab", "Tab", "ArrowDown", "Tab", "ArrowDown", "Tab", "Tab"];
+    for (const key of ["l", ...choose, "Enter", ...options]) await page.keyboard.press(key);
+    const submit = page.getByRole("button", { name: `Add label ${code}` });
+    if (!(await submit.evaluate((button) => button === document.activeElement))) {
+      throw new Error(`Could not reach the save button for ${code}`);
+    }
+    await page.keyboard.press("Enter");
+    const note = page.getByRole("note", { name: `Your ${code} label for turn 2` });
+    await note.filter({ hasText: /Under.*You · Severity 2/ }).waitFor();
+    if (!(await turn.evaluate((button) => button === document.activeElement))) {
+      throw new Error(`Focus did not return to turn 2 after saving ${code}`);
+    }
+  };
+  await step("annotated conversation", async () => {
+    await open("/conversations/4/");
+    await page.getByRole("button", { name: "Select turn 1", exact: true }).press("ArrowDown");
+    await labelTurn("A3");
+    await labelTurn("B1");
+    await page.reload();
+    for (const code of ["A3", "B1"]) {
+      await page.getByRole("note", { name: `Your ${code} label for turn 2` }).waitFor();
+    }
+    await visit("49-annotated-conversation");
+  });
+  await step("annotated review", async () => {
+    await open("/review/8/");
+    await page.getByRole("button", { name: "Select turn 1", exact: true }).press("Space");
+    await page.keyboard.press("ArrowDown");
+    await labelTurn("A3");
+    await page.getByRole("note", { name: "Your A3 label for turn 1" }).waitFor();
+    await visit("50-annotated-review");
+  });
+
   // The pages of a tester.
   await step("chat", async () => {
     await signOut();

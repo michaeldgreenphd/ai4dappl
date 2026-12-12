@@ -61,3 +61,45 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.keys,
+.whole {
+  margin-bottom: var(--space-3);
+}
+
+.notes,
+.whole {
+  display: grid;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  align-self: start;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--border);
+}
+
+/* Keep the notes beside the source only when the reading column still has
+   20rem after the note column, the gap and the padding. */
+@media (min-width: 60rem) {
+  .transcript {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 36rem) {
+    .transcript[data-annotated] .turn {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--width-row-heading);
+      gap: var(--space-4);
+    }
+
+    .notes {
+      margin: 0;
+      border-top: none;
+      border-left: var(--border);
+      padding: 0 0 0 var(--space-3);
+    }
+  }
+}

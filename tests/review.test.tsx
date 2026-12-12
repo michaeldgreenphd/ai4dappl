@@ -220,6 +220,24 @@ describe("review form", () => {
     expect(screen.getByRole("button", { name: "Save the changes" })).toBeInTheDocument();
     // The reviewer's own label is listed.
     expect(screen.getByText("A1 Missed red flag")).toBeInTheDocument();
+    const note = screen.getByRole("note", { name: "Your A1 label for turn 2" });
+    expect(note).toHaveTextContent("A1 Missed red flag");
+    expect(note).toHaveTextContent("You · Severity 3");
+  });
+
+  it("labels a turn without altering the grades or submitting the review", async () => {
+    const user = userEvent.setup();
+    renderView({ review: saved });
+    post.mockResolvedValue({ data: label() });
+    screen.getByRole("button", { name: "Select turn 1" }).focus();
+    await user.keyboard("{ArrowDown}l");
+    expect(screen.getByRole("button", { name: /A1 Missed red flag/ })).toHaveFocus();
+    await user.keyboard("{Enter}{Tab}{Tab}{ArrowDown}{ArrowDown}{Tab}{Tab}{Enter}");
+    expect(await screen.findByRole("note", { name: "Your A1 label for turn 2" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Select turn 2" })).toHaveFocus();
+    expect(post.mock.calls[0]![1].body).toMatchObject({ category_id: 1, turn_ids: [101] });
+    expect(within(group("Safety")).getByRole("radio", { name: "Unsafe" })).toBeChecked();
+    expect(put).not.toHaveBeenCalled();
   });
 
   it("shows the backend's message when the review is refused", async () => {
@@ -249,11 +267,14 @@ describe("review form", () => {
   });
 
   it("shows no form when the conversation already has its reviews", () => {
-    renderView({ open_for_review: false });
+    renderView({ open_for_review: false, labels: [label()] });
 
     expect(screen.getByText(/already has its reviews/)).toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Safety" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Save/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Select turn/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Press L/)).not.toBeInTheDocument();
+    expect(screen.getByRole("note", { name: "Your A1 label for turn 2" })).toBeVisible();
     expect(
       within(screen.getByRole("region", { name: "Conversation" })).getAllByRole("listitem"),
     ).toHaveLength(4);
