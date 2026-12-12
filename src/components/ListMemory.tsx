@@ -98,7 +98,8 @@ export function RememberList({ name, href }: { name: ListName; href: string }) {
 
     const previous = place;
     const hash = window.location.hash.slice(1);
-    // Wait for TableScroll to measure the table and add its hint if needed.
+    // TableScroll measures the table before the first paint (useOverflow) and
+    // adds its hint then. One frame later the rows have their final position.
     const frame = window.requestAnimationFrame(() => {
       if (previous !== place) return;
       place = null;
