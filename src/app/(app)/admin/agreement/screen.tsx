@@ -122,8 +122,8 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
               {layers.map((layer) => (
                 <tbody key={layer}>
                   <tr>
-                    <th scope="colgroup" colSpan={6} className={styles.group}>
-                      Layer {layer}
+                    <th scope="rowgroup" colSpan={6} className={styles.group}>
+                      <span>Layer {layer}</span>
                     </th>
                   </tr>
                   <CategoryRows

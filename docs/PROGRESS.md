@@ -185,3 +185,9 @@ The demo tour checks both labels on one turn in state 49 and one label on two tu
 ### Return to the list or queue
 
 F85 addresses audit row 17. The browser keeps the previous position for one trip in the same tab. The link back keeps the current record identifiable after a reload. Demo tour state 57 checks that an uploaded conversation returns to the same filtered list, focused within one pixel of its earlier height. State 58 checks that review 8 receives focus in the saved section after leaving the waiting queue. Component tests cover filters and page together, reordered records, missing rows and invalid stored paths.
+
+### Table context
+
+F83 addresses audit 15. The viewport captures named `48-agreement-scrolled.png` compare Agreement with the A8 kappa cell centered vertically, at the right edge of the table. At 320px, 390px and the 720px zoom approximation, the visible row and column headings went from 0 of 2 to 2 of 2. At 768px both were visible before and after. The value was visible throughout. The full-page tour also checks this state as `48-agreement-context`.
+
+The first F83 access check found six covered links during Shift+Tab. After aligning on focus, the check passed over 121 states at three widths, 2,771 controls and 2,803 stops.

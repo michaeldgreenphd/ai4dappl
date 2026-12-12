@@ -2025,6 +2025,140 @@ date,commit,metric,screen,value,method
 2026-12-11,b095a4e,return_focus,57-return-to-list,5,Same filter and row within 1 CSS px on 5 of 5 widths
 2026-12-11,b095a4e,return_focus,58-return-to-queue,5,Restored focus in Saved on all 5 widths
 2026-12-11,95f5567,export_schemas,export,2,Backend NDJSON response with link to the ExportRecord schema on both routes
+2026-12-11,245ff8c,js_gzip_kb,local-login,183.171,"Unique responses, gzip 9, median of 3"
+2026-12-11,245ff8c,cls,local-login,0.00043195,"Largest shift window, median of 3"
+2026-12-11,245ff8c,axe_critical,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,05-conversations,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,05-conversations,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,05-conversations,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,05-conversations,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,05-conversations,21,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,05-conversations,2,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,05-conversations,14,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,05-conversations,1,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,10-admin-taxonomy,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,10-admin-taxonomy,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,10-admin-taxonomy,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,10-admin-taxonomy,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,10-admin-taxonomy,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,10-admin-taxonomy,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,10-admin-taxonomy,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,10-admin-taxonomy,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,10-admin-taxonomy,19,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,10-admin-taxonomy,4,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,10-admin-taxonomy,12,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,10-admin-taxonomy,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,11-admin-agreement,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,11-admin-agreement,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,11-admin-agreement,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,11-admin-agreement,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,11-admin-agreement,21,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,11-admin-agreement,2,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,11-admin-agreement,12,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,11-admin-agreement,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,12-admin-models,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,12-admin-models,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,12-admin-models,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,12-admin-models,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,12-admin-models,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,12-admin-models,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,12-admin-models,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,12-admin-models,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,12-admin-models,19,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,12-admin-models,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,12-admin-models,13,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,12-admin-models,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,13-admin-safety,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,13-admin-safety,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,13-admin-safety,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,13-admin-safety,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,13-admin-safety,5.96,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,13-admin-safety,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,13-admin-safety,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,13-admin-safety,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,13-admin-safety,19,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,13-admin-safety,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,13-admin-safety,13,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,13-admin-safety,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,14-admin-results,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,14-admin-results,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,14-admin-results,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,14-admin-results,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,14-admin-results,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,14-admin-results,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,14-admin-results,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,14-admin-results,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,14-admin-results,23,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,14-admin-results,2,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,14-admin-results,10,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,14-admin-results,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,15-admin-export,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,15-admin-export,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,15-admin-export,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,15-admin-export,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,15-admin-export,19,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,15-admin-export,4,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,15-admin-export,12,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,15-admin-export,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,17-review-queue,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,17-review-queue,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,17-review-queue,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,17-review-queue,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,17-review-queue,22,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,17-review-queue,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,17-review-queue,12,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,17-review-queue,1,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,axe_critical,35-results-categories,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_serious,35-results-categories,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_moderate,35-results-categories,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,axe_minor,35-results-categories,0,axe 4.14.0 rules at 1440
+2026-12-11,245ff8c,min_text_contrast,35-results-categories,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,35-results-categories,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,35-results-categories,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,35-results-categories,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,35-results-categories,23,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,35-results-categories,2,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,35-results-categories,10,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,35-results-categories,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,min_text_contrast,48-agreement-context,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,245ff8c,overflow_px,48-agreement-context,0,"Max document excess, all captures"
+2026-12-11,245ff8c,tabular_missing,48-agreement-context,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,245ff8c,synthetic_missing,48-agreement-context,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,245ff8c,rules_pass,48-agreement-context,21,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_fail,48-agreement-context,2,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_na,48-agreement-context,12,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,rules_untested,48-agreement-context,3,Rule IDs in docs/astra/audit/after/tables/rules.csv
+2026-12-11,245ff8c,table_context,agreement-390,2,A8 row and kappa header visible when cell centered
+2026-12-11,245ff8c,table_context,agreement-320,2,Both labels visible
+2026-12-11,245ff8c,table_context,agreement-768,2,Both labels visible
+2026-12-11,245ff8c,table_context,agreement-zoom,2,Both labels visible
+2026-12-11,245ff8c,scroll_y,agreement-390,837,CSS pixels to center A8
+2026-12-11,245ff8c,scroll_y,agreement-320,1157,CSS pixels to center A8
+2026-12-11,245ff8c,scroll_y,agreement-768,393,CSS pixels to center A8
+2026-12-11,245ff8c,scroll_y,agreement-zoom,776,CSS pixels to center A8
+2026-12-11,32fb2f0,scroll_y,agreement-320,773,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-320,0,Visible A8 row and kappa header out of 2
+2026-12-11,32fb2f0,scroll_y,agreement-390,677,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-390,0,Visible A8 row and kappa header out of 2
+2026-12-11,32fb2f0,scroll_y,agreement-768,393,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-768,2,Visible A8 row and kappa header out of 2
+2026-12-11,32fb2f0,scroll_y,agreement-zoom,712,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-zoom,0,Visible A8 row and kappa header out of 2
 2026-12-11,ede1e19,js_gzip_kb,local-login,183.193,"Unique responses, gzip 9, median of 3"
 2026-12-11,ede1e19,cls,local-login,0.00043195,"Largest shift window, median of 3"
 2026-12-11,ede1e19,axe_critical,15-admin-export,0,axe 4.14.0 rules at 1440

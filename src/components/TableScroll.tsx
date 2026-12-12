@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useEffect, useId, useRef } from "react";
 
 import { useOverflow } from "@/lib/useOverflow";
 
@@ -27,12 +27,46 @@ export function TableScroll({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const overflowing = useOverflow(ref, "x");
+  const hint = useId();
+
+  // A horizontal scroll area becomes the containing scrollport for sticky
+  // cells on both axes. Keep the page as the only vertical scrollbar and
+  // move the original header within the bounds of the table.
+  useEffect(() => {
+    const table = ref.current?.querySelector("table");
+    const head = table?.tHead;
+    if (!overflowing || !table || !head) return;
+
+    const align = () => {
+      const top = table.getBoundingClientRect().top + head.offsetTop;
+      const limit = table.offsetHeight - head.offsetTop - head.offsetHeight;
+      const shift = Math.max(0, Math.min(-top, limit));
+      head.style.transform = shift ? `translateY(${shift}px)` : "";
+    };
+
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(document.body);
+    observer.observe(table);
+    observer.observe(head);
+    // Shift+Tab can scroll the page before the next scroll event. Place the
+    // heading immediately so its previous position cannot cover the new focus.
+    table.addEventListener("focusin", align);
+    window.addEventListener("scroll", align, { passive: true });
+    return () => {
+      observer.disconnect();
+      table.removeEventListener("focusin", align);
+      window.removeEventListener("scroll", align);
+      head.style.transform = "";
+    };
+  }, [overflowing]);
 
   return (
     <div className={styles.wrap}>
       {overflowing === true && (
-        <p className={`muted ${styles.hint}`}>
-          This table is wider than the screen. Scroll it sideways to see every column.
+        <p id={hint} className={`muted ${styles.hint}`}>
+          This table is wider than the screen. Scroll sideways or focus the table and use the arrow
+          keys.
         </p>
       )}
       <div
@@ -42,7 +76,9 @@ export function TableScroll({
         // A table that fits needs no scroll area. Without one, its column
         // headings can stay in view while the page scrolls.
         data-fits={overflowing === false ? "true" : undefined}
-        {...(overflowing === true ? { role: "region", "aria-label": label, tabIndex: 0 } : {})}
+        {...(overflowing === true
+          ? { role: "region", "aria-label": label, "aria-describedby": hint, tabIndex: 0 }
+          : {})}
       >
         {children}
       </div>

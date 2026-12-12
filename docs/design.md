@@ -70,7 +70,7 @@ The radio buttons and checkboxes are drawn by the stylesheet and not by the brow
 | `Wordmark` | the product name in the sidebar and as the heading of the login page: the name in the strong weight, its last word in the regular weight and the secondary text color; type only, no logo |
 | `useUnsavedWarning` | asks before a person leaves a review with changes that are not saved |
 
-Tables: the column headings stay in view while a table that fits the screen scrolls with the page. Inside a scroll area, at narrow widths, they do not (`docs/design-pass.md`, check 11). The standard row is 48px with 16px text. The compact variant (40px, 14px) is used once, for the count of labels by model and category on the results page. It has not been tested with users (rule 16 asks for that test). Conversation text, rubric text and dosing text never use it.
+Tables keep column headings in view while the page scrolls. A table that fits uses sticky headings. When the table overflows, `TableScroll` moves the same headings vertically and reserves at most two fifths of the visible width for the record label. A keyboard user can focus the area and use the arrow keys (F83). The standard row is 48px with 16px text. The compact variant (40px, 14px) is used once, for the count of labels by model and category on the results page. It has not been tested with users (rule 16 asks for that test). Conversation text, rubric text and dosing text never use it.
 
 Missing values are written in words: "Not defined", "Not applicable", "Not graded", "No labels", "No review yet, so no grades", "Not published", "No note", "Not available".
 

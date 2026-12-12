@@ -403,6 +403,16 @@ On the full server each panel now also names the seed filter from the returned c
 
 Rules 23, 32 and 33 and audit 05. Before export, restate permissions, review status and sources and link back to the chosen purpose. The generated ExportRecord now describes a line of the NDJSON file. Use it for the bundled demo filter and integration test. Do not change backend eligibility, infer a size before creation or add a field for demo data. Keep the synthetic filename. Validate actual downloads against the backend serialization model separately.
 
+## F83. Retain the record and column on a wide table
+
+Audit 15, rules 14 to 17 and 28. A horizontally scrolling area changes where sticky headings stop. For that area only, move the original table head as the page scrolls and stop at the last row. A table that fits still uses the browser's sticky headings. Keep one native table and one vertical scrollbar. This preserves the caption, names, cell associations and tab order. The layer and source headings describe groups of rows in each table body, so they have row group scope.
+
+Reserve up to 40% of a narrow table for the record label. The two numeric columns at the end of the agreement table can share the remaining 60%. At 320px, a 192px label would leave 96px for both measurements. Use the same minimum before and after overflow detection. In the first test, changing the minimum after detection made the Models table alternate between 821 and 736px at a viewport width of 768px. Allow text labels to wrap. Keep room beside the pinned cells for the focus ring and describe the arrow keys from the scroll region.
+
+The trade is taller rows. With A8 centered at 390px, the page scrolled 837px instead of 677px. The check covers Chromium with synthetic records. It does not measure human reading speed, other browser engines or screen reader behavior.
+
+Rule 28 also applies between browser events. In the first run, the column header covered six links on backward Tab navigation. Moving up the list can scroll the page before the next scroll event. Align the header on focus inside the table as well as on scroll. Keep the browser's own focus order and scroll position.
+
 ## F85. Return to the record in the list
 
 Rule 20 calls for the same filters, order, page, scroll position and selected record after review. The existing list address retains the page and filters. Both lists have a fixed order. The return link adds the current numeric record ID as a fragment. This also identifies a review that moved from waiting to saved. A thicker underline and a tint mark the linked record after focus moves (rules 08 and 28).

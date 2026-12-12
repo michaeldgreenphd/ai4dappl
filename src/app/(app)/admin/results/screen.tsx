@@ -66,8 +66,8 @@ function ModelGroups({
     ({ kind, heading }) => (
       <tbody key={kind}>
         <tr>
-          <th scope="colgroup" colSpan={columns} className={styles.group}>
-            {heading}
+          <th scope="rowgroup" colSpan={columns} className={styles.group}>
+            <span>{heading}</span>
           </th>
         </tr>
         {rows.filter((row) => row.kind === kind).map((row) => children(row))}

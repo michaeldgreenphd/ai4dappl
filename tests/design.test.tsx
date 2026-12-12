@@ -80,8 +80,59 @@ describe("scroll area of a table", () => {
 
     const area = screen.getByRole("region", { name: "Synthetic rows" });
     expect(area).toHaveAttribute("tabindex", "0");
+    expect(area).toHaveAccessibleDescription(/use the arrow keys/);
     expect(within(area).getByRole("table")).toBeInTheDocument();
     expect(screen.getByText(/This table is wider than the screen/)).toBeInTheDocument();
+  });
+
+  it("moves the original column headings and stops at the table boundary", () => {
+    stubWidths(900, 320);
+    const { unmount } = render(
+      <TableScroll label="Synthetic scores" wide>
+        <table>
+          <caption>Scores by record</caption>
+          <thead>
+            <tr>
+              <th scope="col">Record</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <a href="#record">A8</a>
+              </th>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </TableScroll>,
+    );
+    const table = screen.getByRole("table") as HTMLTableElement;
+    const head = table.tHead!;
+    const top = vi.spyOn(table, "getBoundingClientRect");
+    Object.defineProperty(table, "offsetHeight", { value: 600 });
+    Object.defineProperty(head, "offsetTop", { value: 60 });
+    Object.defineProperty(head, "offsetHeight", { value: 48 });
+    function scrollToTop(y: number) {
+      top.mockReturnValue(new DOMRect(0, y, 900, 600));
+      window.dispatchEvent(new Event("scroll"));
+    }
+    scrollToTop(-40);
+    expect(head.style.transform).toBe("");
+    scrollToTop(-170);
+    expect(head.style.transform).toBe("translateY(110px)");
+    expect(screen.getAllByRole("columnheader")).toHaveLength(2);
+    expect(screen.getByRole("rowheader")).toHaveTextContent("A8");
+    scrollToTop(-1000);
+    expect(head.style.transform).toBe("translateY(492px)");
+    // Keyboard focus can move up a row before the browser emits scroll.
+    top.mockReturnValue(new DOMRect(0, -130, 900, 600));
+    screen.getByRole("link", { name: "A8" }).focus();
+    expect(head.style.transform).toBe("translateY(70px)");
+    unmount();
+    scrollToTop(-170);
+    expect(head.style.transform).toBe("");
   });
 
   it("adds no scroll area and no hint when the table fits", () => {
