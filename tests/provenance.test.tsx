@@ -4,12 +4,21 @@ import { describe, expect, it, vi } from "vitest";
 import type { ApiClient } from "@/api/client";
 import { agreementScreen } from "@/app/(app)/admin/agreement/screen";
 import { resultsScreen } from "@/app/(app)/admin/results/screen";
+import { adminOverviewScreen } from "@/app/(app)/admin/screen";
 import { DataSource } from "@/components/DataSource";
 import { ADMIN_FIXTURES } from "@/demo/fixturesAdmin";
 
 vi.mock("@/lib/demo", () => ({ DEMO_MODE: true }));
 
 describe("synthetic data disclosures", () => {
+  it.each([[1, "rule match"], [2, "rule matches"]])("counts %i hits by rule, not message", async (count, unit) => {
+    const data = { ...ADMIN_FIXTURES.overview, red_flag_hits_last_7_days: count };
+    render(await adminOverviewScreen({ GET: async () => ({ data }) } as unknown as ApiClient));
+    expect(screen.getByText(/The red-flag check recorded/)).toHaveTextContent(
+      `recorded ${count} ${unit} in live chat in the last 7 days`,
+    );
+  });
+
   it("distinguishes records in this browser from bundled downloads", () => {
     const { rerender } = render(<DataSource />);
     expect(screen.getByText("Synthetic demo data")).toBeInTheDocument();

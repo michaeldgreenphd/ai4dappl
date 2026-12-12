@@ -320,6 +320,7 @@ export function ProposalQueue({
             {confirming === "discard" && (
               <div className={`notice ${styles.confirm}`} role="group" aria-label="Confirm">
                 <p>
+                  <DataSource />
                   <strong>Discard draft version {versions.draft.version}?</strong> The draft and the{" "}
                   {added.length} {plural(added.length, "category", "categories")} that it adds are
                   removed. The live version stays as it is.

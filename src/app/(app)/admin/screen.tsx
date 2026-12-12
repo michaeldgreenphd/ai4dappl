@@ -95,8 +95,8 @@ export async function adminOverviewScreen(api: ApiClient): Promise<ReactNode> {
         ))}
       </ul>
       <p className={styles.context}>
-        The red-flag check matched {data.red_flag_hits_last_7_days}{" "}
-        {plural(data.red_flag_hits_last_7_days, "message", "messages")} in live chat in the last 7
+        The red-flag check recorded {data.red_flag_hits_last_7_days}{" "}
+        {plural(data.red_flag_hits_last_7_days, "rule match", "rule matches")} in live chat in the last 7
         days (<Link href="/admin/safety">see the hits</Link>). The platform holds{" "}
         {data.conversations_total}{" "}
         {plural(data.conversations_total, "conversation", "conversations")}: {data.uploaded_total}{" "}

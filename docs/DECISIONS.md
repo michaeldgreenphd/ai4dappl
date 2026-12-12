@@ -344,3 +344,5 @@ Audit rows 05 and 10, rules 21 to 24 and 33. A table can be read apart from the 
 Keep one zero-based scale for category counts. List each safety grade above its count. The keyed strip repeated the counts and required looking up the meaning of three marks.
 
 Prefix demo downloads with `synthetic-demo-`. The backend defines the JSONL record, so preserve its bytes and warn that a copy without the filename loses this disclosure. A synthetic demonstration of a reviewer is not evidence of clinical performance.
+
+Under rules 23 and 33, repeat the synthetic disclosure inside the confirmation that counts draft categories. The overview reports rule matches over seven days. The backend counts each hit, so a single message can contribute more than one match.

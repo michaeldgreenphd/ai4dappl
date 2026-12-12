@@ -142,3 +142,5 @@ See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.m
 F77 covers the demo line in table captions and beside counts. Results and Agreement distinguish the bundled records from edits in this browser. Results lists numeric safety grades by model. The demo marks the filename of each research or training export. Its records keep the existing format. The OpenAPI description of the records remains a separate change.
 
 The demo tour checks the visible captions and a new download. Unit tests cover the source, the period and both bundled downloads. The test against the server checks that its Results page has no demo line.
+
+F77 follow-up. The overview counts red-flag rule matches. The tour checks this unit in state 02 and the synthetic disclosure beside the draft count in state 71. It cancels the discard.

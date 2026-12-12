@@ -56,6 +56,7 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
   // The pages of an admin.
   await step("overview", async () => {
     await signIn("mentor", "Admin", "/admin/");
+    await page.getByText(/recorded \d+ rule match(es)? in live chat/).waitFor({ timeout: 3000 });
     await visit("02-admin-overview");
   });
   await step("upload", async () => {
@@ -165,6 +166,12 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
     await page.getByRole("button", { name: /^Publish version/ }).click();
     await page.getByRole("group", { name: "Confirm" }).waitFor();
     await visit("34-taxonomy-confirm");
+    await page.getByRole("button", { name: "Do not publish" }).click();
+    await page.getByRole("button", { name: "Discard the draft", exact: true }).click();
+    const confirm = page.getByRole("group", { name: "Confirm" });
+    await confirm.getByText("Synthetic demo data", { exact: true }).waitFor({ timeout: 3000 });
+    await visit("71-taxonomy-discard");
+    await confirm.getByRole("button", { name: "Keep the draft" }).click();
   });
   await step("conversation list on several pages", async () => {
     // The list shows 50 conversations on a page. The demo starts with 14, so
