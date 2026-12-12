@@ -336,3 +336,9 @@ Limits: the replies of the demo are scripted, and the fixtures were captured wit
 ## F74. Apply the type rules to the whole table
 
 The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.
+
+## F85. Return to the record in the list
+
+Rule 20 calls for the same filters, order, page, scroll position and selected record after review. The existing list address retains the page and filters. Both lists have a fixed order. The return link adds the current numeric record ID as a fragment. This also identifies a review that moved from waiting to saved. A thicker underline and a tint mark the linked record after focus moves (rules 08 and 28).
+
+Keep the row’s height in the viewport and its table’s horizontal offset in memory for one trip. The tab’s storage still contains only the address with its filters and page. It receives no record ID, conversation text, labels or grades. After a reload or a direct visit the return link identifies the row without a saved offset. If the row no longer matches the filters, say so without focusing another record. A changed viewport, sticky heading or the end of a shorter list can limit the restored position.

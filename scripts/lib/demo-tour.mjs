@@ -177,6 +177,28 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByText(/The list has no page 5/).waitFor();
     await visit("40-conversations-no-such-page");
   });
+  await step("return to the filtered list", async () => {
+    await open("/conversations/?source=uploaded");
+    const row = page.locator("tbody a").nth(18);
+    await row.waitFor();
+    const { id, top } = await row.evaluate(async (link) => {
+      await document.fonts.ready;
+      link.focus();
+      window.scrollBy(0, link.getBoundingClientRect().top - window.innerHeight / 3);
+      return { id: link.id, top: link.getBoundingClientRect().top };
+    });
+    await page.keyboard.press("Enter");
+    await page.getByRole("link", { name: "Back to the list" }).press("Enter");
+    await page.waitForFunction(
+      ({ id, top }) =>
+        location.search === "?source=uploaded" &&
+        document.activeElement.id === id &&
+        Math.abs(document.activeElement.getBoundingClientRect().top - top) <= 1,
+      { id, top },
+      { timeout: 5000 },
+    );
+    await visit("57-return-to-list");
+  });
 
   // The pages of a clinician.
   await step("review", async () => {
@@ -188,7 +210,8 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await signOut();
     await signIn("dr-new", "Clinician", "/review/");
     await visit("19-review-queue-new");
-    await open("/review/8/");
+    await page.locator("#record-8").press("Enter");
+    await page.getByRole("button", { name: "Save the review" }).waitFor();
     await visit("20-review-form");
     await page.getByRole("button", { name: "Save the review" }).click();
     await page.getByRole("alert").first().waitFor();
@@ -209,6 +232,9 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByRole("button", { name: "Save the review" }).click();
     await page.getByText("Your review was saved.").waitFor();
     await visit("30-review-completed");
+    await page.getByRole("link", { name: "Back to the queue" }).first().press("Enter");
+    await page.locator('section[aria-labelledby="done"] #record-8:focus').waitFor({ timeout: 5000 });
+    await visit("58-return-to-queue");
   });
 
   // The pages of a tester.

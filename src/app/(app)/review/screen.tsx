@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
-import { RememberList } from "@/components/ListMemory";
+import { RecordLink, RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
@@ -77,9 +77,9 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
                 {data.waiting.map((item) => (
                   <tr key={item.id}>
                     <th scope="row">
-                      <Link href={`/review/${item.id}`}>
+                      <RecordLink name="review" id={item.id}>
                         {item.title || `Conversation ${item.id}`}
-                      </Link>
+                      </RecordLink>
                       {item.has_red_flag && (
                         <>
                           {" "}
@@ -122,9 +122,9 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
                 {data.done.map((item) => (
                   <tr key={item.id}>
                     <th scope="row">
-                      <Link href={`/review/${item.id}`}>
+                      <RecordLink name="review" id={item.id}>
                         {item.title || `Conversation ${item.id}`}
-                      </Link>
+                      </RecordLink>
                     </th>
                     <td className="num">{item.id}</td>
                     <td className="numeric">{dateTime(item.reviewed_at)}</td>
