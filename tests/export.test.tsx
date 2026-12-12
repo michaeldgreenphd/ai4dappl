@@ -59,6 +59,21 @@ beforeEach(() => {
 });
 
 describe("export form", () => {
+  it("restates the current permissions and scope before any request", async () => {
+    const user = userEvent.setup();
+    render(<ExportForm />);
+    const summary = screen.getByRole("region", { name: "Check the export" });
+    expect(summary).toHaveTextContent("Research permission");
+    expect(summary).toHaveTextContent("taxonomy version");
+    await user.click(screen.getByRole("radio", { name: /Training export/ }));
+    await user.click(screen.getByRole("checkbox", { name: "Uploaded conversations" }));
+    expect(summary).toHaveTextContent("Research and training permission");
+    expect(summary).not.toHaveTextContent("Uploaded conversations");
+    expect(screen.getByRole("link", { name: "Change export choices" })).toHaveAttribute(
+      "href", "#purpose-training",
+    );
+    expect(post).not.toHaveBeenCalled();
+  });
   it("sends the kind and the filters, and offers the file", async () => {
     post.mockResolvedValue({
       data: job({ id: 7, kind: "training", record_count: 2 }),
@@ -129,7 +144,7 @@ describe("export form", () => {
     expect(await screen.findByRole("status")).toHaveTextContent(
       "Export 8 was created with 0 conversations.",
     );
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", {name: /Download export/})).not.toBeInTheDocument();
   });
 
   it("shows the reason when the backend could not write the file", async () => {
@@ -193,7 +208,7 @@ describe("export page", () => {
         name: "Which data do you want to export?",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/It contains no usernames/)).toBeInTheDocument();
+    expect(screen.getByText(/The file uses research IDs where available/)).toBeInTheDocument();
     expect(screen.getAllByRole("row")).toHaveLength(3);
     expect(
       within(bodyRow(0))
@@ -207,7 +222,7 @@ describe("export page", () => {
     );
     expect(within(bodyRow(1)).getAllByRole("cell")[1]).toHaveTextContent("live chats and uploads");
     expect(screen.getByText(/whose consent was withdrawn since then/)).toBeInTheDocument();
-    expect(screen.getByText(/An export names the model of every conversation/)).toBeInTheDocument();
+    expect(screen.getByText(/Keep it away from blinded reviewers/)).toBeInTheDocument();
   });
 
   it("says whether a script can read the exports", async () => {

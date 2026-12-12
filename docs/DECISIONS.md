@@ -352,3 +352,7 @@ Under rules 23 and 33, repeat the synthetic disclosure inside the confirmation t
 For audit 13 and rules 21 to 24, ask how often either reviewer used each code. The length represents both plus first only plus second only, counted once per paired conversation. Use the same zero and endpoint for each panel. Keep the exact table and a direct link to it. A label frequency is not a rate of confirmed errors. Both bounds and the interval explanation come from the backend. If a bound is absent, show the reason. Do not compute agreement in the client. Rule 33 keeps the source on every panel.
 
 On the full server each panel now also names the seed filter from the returned cohort (rule 23). A single notice before the map could be outside the viewport. The bundled disclosure stays on each demo panel.
+
+## F82. Check the dataset scope and use the server record
+
+Rules 23, 32 and 33 and audit 05. Before export, restate permissions, review status and sources and link back to the chosen purpose. The generated ExportRecord now describes a line of the NDJSON file. Use it for the bundled demo filter and integration test. Do not change backend eligibility, infer a size before creation or add a field for demo data. Keep the synthetic filename. Validate actual downloads against the backend serialization model separately.

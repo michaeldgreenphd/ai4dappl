@@ -1169,10 +1169,7 @@ const ROUTES: Routes = {
       if (line.trim() === "") {
         return false;
       }
-      const record = JSON.parse(line) as {
-        source: string;
-        reviews?: unknown[];
-      };
+      const record = JSON.parse(line) as Schemas["ExportRecord"];
       return (
         sources.some((source) => source === record.source) &&
         (!body.reviewed_only || (record.reviews?.length ?? 0) > 0)

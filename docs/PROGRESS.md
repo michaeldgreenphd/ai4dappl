@@ -152,3 +152,7 @@ F77 follow-up. The overview counts red-flag rule matches. The tour checks this u
 F80 uses the paired cohort, displays all 20 codes and includes a text equivalent for each bar. Synthetic demo data. The fixture has six pairs. None qualifies for an interval. Tests use supplied limits separately. No study estimate was made.
 
 A full-app Playwright check covers 20 per-panel source lines with the seed filter on and off.
+
+### Export
+
+F82 uses the D64 download contract. The summary changes with the filters. The research flow checks the keyboard edit link, taxonomy codes, linked reviewers and training exclusions. Exported text may contain identifying details. The source check cannot certify de-identification.

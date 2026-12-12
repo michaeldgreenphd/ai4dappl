@@ -1354,6 +1354,35 @@ date,commit,metric,screen,value,method
 2026-12-11,47b10a0,final_disclosure,71-taxonomy-discard,1,Confirmation count associated with the synthetic line
 2026-12-11,47b10a0,count_unit,02-admin-overview,1,"Rule matches counted, independent of message count"
 2026-12-11,3a085ff,interval_fields,agreement,2,Backend AgreementRow adds two nullable bounds and a reason
+2026-12-11,95f5567,export_schemas,export,2,Backend NDJSON response with link to the ExportRecord schema on both routes
+2026-12-11,ede1e19,js_gzip_kb,local-login,183.193,"Unique responses, gzip 9, median of 3"
+2026-12-11,ede1e19,cls,local-login,0.00043195,"Largest shift window, median of 3"
+2026-12-11,ede1e19,axe_critical,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,axe_serious,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,axe_moderate,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,axe_minor,15-admin-export,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,min_text_contrast,15-admin-export,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,ede1e19,overflow_px,15-admin-export,0,"Max document excess, all captures"
+2026-12-11,ede1e19,tabular_missing,15-admin-export,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,ede1e19,synthetic_missing,15-admin-export,0,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,ede1e19,rules_pass,15-admin-export,20,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,rules_fail,15-admin-export,3,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,rules_na,15-admin-export,12,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,rules_untested,15-admin-export,3,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,axe_critical,33-export-created,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,axe_serious,33-export-created,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,axe_moderate,33-export-created,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,axe_minor,33-export-created,0,axe 4.14.0 rules at 1440
+2026-12-11,ede1e19,min_text_contrast,33-export-created,5.71,"Computed RGB, floor 2 decimals"
+2026-12-11,ede1e19,overflow_px,33-export-created,0,"Max document excess, all captures"
+2026-12-11,ede1e19,tabular_missing,33-export-created,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,ede1e19,synthetic_missing,33-export-created,0,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,ede1e19,rules_pass,33-export-created,20,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,rules_fail,33-export-created,3,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,rules_na,33-export-created,12,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,rules_untested,33-export-created,3,Rule IDs in docs/astra/audit/after/export/rules.csv
+2026-12-11,ede1e19,flow_failures,export,0,"19 synthetic file checks, identical source fixture and export logic"
+2026-12-11,ede1e19,validated_lines,export,36,"Previously downloaded bytes from same export source, unchanged fixtures and code"
 2026-12-11,5e631a6,js_gzip_kb,local-login,183.228,"Unique responses, gzip 9, median of 3"
 2026-12-11,5e631a6,cls,local-login,0.00043195,"Largest shift window, median of 3"
 2026-12-11,5e631a6,axe_critical,11-admin-agreement,0,axe 4.14.0 rules at 1440

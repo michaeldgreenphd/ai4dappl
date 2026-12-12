@@ -43,6 +43,7 @@ export function ExportForm() {
   const [includeSeed, setIncludeSeed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<Schemas["ExportJobOut"] | null>(null);
+  const selected = SOURCES.filter((item) => sources.includes(item.value));
   const [busy, setBusy] = useState(false);
 
   function toggleSource(source: Source) {
@@ -96,6 +97,7 @@ export function ExportForm() {
             <input
               type="radio"
               name="kind"
+              id={`purpose-${item.value}`}
               value={item.value}
               checked={kind === item.value}
               onChange={() => setKind(item.value)}
@@ -138,6 +140,21 @@ export function ExportForm() {
           </label>
         )}
       </fieldset>
+      <section aria-labelledby="check-export" className={styles.summary}>
+        <h2 id="check-export">Check the export</h2>
+        <p>
+          {kind === "research" ? "Research permission" : "Research and training permission"}
+          {" · "}{reviewedOnly ? "Reviewed only" : "With or without reviews"}
+          {!DEMO_MODE && (includeSeed ? " · Include seed records" : " · Exclude seed records")}
+        </p>
+        <p>{selected.map((item) => item.label).join(" and ") || "No source selected"}</p>
+        <p>
+          Each JSON line contains a conversation and its consent, model, turns, labels and reviews.
+          Labels include the taxonomy version, layer, code, direction and severity. The file can
+          identify models and contains the stored text. Keep it away from blinded reviewers.
+        </p>
+        <a href={`#purpose-${kind}`} className={styles.change}>Change export choices</a>
+      </section>
       {error !== null && (
         <p className="notice notice-error" role="alert">
           {error}
