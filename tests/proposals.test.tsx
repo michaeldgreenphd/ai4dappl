@@ -190,6 +190,10 @@ describe("proposal queue: the texts of a category", () => {
 
     expect(post).toHaveBeenCalledTimes(1);
     expect(fields.getByRole("alert")).toHaveTextContent(`Not accepted. ${REFUSAL}`);
+    expect(fields.getByRole("alert")).toHaveFocus();
+    expect(within(fields.getByRole("alert")).getByRole("link")).toHaveAttribute("href", `#example-${WITHOUT_TEXTS.id}`);
+    expect(fields.getByLabelText("Example")).toHaveAccessibleDescription(/Do not paste real patient text. Write a synthetic example/);
+    expect(fields.getByLabelText("Good practice: what a clinician does instead")).not.toBeInvalid();
     expect(within(entry(COMPLETE)).queryByRole("alert")).toBeNull();
     expect(fields.getByLabelText("Good practice: what a clinician does instead")).toHaveValue(
       "Say when to check back.",

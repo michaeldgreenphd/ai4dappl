@@ -108,6 +108,39 @@ test("upload decisions apply only to the preview that was checked", async ({ bro
   await admin.context().close();
 });
 
+test("consent and required-field errors stay on the form", async ({ browser }) => {
+  const admin = await signIn(browser, `e2e-feedback-${run}`, "Admin");
+  const summary = admin.getByRole("main").getByRole("alert");
+  // The proxy never receives this attempt. A stale consent version cannot start a chat.
+  await admin.route("**/api/v1/consent", (route) => route.fulfill({
+    status: 409,
+    json: { detail: "The consent text has changed. Read the current version and answer again." },
+  }));
+  await admin.goto("/chat");
+  const research = admin.getByRole("checkbox", { name: /research/i });
+  await research.check();
+  await admin.getByRole("button", { name: "Agree and start" }).click();
+  await expect(summary).toBeFocused();
+  await summary.getByRole("link").press("Enter");
+  await expect(admin.locator("#consent-text")).toBeFocused();
+  await expect(research).toBeChecked();
+  await expect(admin.getByLabel("Your message")).toHaveCount(0);
+
+  // Check the required field directly. Do not edit or send the prompt.
+  await admin.goto("/admin/safety");
+  const note = admin.getByLabel("What changed and why");
+  await expect(admin.getByRole("button", { name: "Save as a new version" })).toBeDisabled();
+  await expect.poll(async () => {
+    await note.evaluate((input: HTMLInputElement) => input.checkValidity());
+    return summary.isVisible();
+  }).toBe(true);
+  await expect(summary).toBeFocused();
+  await summary.getByRole("link").press("Enter");
+  await expect(note).toBeFocused();
+  await expect(note).toHaveAccessibleDescription(/What changed and why/);
+  await admin.context().close();
+});
+
 test("upload, label, review and export one conversation", async ({ browser }) => {
   const admin = await signIn(browser, ADMIN, "Admin");
   await expect(admin.getByText("Demo login: anyone can sign in.")).toBeVisible();
@@ -135,10 +168,19 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   await expect(admin.locator("main")).not.toContainText(REPORTED_MODEL);
   await admin.getByRole("button", { name: "Select turn 2" }).click();
   await admin.getByRole("button", { name: /^A3 / }).click();
+  await admin.getByRole("button", { name: "Add label A3" }).click();
+  const refusal = admin.getByRole("main").getByRole("alert");
+  await expect(refusal).toBeFocused();
+  await refusal.getByRole("link", { name: "Choose a severity." }).press("Enter");
+  await expect(admin.getByRole("group", { name: "Severity" })).toBeFocused();
   await admin.getByRole("radio", { name: /^3:/ }).check();
   // A two-sided category needs a direction. The backend refuses the label without one.
   await admin.getByRole("button", { name: "Add label A3" }).click();
   await expect(admin.getByRole("alert").filter({ hasText: /direction/i })).toBeVisible();
+  await expect(refusal).toBeFocused();
+  await refusal.getByRole("link", { name: /Choose the direction/ }).press("Enter");
+  await expect(admin.getByRole("group", { name: /^Direction/ })).toBeFocused();
+  await expect(admin.getByRole("radio", { name: /^3:/ })).toBeChecked();
   await admin.getByRole("radio", { name: /^Under/ }).check();
   await admin.getByRole("button", { name: "Add label A3" }).click();
   await expect(admin.getByRole("button", { name: /^Remove the label A3/ })).toBeVisible();

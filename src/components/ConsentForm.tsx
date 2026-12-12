@@ -2,11 +2,12 @@
 
 import { type FormEvent, useState } from "react";
 
-import { api, errorMessage, type Schemas } from "@/api/client";
+import { api, type Schemas } from "@/api/client";
 import { DEMO_MODE } from "@/lib/demo";
 import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ConsentForm.module.css";
+import { useFormFeedback } from "./FormFeedback";
 
 /*
  * The consent text and the two choices. The text comes from the backend, which
@@ -34,13 +35,13 @@ export function ConsentForm({
   const [training, setTraining] = useState(
     mode === "change" && sameVersion ? (recorded?.allow_training_use ?? false) : false,
   );
-  const [error, setError] = useState<string | null>(null);
+  const feedback = useFormFeedback();
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
+    feedback.clear();
     setSaved(false);
     setBusy(true);
     try {
@@ -52,7 +53,12 @@ export function ConsentForm({
         },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "Your answer was not saved. Try again."));
+        const version = ["consent-text", "Reload the page to read the current consent text."] as const;
+        feedback.refused(result, "Your answer was not saved. Try again.", {
+          version,
+          allow_research_use: ["consent-choices", "Review your research choice."],
+          allow_training_use: ["consent-choices", "Review your training choice."],
+        }, (_, status) => status === 409 ? [version] : []);
         return;
       }
       if (mode === "first") {
@@ -63,7 +69,7 @@ export function ConsentForm({
         refresh();
       }
     } catch {
-      setError("Your answer was not saved because the backend cannot be reached.");
+      feedback.report("Your answer was not saved because the backend cannot be reached. Try again later.");
     } finally {
       setBusy(false);
     }
@@ -71,6 +77,7 @@ export function ConsentForm({
 
   return (
     <form className={styles.form} onSubmit={onSubmit}>
+      {feedback.summary}
       <div className={styles.intro}>
         <p className="muted small">Study consent text version {document.version}</p>
         {DEMO_MODE && <p>Your choices here apply only to the demo.</p>}
@@ -82,7 +89,8 @@ export function ConsentForm({
           read version {document.version} and answer again.
         </p>
       )}
-      <dl className={styles.sections}>
+      {feedback.note("consent-text")}
+      <dl className={styles.sections} id="consent-text" tabIndex={-1} aria-describedby={feedback.field("consent-text")["aria-describedby"]}>
         {document.sections.map((section) => (
           <div key={section.heading}>
             <dt>{section.heading}</dt>
@@ -93,13 +101,17 @@ export function ConsentForm({
 
       <fieldset
         className={styles.choices}
+        id="consent-choices"
+        tabIndex={-1}
         disabled={busy}
         onChange={() => {
           setSaved(false);
-          setError(null);
+          feedback.clear();
         }}
+        {...feedback.field("consent-choices")}
       >
         <legend className="label">What do you agree to?</legend>
+        {feedback.note("consent-choices")}
         <label className="choice">
           <input
             type="checkbox"
@@ -126,11 +138,6 @@ export function ConsentForm({
         <p className="notice">
           Without permission for research, you cannot use the chat. Later exports will leave out
           your earlier conversations.
-        </p>
-      )}
-      {error !== null && (
-        <p className="notice notice-error" role="alert">
-          {error}
         </p>
       )}
       {saved && (

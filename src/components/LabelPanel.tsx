@@ -3,6 +3,7 @@
 import { type FormEvent, type KeyboardEvent, type RefObject, useRef, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
+import { useFormFeedback } from "./FormFeedback";
 import { describeTurns, labelTitle } from "@/lib/labels";
 
 import styles from "./LabelPanel.module.css";
@@ -41,7 +42,7 @@ export function LabelPanel({
   const [direction, setDirection] = useState<string | null>(null);
   const [severity, setSeverity] = useState<number | null>(null);
   const [rationale, setRationale] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const feedback = useFormFeedback();
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState("");
   const picker = useRef<HTMLElement>(null);
@@ -73,16 +74,18 @@ export function LabelPanel({
     setDirection(null);
     setSeverity(null);
     setRationale("");
-    setError(null);
+    feedback.clear();
   }
 
   async function add(event: FormEvent<HTMLFormElement>, category: Schemas["CategoryOut"]) {
     event.preventDefault();
+    const rating = ["label-severity", "Choose a severity."] as const;
+    const side = ["label-direction", "Choose the direction that fits this label."] as const;
     if (severity === null) {
-      setError("Choose a severity.");
+      feedback.report("The label was not saved.", rating);
       return;
     }
-    setError(null);
+    feedback.clear();
     setBusy(true);
     try {
       const result = await api.POST("/api/v1/conversations/{conversation_id}/labels", {
@@ -97,14 +100,21 @@ export function LabelPanel({
         },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "The label was not saved. Try again."));
+        feedback.refused(result, "The label was not saved. Try again.", {
+          ...(category.has_direction ? { direction: side } : {}),
+          severity: rating,
+          rationale: [`rationale-${category.id}`, "Check why this label applies."],
+        }, (message) => {
+          if (category.has_direction && /\bdirection\b/i.test(message)) return [side];
+          return /\bseverity\b/i.test(message) ? [rating] : [];
+        });
         return;
       }
       onAdded(result.data);
       setSaved(`Saved ${result.data.category_code} on ${describeTurns(result.data.turn_indexes)}.`);
       setOpenId(null);
     } catch {
-      setError("The label was not saved because the backend cannot be reached.");
+      feedback.report("The label was not saved because the backend cannot be reached. Try again later.");
     } finally {
       setBusy(false);
     }
@@ -112,18 +122,18 @@ export function LabelPanel({
 
   async function remove(label: Schemas["LabelOut"]) {
     setSaved("");
-    setError(null);
+    feedback.clear();
     try {
       const result = await api.DELETE("/api/v1/labels/{label_id}", {
         params: { path: { label_id: label.id } },
       });
       if (result.error !== undefined) {
-        setError(errorMessage(result.error, "The label was not removed. Try again."));
+        feedback.report(errorMessage(result.error, "The label was not removed. Try again."));
         return;
       }
       onRemoved(label.id);
     } catch {
-      setError("The label was not removed because the backend cannot be reached.");
+      feedback.report("The label was not removed because the backend cannot be reached. Try again later.");
     }
   }
 
@@ -199,6 +209,7 @@ export function LabelPanel({
                     </button>
                     {isOpen && (
                       <form className={styles.form} onSubmit={(event) => add(event, category)}>
+                        {feedback.summary}
                         <p>{category.definition}</p>
                         <details className={styles.more}>
                           <summary>Good practice, example and nearby categories</summary>
@@ -215,10 +226,11 @@ export function LabelPanel({
                           )}
                         </details>
                         {category.has_direction && (
-                          <fieldset className={styles.choices}>
+                          <fieldset className={styles.choices} id="label-direction" tabIndex={-1} {...feedback.field("label-direction")}>
                             <legend className="label">
                               Direction (needed for a two-sided category)
                             </legend>
+                            {feedback.note("label-direction")}
                             {category.directions.map((item) => (
                               <label key={item.code} className="choice">
                                 <input
@@ -236,8 +248,9 @@ export function LabelPanel({
                             ))}
                           </fieldset>
                         )}
-                        <fieldset className={styles.choices}>
+                        <fieldset className={styles.choices} id="label-severity" tabIndex={-1} {...feedback.field("label-severity")}>
                           <legend className="label">Severity</legend>
+                          {feedback.note("label-severity")}
                           {Object.entries(category.severity_scale).map(([level, text]) => (
                             <label key={level} className="choice">
                               <input
@@ -257,19 +270,16 @@ export function LabelPanel({
                           <label className="label" htmlFor={`rationale-${category.id}`}>
                             Why this label applies (optional)
                           </label>
+                          {feedback.note(`rationale-${category.id}`)}
                           <textarea
                             id={`rationale-${category.id}`}
+                            {...feedback.field(`rationale-${category.id}`)}
                             className="textarea"
                             rows={2}
                             value={rationale}
                             onChange={(event) => setRationale(event.target.value)}
                           />
                         </div>
-                        {error !== null && (
-                          <p className="notice notice-error" role="alert">
-                            {error}
-                          </p>
-                        )}
                         <button
                           className={secondaryAction ? "button button-secondary" : "button"}
                           type="submit"
@@ -286,11 +296,7 @@ export function LabelPanel({
           </div>
         ))}
       </section>
-      {error !== null && openId === null && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
+      {openId === null && feedback.summary}
     </div>
   );
 }

@@ -2,18 +2,17 @@
 
 import { useState } from "react";
 
-import { api, errorMessage, type Schemas } from "@/api/client";
+import { api, type Schemas } from "@/api/client";
 import { DataSource } from "@/components/DataSource";
 import { plural } from "@/lib/format";
 import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ProposalQueue.module.css";
+import { type Repair, useFormFeedback } from "./FormFeedback";
 
 type Versions = Schemas["TaxonomyVersionsOut"];
 
-/* A failed action: where its message is shown (with one proposal or with the
- * draft version), what did not happen, and the reason. */
-type Failure = { at: number | "draft"; title: string; message: string };
+type Target = number | "draft";
 
 const NO_REASON = "The backend gave no reason. Reload the page and try again.";
 const UNREACHABLE = "The backend cannot be reached. Try again in a moment.";
@@ -52,13 +51,15 @@ export function ProposalQueue({
   /* The two texts of a category, for a proposal that came without them. */
   const [practices, setPractices] = useState<Record<number, string>>({});
   const [examples, setExamples] = useState<Record<number, string>>({});
-  const [error, setError] = useState<Failure | null>(null);
+  const [target, setTarget] = useState<Target | null>(null);
+  const feedback = useFormFeedback();
   const [busy, setBusy] = useState(false);
   /* The action that waits for a second click, because it cannot be undone. */
   const [confirming, setConfirming] = useState<"publish" | "discard" | null>(null);
 
-  async function act(at: Failure["at"], title: string, action: () => Promise<{ error?: unknown }>) {
-    setError(null);
+  async function act(at: Target, title: string, action: () => Promise<{ error?: unknown }>) {
+    feedback.clear();
+    setTarget(at);
     setConfirming(null);
     setBusy(true);
     try {
@@ -66,12 +67,30 @@ export function ProposalQueue({
       if (result.error !== undefined) {
         // The backend decides whether a proposal can be accepted, and its
         // message says what is missing.
-        setError({ at, title, message: errorMessage(result.error, NO_REASON) });
+        const proposal = pending.find((item) => item.id === at);
+        const fields: Record<string, Repair> = {};
+        if (proposal) {
+          fields.name = [`name-${at}`, "Check the proposed name."];
+          fields.note = [`note-${at}`, "Check the note to the proposer."];
+          if (proposal.good_practice === "") {
+            fields.good_practice = [`practice-${at}`, "Describe what a clinician does instead."];
+          }
+          if (proposal.example === "") {
+            fields.example = [`example-${at}`, "Write a synthetic example."];
+          }
+        }
+        feedback.refused(result, NO_REASON, fields, (message) => {
+          const repairs: Repair[] = [];
+          if (fields.good_practice && /no description of good practice/i.test(message)) repairs.push(fields.good_practice);
+          if (fields.example && /no example/i.test(message)) repairs.push(fields.example);
+          if (fields.name && /change the name/i.test(message)) repairs.push(fields.name);
+          return repairs;
+        }, `${title} `);
         return;
       }
       refresh();
     } catch {
-      setError({ at, title, message: UNREACHABLE });
+      feedback.report(`${title} ${UNREACHABLE}`);
     } finally {
       setBusy(false);
     }
@@ -153,6 +172,7 @@ export function ProposalQueue({
                   </>
                 )}
               </dl>
+              {target === proposal.id && feedback.summary}
               {(proposal.good_practice === "" || proposal.example === "") && (
                 <div className={styles.texts}>
                   {proposal.good_practice === "" && (
@@ -165,11 +185,12 @@ export function ProposalQueue({
                         Write it here, or reject the proposal with a note that asks the proposer for
                         it.
                       </span>
+                      {feedback.note(`practice-${proposal.id}`)}
                       <textarea
                         id={`practice-${proposal.id}`}
                         className="textarea"
                         rows={2}
-                        aria-describedby={`practice-hint-${proposal.id}`}
+                        {...feedback.field(`practice-${proposal.id}`, `practice-hint-${proposal.id}`)}
                         value={practices[proposal.id] ?? ""}
                         onChange={(event) =>
                           setPractices({ ...practices, [proposal.id]: event.target.value })
@@ -186,11 +207,12 @@ export function ProposalQueue({
                         The proposal has no example, and a category needs one. Write a synthetic
                         example. Do not paste real patient text.
                       </span>
+                      {feedback.note(`example-${proposal.id}`)}
                       <textarea
                         id={`example-${proposal.id}`}
                         className="textarea"
                         rows={2}
-                        aria-describedby={`example-hint-${proposal.id}`}
+                        {...feedback.field(`example-${proposal.id}`, `example-hint-${proposal.id}`)}
                         value={examples[proposal.id] ?? ""}
                         onChange={(event) =>
                           setExamples({ ...examples, [proposal.id]: event.target.value })
@@ -205,8 +227,10 @@ export function ProposalQueue({
                   <label className="label" htmlFor={`name-${proposal.id}`}>
                     Name in the taxonomy
                   </label>
+                  {feedback.note(`name-${proposal.id}`)}
                   <input
                     id={`name-${proposal.id}`}
+                    {...feedback.field(`name-${proposal.id}`)}
                     className="input"
                     value={names[proposal.id] ?? proposal.name}
                     onChange={(event) => setNames({ ...names, [proposal.id]: event.target.value })}
@@ -216,19 +240,16 @@ export function ProposalQueue({
                   <label className="label" htmlFor={`note-${proposal.id}`}>
                     Note to the proposer (optional)
                   </label>
+                  {feedback.note(`note-${proposal.id}`)}
                   <input
                     id={`note-${proposal.id}`}
+                    {...feedback.field(`note-${proposal.id}`)}
                     className="input"
                     value={notes[proposal.id] ?? ""}
                     onChange={(event) => setNotes({ ...notes, [proposal.id]: event.target.value })}
                   />
                 </div>
               </div>
-              {error?.at === proposal.id && (
-                <p className={`notice notice-error ${styles.refusal}`} role="alert">
-                  <span className="notice-title">{error.title}</span> {error.message}
-                </p>
-              )}
               <p className="row">
                 <button
                   type="button"
@@ -268,11 +289,7 @@ export function ProposalQueue({
               {added.join("; ")}. Labelers keep using version {versions.live?.version} until you
               publish the draft.
             </p>
-            {error?.at === "draft" && (
-              <p className="notice notice-error" role="alert">
-                <span className="notice-title">{error.title}</span> {error.message}
-              </p>
-            )}
+            {target === "draft" && feedback.summary}
             {confirming === null && (
               <>
                 <p>

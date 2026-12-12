@@ -128,6 +128,12 @@ describe("export form", () => {
     await user.click(screen.getByRole("checkbox", { name: "Live chats that have ended" }));
     await user.click(screen.getByRole("button", { name: "Create the export" }));
 
+    expect(screen.getByRole("alert")).toHaveFocus();
+    expect(within(screen.getByRole("alert")).getByRole("link")).toHaveAttribute(
+      "href",
+      "#export-sources",
+    );
+    expect(screen.getByRole("group", { name: "Conversations" })).toHaveAccessibleDescription(/Choose at least one/);
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Choose at least one kind of conversation.",
     );

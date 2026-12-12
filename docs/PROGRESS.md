@@ -68,6 +68,10 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 - Three checks on the demo build: `npm run contrast` (writes `docs/design-contrast.md`), `npm run access` and `npm run screenshots`. They need a browser, so CI does not run them.
 - `docs/design-pass.md`: screenshots of every demo screen before and after the pass, and the result of the 18-point checklist for each screen, with the checks that are not met.
 
+### Feedback on forms
+
+- F84 covers audit 16. Login, consent, labeling, proposing a category, deciding a proposal, adding a model, changing its weight, Safety and export use a shared summary. The demo tour checks the keyboard path from the summary to a field in states 07, 37 and 65 to 70. See `docs/design-pass.md` for the comparison and limits.
+
 ### Follow-up after the review of the pull requests
 
 Four changes, in one pull request (decisions F67 to F70). No contract change.

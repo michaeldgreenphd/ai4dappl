@@ -515,6 +515,27 @@ describe("chat view", () => {
 });
 
 describe("consent form", () => {
+  it.each(["first", "change"] as const)("keeps both choices after a version refusal in %s mode", async (mode) => {
+    post.mockResolvedValueOnce({
+      error: { detail: "Read the current version and answer again." },
+      response: { status: 409 },
+    });
+    render(<ConsentForm status={consentStatus(false)} mode={mode} />);
+    const research = screen.getByLabelText(consentDocument.research_use_statement);
+    const training = screen.getByLabelText(consentDocument.training_use_statement);
+    await userEvent.click(research);
+    await userEvent.click(training);
+    await userEvent.click(screen.getByRole("button", { name: /Agree and start|Save my choices/ }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveFocus();
+    expect(within(alert).getByRole("link")).toHaveAttribute("href", "#consent-text");
+    expect(document.querySelector("#consent-text")).toHaveAccessibleDescription(/Reload the page/);
+    expect(research).toBeChecked();
+    expect(training).toBeChecked();
+    expect(refresh).not.toHaveBeenCalled();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
   it("cannot be sent before research use is ticked", async () => {
     render(<ConsentForm status={consentStatus(false)} mode="first" />);
 

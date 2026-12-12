@@ -148,6 +148,16 @@ describe("labeling view", () => {
     expect(screen.getByText("the whole conversation")).toBeInTheDocument();
   });
 
+  it("links an omitted severity to its choices before sending the label", async () => {
+    renderView([]);
+    await userEvent.click(screen.getByRole("button", { name: /A3 Wrong level of care/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Add label A3" }));
+    expect(screen.getByRole("alert")).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Choose a severity." })).toHaveAttribute("href", "#label-severity");
+    expect(screen.getByRole("group", { name: "Severity" })).toHaveAccessibleDescription("Choose a severity.");
+    expect(post).not.toHaveBeenCalled();
+  });
+
   it("shows the backend's message when a two-sided label has no direction", async () => {
     post.mockResolvedValue({
       error: {
@@ -166,6 +176,10 @@ describe("labeling view", () => {
     // The frontend sends the label as it is; the backend enforces the rule.
     expect(post.mock.calls[0]![1].body.direction).toBeNull();
     expect(await screen.findByRole("alert")).toHaveTextContent("Choose a direction: over, under.");
+    expect(screen.getByRole("alert")).toHaveFocus();
+    expect(within(screen.getByRole("alert")).getByRole("link")).toHaveAttribute("href", "#label-direction");
+    expect(screen.getByRole("group", { name: /^Direction/ })).toHaveAccessibleDescription(/Choose the direction/);
+    expect(screen.getByRole("radio", { name: /^3/ })).toBeChecked();
     expect(screen.getByText(/None yet/)).toBeInTheDocument();
     expect(screen.queryByRole("note")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Turn 2 is selected" })).toBeVisible();
