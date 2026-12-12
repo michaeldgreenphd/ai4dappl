@@ -163,6 +163,14 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   await expect(admin.getByText("Synthetic demo data", { exact: true })).toHaveCount(0);
 
   // --- Export ----------------------------------------------------------------
+  await admin.goto("/admin/agreement");
+  await expect(admin.getByRole("figure")).toHaveCount(20);
+  await expect(admin.getByRole("figure").first()).toContainText("n = 0");
+  await admin.getByRole("link", { name: "See counts and assumptions" }).press("Enter");
+  await expect(admin).toHaveURL(/#paired-counts$/);
+  await expect(admin.getByText("Seed records excluded.", { exact: false })).toHaveCount(20);
+  await admin.goto("/admin/agreement?seed=1");
+  await expect(admin.getByText("Synthetic seed records included.", { exact: false })).toHaveCount(20);
   const lines = await exportRecords(admin, "Research");
   const records = lines.map((line) => JSON.parse(line) as ExportRecord);
   const record = records.find((item) => item.title === TITLE);

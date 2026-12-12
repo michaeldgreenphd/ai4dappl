@@ -146,3 +146,9 @@ F77 covers the demo line in table captions and beside counts. Results and Agreem
 The demo tour checks the visible captions and a new download. Unit tests cover the source, the period and both bundled downloads. The test against the server checks that its Results page has no demo line.
 
 F77 follow-up. The overview counts red-flag rule matches. The tour checks this unit in state 02 and the synthetic disclosure beside the draft count in state 71. It cancels the discard.
+
+### Failure map on Agreement
+
+F80 uses the paired cohort, displays all 20 codes and includes a text equivalent for each bar. Synthetic demo data. The fixture has six pairs. None qualifies for an interval. Tests use supplied limits separately. No study estimate was made.
+
+A full-app Playwright check covers 20 per-panel source lines with the seed filter on and off.

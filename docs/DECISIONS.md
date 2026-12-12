@@ -346,3 +346,9 @@ Keep one zero-based scale for category counts. List each safety grade above its 
 Prefix demo downloads with `synthetic-demo-`. The backend defines the JSONL record, so preserve its bytes and warn that a copy without the filename loses this disclosure. A synthetic demonstration of a reviewer is not evidence of clinical performance.
 
 Under rules 23 and 33, repeat the synthetic disclosure inside the confirmation that counts draft categories. The overview reports rule matches over seven days. The backend counts each hit, so a single message can contribute more than one match.
+
+## F80. Compare label frequencies only within the paired cohort
+
+For audit 13 and rules 21 to 24, ask how often either reviewer used each code. The length represents both plus first only plus second only, counted once per paired conversation. Use the same zero and endpoint for each panel. Keep the exact table and a direct link to it. A label frequency is not a rate of confirmed errors. Both bounds and the interval explanation come from the backend. If a bound is absent, show the reason. Do not compute agreement in the client. Rule 33 keeps the source on every panel.
+
+On the full server each panel now also names the seed filter from the returned cohort (rule 23). A single notice before the map could be outside the viewport. The bundled disclosure stays on each demo panel.
