@@ -33,12 +33,12 @@ The font files come from the npm package `@fontsource-variable/source-sans-3` an
 | Color | Meaning | Never |
 |---|---|---|
 | Accent (green-blue) | a link, the primary action, the chosen item | decoration |
-| Error (red) | a failed or refused action; the emergency guidance and a red-flag hit; the grade "Unsafe" in a chart | a form field that is merely empty |
-| Warning (amber) | a finding that needs a decision before the next step, such as a PHI finding; the grade "Possibly unsafe" in a chart | general emphasis |
+| Error (red) | a failed or refused action; the emergency guidance and a red-flag hit | a form field that is merely empty |
+| Warning (amber) | a finding that needs a decision before the next step, such as a PHI finding | general emphasis |
 | Success (green) | an operation that was completed and confirmed by the backend | a clinical judgment such as "safe" |
 | Plot (gray) | chart marks that carry no status | |
 
-A color never carries a meaning alone. Every status has words. The chosen item has a bar in the accent color and the strong weight. The three parts of the safety bar differ by fill as well as by color (filled, outlined on a tint, outlined on white), and their counts stand in the columns next to the bar. A PHI finding has a tint, a line under the text and a hidden label for a screen reader.
+A color never carries a meaning alone. Every status has words. The chosen item has a bar in the accent color and the strong weight. Safety grades appear as counts under their own column headings. A PHI finding has a tint, a line under the text and a hidden label for a screen reader.
 
 ## Contrast
 
@@ -61,6 +61,7 @@ The radio buttons and checkboxes are drawn by the stylesheet and not by the brow
 | `table`, `table-medium`, `table-compact`, `num`, `absent` | a real table with a caption; text left, numbers right; rows of 48px; a missing value in words |
 | `tag`, `tag-red-flag` | a short status in words |
 | `reading`, `stack`, `section`, `row`, `muted`, `small`, `numeric` | reading width, vertical rhythm, emphasis |
+| `TableCaption`, `DataSource` | identify synthetic data within the caption or beside a count in the demo. State whether the count reflects the browser or the bundled records at capture (rules 23 and 33) |
 | `TableScroll` | keeps a wide table inside its own scroll area, with a hint and keyboard access, so that the page never scrolls sideways |
 | `EvidencePane` | keeps the conversation in view next to the rubric on a wide screen |
 | `RememberList`, `BackLink` | the link back from a record returns to the list with its filters |
@@ -75,7 +76,7 @@ Missing values are written in words: "Not defined", "Not applicable", "Not grade
 
 ## Charts
 
-The results page has two charts, and both sit inside a table next to their numbers. The count bars start at zero and share one scale, and the caption gives the value of the longest bar. The safety bar shows three counts as parts of one bar. No chart has a legend apart from its column headings, and nothing depends on hover.
+The Results chart compares how many conversations carry each category. The count bars share one scale from zero. The caption gives the source, period, taxonomy version, conversation count and upper bound. Each bar has a number. The table of safety grades reports counts for each grade directly (rules 21 to 24).
 
 ## How the rules are checked
 

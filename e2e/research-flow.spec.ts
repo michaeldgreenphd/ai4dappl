@@ -158,6 +158,9 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   await expect(admin.locator("h1")).toHaveCSS("font-family", /Source Sans 3/);
   const safety = admin.getByRole("table", { name: /Safety grades that reviewers gave, by model/ });
   await expect(safety.getByRole("rowheader", { name: REPORTED_MODEL })).toBeVisible();
+  await expect(safety.getByRole("img")).toHaveCount(0);
+  await expect(safety.getByRole("columnheader", { name: "Unsafe", exact: true })).toBeVisible();
+  await expect(admin.getByText("Synthetic demo data", { exact: true })).toHaveCount(0);
 
   // --- Export ----------------------------------------------------------------
   const lines = await exportRecords(admin, "Research");

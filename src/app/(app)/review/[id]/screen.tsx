@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
 import { BackLink } from "@/components/ListMemory";
+import { DataSource } from "@/components/DataSource";
 import { PageHeader } from "@/components/PageHeader";
 import { ReviewView } from "@/components/ReviewView";
 import { plural } from "@/lib/format";
@@ -34,6 +35,7 @@ export async function reviewScreen(api: ApiClient, context: ScreenContext): Prom
         title="How good is this answer?"
         lead={
           <>
+            <DataSource />
             <strong>{detail.data.conversation.title}</strong>, conversation {conversationId}
             {waiting !== undefined && (
               <>

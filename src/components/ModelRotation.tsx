@@ -7,6 +7,7 @@ import { percent, plural } from "@/lib/format";
 import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ModelRotation.module.css";
+import { TableCaption } from "@/components/DataSource";
 import { TableScroll } from "./TableScroll";
 
 type Model = Schemas["ModelConfigOut"];
@@ -121,11 +122,11 @@ export function ModelRotation({ models }: { models: Model[] }) {
       )}
       <TableScroll label="Models in the rotation" wide>
         <table className="table table-medium">
-          <caption>
+          <TableCaption>
             {models.length} {plural(models.length, "model", "models")}, {drawn.length} in the draw.
             A share is the weight of a model divided by the sum of the weights of the models in the
             draw. A conversation that has started keeps its model.
-          </caption>
+          </TableCaption>
           <thead>
             <tr>
               <th scope="col">Model</th>
