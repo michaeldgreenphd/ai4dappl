@@ -450,3 +450,5 @@ A label that the backend refuses gets its form back with its turns and the value
 Considered and not done: keeping the keyboard in the form and replaying the keys after the answer. A page cannot replay the Tab key or the arrow keys of a radio group, so the result would differ from what the labeler typed.
 
 Limits: a refused label closes and reopens its form, which a person sees as a short flicker. A label that is still being saved when the tab closes may not reach the backend; the page said "Saving" and never "Saved" in that case. With no pause the sequence saved both labels in 6 of 6 runs on the static demo and in the Playwright test against the full app. No labeler has used the changed form.
+
+Confirmed on 2026-12-12: a researcher read the two options (this behavior, or keeping the keyboard in the form until the backend answers and losing keys typed in between) and chose this behavior.
