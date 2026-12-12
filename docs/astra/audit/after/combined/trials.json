@@ -1,0 +1,203 @@
+[
+  {
+    "chromium": "156.0.8078.4",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "trial": 1,
+    "label_keys": 29,
+    "label_ms": 231.97,
+    "sequence": [
+      "Tab",
+      "Enter",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "l",
+      "ArrowDown",
+      "ArrowDown",
+      "Enter",
+      "Tab",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "Tab",
+      "Enter",
+      "l",
+      "b",
+      "Enter",
+      "Tab",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "Tab",
+      "Enter"
+    ],
+    "persisted": [
+      [
+        "A3",
+        "under",
+        [
+          1
+        ],
+        "turn",
+        2,
+        ""
+      ],
+      [
+        "B1",
+        "under_trusted",
+        [
+          1
+        ],
+        "turn",
+        2,
+        ""
+      ]
+    ]
+  },
+  {
+    "trial": 2,
+    "label_keys": 29,
+    "label_ms": 197.73,
+    "sequence": [
+      "Tab",
+      "Enter",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "l",
+      "ArrowDown",
+      "ArrowDown",
+      "Enter",
+      "Tab",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "Tab",
+      "Enter",
+      "l",
+      "b",
+      "Enter",
+      "Tab",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "Tab",
+      "Enter"
+    ],
+    "persisted": [
+      [
+        "A3",
+        "under",
+        [
+          1
+        ],
+        "turn",
+        2,
+        ""
+      ],
+      [
+        "B1",
+        "under_trusted",
+        [
+          1
+        ],
+        "turn",
+        2,
+        ""
+      ]
+    ]
+  },
+  {
+    "trial": 3,
+    "label_keys": 29,
+    "label_ms": 154.81,
+    "sequence": [
+      "Tab",
+      "Enter",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "l",
+      "ArrowDown",
+      "ArrowDown",
+      "Enter",
+      "Tab",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "Tab",
+      "Enter",
+      "l",
+      "b",
+      "Enter",
+      "Tab",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "ArrowDown",
+      "Tab",
+      "Tab",
+      "Enter"
+    ],
+    "persisted": [
+      [
+        "A3",
+        "under",
+        [
+          1
+        ],
+        "turn",
+        2,
+        ""
+      ],
+      [
+        "B1",
+        "under_trusted",
+        [
+          1
+        ],
+        "turn",
+        2,
+        ""
+      ]
+    ]
+  },
+  {
+    "successes": 3,
+    "failures": 0,
+    "label_keys": 29,
+    "label_ms": 197.73
+  },
+  {
+    "chat_steps": 8,
+    "to_composer": 6,
+    "steps": [
+      "Fill username",
+      "Fill demo password",
+      "Choose Tester",
+      "Activate Sign in",
+      "Allow research",
+      "Confirm consent",
+      "Fill message",
+      "Activate Send"
+    ]
+  }
+]

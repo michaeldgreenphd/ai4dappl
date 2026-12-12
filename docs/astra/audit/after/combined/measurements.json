@@ -1,0 +1,6983 @@
+{
+ "commit": "afe986a",
+ "browser": "156.0.8078.4",
+ "axe": "4.14.0",
+ "screens": {
+  "01-login": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#ffffff"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#ffffff"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "01-login-focus": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#ffffff"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#ffffff"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "65-login-error": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#ffffff"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#ffffff"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "28px/34px/400",
+     "16px/24px/400",
+     "16px/24px/600"
+    ],
+    "h1": 1,
+    "title": "Real Answer AI",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "02-admin-overview": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What needs attention?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What needs attention?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What needs attention?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What needs attention?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "55-method": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "03-upload": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "04-upload-blocked": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#202624/#fff4d6",
+     "#53605a/#fff4d6",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#202624/#fff4d6",
+     "#53605a/#fff4d6",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "46-upload-edited": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#ffffff/#006b5e",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#ffffff/#006b5e",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "47-upload-redacted": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "48-upload-new-source": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations do you want to add?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "05-conversations": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#e6f2ef",
+     "#a32622/#fcedec"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "26-conversations-filtered": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "27-conversations-no-results": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "28-menu-open": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#202624/#e6f2ef",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#202624/#e6f2ef",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#202624/#e6f2ef",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ]
+   }
+  },
+  "06-labeling": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "66-severity-error": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.6,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#202624/#e6f2ef",
+     "#53605a/#e6f2ef",
+     "#006b5e/#e6f2ef",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.6,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#e6f2ef",
+     "#006b5e/#e6f2ef",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "07-labeling-error": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.6,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#202624/#e6f2ef",
+     "#53605a/#e6f2ef",
+     "#006b5e/#e6f2ef",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.6,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#e6f2ef",
+     "#006b5e/#e6f2ef",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "08-taxonomy": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What does each failure category mean?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What does each failure category mean?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What does each failure category mean?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What does each failure category mean?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "09-taxonomy-propose": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "67-proposal-error": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which failure category is missing?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "10-admin-taxonomy": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "11-admin-agreement": {
+   "390": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "48-agreement-context": {
+   "390": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "12-admin-models": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "13-admin-safety": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which messages did the red-flag check match?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which messages did the red-flag check match?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which messages did the red-flag check match?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which messages did the red-flag check match?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "14-admin-results": {
+   "390": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": [
+     "th-has-data-cells"
+    ]
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "15-admin-export": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "56-failure-map": {
+   "390": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 23,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How often do two reviewers agree?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable",
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "35-results-categories": {
+   "390": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": [
+     "color-contrast",
+     "th-has-data-cells"
+    ]
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 6,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Where do the models fail?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "68-export-error": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "69-model-error": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "70-weight-error": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which models answer chat messages?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "16-not-found": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "This page does not exist",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "This page does not exist",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "This page does not exist",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "This page does not exist",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "33-export-created": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.71,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#202624/#eaf4ec",
+     "#53605a/#eaf4ec",
+     "#24613b/#eaf4ec",
+     "#006b5e/#eaf4ec",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.71,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#202624/#eaf4ec",
+     "#53605a/#eaf4ec",
+     "#24613b/#eaf4ec",
+     "#006b5e/#eaf4ec",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which data do you want to export?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "37-taxonomy-texts-missing": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "34-taxonomy-confirm": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "71-taxonomy-discard": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which category proposals need a decision?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "38-conversations-first-page": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#e6f2ef",
+     "#a32622/#fcedec"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "39-conversations-last-page": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#e6f2ef",
+     "#a32622/#fcedec"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "40-conversations-no-such-page": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#006b5e/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "47-blind-upload": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "57-return-to-list": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#e6f2ef"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations need labels?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "17-review-queue": {
+   "390": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#a32622/#fcedec"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#a32622/#fcedec"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "18-review-saved": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#a32622/#fcedec",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#a32622/#fcedec",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "19-review-queue-new": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#a32622/#fcedec"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#a32622/#fcedec"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "20-review-form": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "21-review-missing": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "22-review-focus": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#a32622/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "29-review-unsaved": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "30-review-completed": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.71,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#24613b/#eaf4ec",
+     "#202624/#eaf4ec",
+     "#006b5e/#eaf4ec",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.71,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#24613b/#eaf4ec",
+     "#202624/#eaf4ec",
+     "#006b5e/#eaf4ec",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "58-return-to-queue": {
+   "390": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#a32622/#fcedec"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e",
+     "#a32622/#fcedec"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 2,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "Which conversations are waiting for your review?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "49-annotated-conversation": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What went wrong in this conversation?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "50-annotated-review": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.83,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2",
+     "#006b5e/#f3f4f2",
+     "#53605a/#ffffff",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "How good is this answer?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "23-chat-consent": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "24-chat-empty": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "25-chat": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#53605a/#fcedec",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#53605a/#fcedec",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "31-chat-writing": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#53605a/#fcedec",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#53605a/#fcedec",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "32-chat-stopped": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#53605a/#fcedec",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.65,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#a32622/#fcedec",
+     "#202624/#fcedec",
+     "#006b5e/#fcedec",
+     "#53605a/#fcedec",
+     "#202624/#f3f4f2",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "18px/26px/600"
+    ],
+    "h1": 1,
+    "title": "What is your health question?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "36-chat-consent-change": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "45-chat-training": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#eaf4ec",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#eaf4ec",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "46-chat-withdrawn": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#202624/#eaf4ec",
+     "#ffffff/#006b5e"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#202624/#f3f4f2",
+     "#202624/#eaf4ec",
+     "#ffffff/#006b5e"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Which uses of your conversations do you allow?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "47-chat-consent-required": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 5.96,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8",
+     "#53605a/#f3f4f2"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Before you start",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  },
+  "48-review-permission": {
+   "390": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Who can use this page?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Who can use this page?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Who can use this page?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": []
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 0,
+    "tabularMissing": 0,
+    "synthetic": false,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600"
+    ],
+    "h1": 1,
+    "title": "Who can use this page?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  }
+ },
+ "cold": [
+  {
+   "js": 184.748,
+   "files": 10,
+   "cls": 0.00043194992002636314,
+   "shifts": [
+    [
+     92.30000000074506,
+     0.00043194992002636314
+    ]
+   ]
+  },
+  {
+   "js": 184.748,
+   "files": 10,
+   "cls": 0.00043194992002636314,
+   "shifts": [
+    [
+     91.19999999925494,
+     0.00043194992002636314
+    ]
+   ]
+  },
+  {
+   "js": 184.748,
+   "files": 10,
+   "cls": 0.00043194992002636314,
+   "shifts": [
+    [
+     88.19999999925494,
+     0.00043194992002636314
+    ]
+   ]
+  }
+ ],
+ "failures": []
+}
