@@ -3,7 +3,7 @@
  * table, the link back to a filtered list, the navigation button of a narrow
  * screen, and the step before an action that cannot be undone.
  */
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -95,6 +95,11 @@ describe("scroll area of a table", () => {
 });
 
 describe("link back to a list", () => {
+  afterEach(() => {
+    window.history.replaceState(null, "", "/");
+    vi.restoreAllMocks();
+  });
+
   it("returns to the view of the list that was open, with its filters", () => {
     render(<RememberList name="conversations" href="/conversations?labeled=by_me" />);
     render(
@@ -124,6 +129,51 @@ describe("link back to a list", () => {
       </BackLink>,
     );
     expect(screen.getByRole("link")).toHaveAttribute("href", "/review");
+  });
+
+  it("adds the current record to the original filters and page", () => {
+    pathname = "/conversations/17/";
+    const list = "/conversations?labeled=by_me&source=uploaded&page=2";
+    render(<RememberList name="conversations" href={list} />);
+    render(<BackLink name="conversations" fallback="/conversations">Back</BackLink>);
+    expect(screen.getByRole("link")).toHaveAttribute("href", list + "#record-17");
+  });
+
+  it("rejects a stored prefix that points outside the queue and names the current review", () => {
+    pathname = "/review/18";
+    window.sessionStorage.setItem("afp-list-address", JSON.stringify({ review: "/review/99" }));
+    render(<BackLink name="review" fallback="/review">Back</BackLink>);
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/review#record-18");
+  });
+
+  it("returns to the same record and height after it moves in the list", async () => {
+    const scroll = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
+    const items = [listItem(7, "Synthetic A"), listItem(8, "Synthetic B")];
+    const filters = context({ source: "uploaded" });
+    const list = await conversationsScreen(client({ data: { items, total: 2 } }), filters);
+    const first = render(<div onClick={(event) => event.preventDefault()}>{list}</div>);
+    const link = screen.getByRole("link", { name: "Synthetic B" });
+    vi.spyOn(link, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 125, 80, 30));
+    fireEvent.click(link);
+    expect(window.sessionStorage.getItem("afp-list-address")).toBe(
+      JSON.stringify({ conversations: "/conversations?source=uploaded" }),
+    );
+    first.unmount();
+    window.history.replaceState(null, "", "/conversations/?source=uploaded#record-8");
+    const data = { items: [...items].reverse(), total: 2 };
+    render(await conversationsScreen(client({ data }), filters));
+    const returned = screen.getByRole("link", { name: "Synthetic B" });
+    vi.spyOn(returned, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 75, 80, 30));
+    await waitFor(() => expect(returned).toHaveFocus());
+    expect(scroll).toHaveBeenCalledWith(0, -50);
+  });
+
+  it("announces a missing record without focusing another row", async () => {
+    window.history.replaceState(null, "", "/conversations/?labeled=not_by_me#record-8");
+    const data = { items: [listItem(7, "Synthetic A")], total: 1 };
+    render(await conversationsScreen(client({ data }), context({ labeled: "not_by_me" })));
+    expect(await screen.findByRole("status")).toHaveTextContent("no longer on this page");
+    expect(screen.getByRole("link", { name: "Synthetic A" })).not.toHaveFocus();
   });
 });
 

@@ -181,3 +181,7 @@ F78 addresses audit rows 06 and 07. The static demo explains scripted replies an
 F79 covers audit row 12 on labeling and review. In the local synthetic demo, the keyboard script saved A3 under and B1 under-trusted on turn 2 of conversation 4. Each label had severity 2 and no rationale. All three runs persisted both labels after reload. The script used 29 keys each time. The median of 149.51, 186.42 and 139.03 ms was 149.51 ms. These times include Playwright overhead. No people took part.
 
 The demo tour checks both labels on one turn in state 49 and one label on two turns in state 50. The component tests also cover whole-conversation labels, removal, failed saves, focus return and read-only review. Lint, type checking, the scan, 192 tests and the static build passed.
+
+### Return to the list or queue
+
+F85 addresses audit row 17. The browser keeps the previous position for one trip in the same tab. The link back keeps the current record identifiable after a reload. Demo tour state 57 checks that an uploaded conversation returns to the same filtered list, focused within one pixel of its earlier height. State 58 checks that review 8 receives focus in the saved section after leaving the waiting queue. Component tests cover filters and page together, reordered records, missing rows and invalid stored paths.

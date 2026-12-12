@@ -402,3 +402,9 @@ On the full server each panel now also names the seed filter from the returned c
 ## F82. Check the dataset scope and use the server record
 
 Rules 23, 32 and 33 and audit 05. Before export, restate permissions, review status and sources and link back to the chosen purpose. The generated ExportRecord now describes a line of the NDJSON file. Use it for the bundled demo filter and integration test. Do not change backend eligibility, infer a size before creation or add a field for demo data. Keep the synthetic filename. Validate actual downloads against the backend serialization model separately.
+
+## F85. Return to the record in the list
+
+Rule 20 calls for the same filters, order, page, scroll position and selected record after review. The existing list address retains the page and filters. Both lists have a fixed order. The return link adds the current numeric record ID as a fragment. This also identifies a review that moved from waiting to saved. A thicker underline and a tint mark the linked record after focus moves (rules 08 and 28).
+
+Keep the row’s height in the viewport and its table’s horizontal offset in memory for one trip. The tab’s storage still contains only the address with its filters and page. It receives no record ID, conversation text, labels or grades. After a reload or a direct visit the return link identifies the row without a saved offset. If the row no longer matches the filters, say so without focusing another record. A changed viewport, sticky heading or the end of a shorter list can limit the restored position.

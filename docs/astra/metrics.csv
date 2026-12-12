@@ -1924,6 +1924,106 @@ date,commit,metric,screen,value,method
 2026-12-11,f4df99b,linked_repairs,forms,12,12 field links at 390 and 1440 on Enter
 2026-12-11,32fb2f0,focused_summaries,forms,0,Matched 9 refusal cases per width at 390 and 1440
 2026-12-11,32fb2f0,linked_repairs,forms,0,Matched 12 links per width at 390 and 1440
+2026-12-11,b095a4e,js_gzip_kb,local-login,183.171,"Unique responses, gzip 9, median of 3"
+2026-12-11,b095a4e,cls,local-login,0.00043195,"Largest shift window, median of 3"
+2026-12-11,b095a4e,axe_critical,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,05-conversations,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,05-conversations,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,05-conversations,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,05-conversations,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,05-conversations,20,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,05-conversations,3,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,05-conversations,14,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,05-conversations,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,axe_critical,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,17-review-queue,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,17-review-queue,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,17-review-queue,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,17-review-queue,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,17-review-queue,22,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,17-review-queue,3,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,17-review-queue,12,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,17-review-queue,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,axe_critical,19-review-queue-new,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,19-review-queue-new,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,19-review-queue-new,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,19-review-queue-new,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,19-review-queue-new,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,19-review-queue-new,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,19-review-queue-new,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,19-review-queue-new,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,19-review-queue-new,22,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,19-review-queue-new,3,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,19-review-queue-new,12,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,19-review-queue-new,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,axe_critical,26-conversations-filtered,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,26-conversations-filtered,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,26-conversations-filtered,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,26-conversations-filtered,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,26-conversations-filtered,5.83,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,26-conversations-filtered,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,26-conversations-filtered,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,26-conversations-filtered,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,26-conversations-filtered,16,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,26-conversations-filtered,2,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,26-conversations-filtered,19,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,26-conversations-filtered,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,axe_critical,38-conversations-first-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,38-conversations-first-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,38-conversations-first-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,38-conversations-first-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,38-conversations-first-page,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,38-conversations-first-page,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,38-conversations-first-page,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,38-conversations-first-page,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,38-conversations-first-page,20,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,38-conversations-first-page,3,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,38-conversations-first-page,14,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,38-conversations-first-page,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,axe_critical,39-conversations-last-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,39-conversations-last-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,39-conversations-last-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,39-conversations-last-page,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,39-conversations-last-page,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,39-conversations-last-page,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,39-conversations-last-page,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,39-conversations-last-page,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,39-conversations-last-page,20,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,39-conversations-last-page,3,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,39-conversations-last-page,14,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,39-conversations-last-page,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,axe_critical,57-return-to-list,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,57-return-to-list,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,57-return-to-list,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,57-return-to-list,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,57-return-to-list,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,57-return-to-list,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,57-return-to-list,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,57-return-to-list,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,57-return-to-list,20,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,57-return-to-list,3,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,57-return-to-list,14,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,57-return-to-list,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,axe_critical,58-return-to-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_serious,58-return-to-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_moderate,58-return-to-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,axe_minor,58-return-to-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,b095a4e,min_text_contrast,58-return-to-queue,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,b095a4e,overflow_px,58-return-to-queue,0,"Max document excess, all captures"
+2026-12-11,b095a4e,tabular_missing,58-return-to-queue,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,b095a4e,synthetic_missing,58-return-to-queue,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,b095a4e,rules_pass,58-return-to-queue,22,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_fail,58-return-to-queue,3,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_na,58-return-to-queue,12,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,rules_untested,58-return-to-queue,1,Rule IDs in docs/astra/audit/after/queue/rules.csv
+2026-12-11,b095a4e,return_focus,57-return-to-list,5,Same filter and row within 1 CSS px on 5 of 5 widths
+2026-12-11,b095a4e,return_focus,58-return-to-queue,5,Restored focus in Saved on all 5 widths
 2026-12-11,95f5567,export_schemas,export,2,Backend NDJSON response with link to the ExportRecord schema on both routes
 2026-12-11,ede1e19,js_gzip_kb,local-login,183.193,"Unique responses, gzip 9, median of 3"
 2026-12-11,ede1e19,cls,local-login,0.00043195,"Largest shift window, median of 3"

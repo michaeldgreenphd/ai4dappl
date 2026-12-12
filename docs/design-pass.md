@@ -271,3 +271,7 @@ Limits: one person judged the images. The demo shows scripted replies, so no ima
 ### Annotated conversations, F79
 
 The local demo tour recorded 166 screenshots at 1440, 1024, 390 and 320px with no page overflow. In states 49 and 50 the notes were beside the turns at 1440px and under the turns at the other three widths. The second turn retained the focus ring after adding the review label in state 50. Checklist item 14 remains open for the direction error in state 07. Audit row 16 tracks the missing linked summary. No screen reader or clinician evaluation was performed.
+
+### Returning to a record, F85
+
+The previous limit on restoring the list position is covered by tour states 57 and 58. Chromium ran the local synthetic demo at 1440, 768, 720, 390 and 320px. All five returns to the filtered list retained the query, focused the original link and placed it within one CSS pixel of its earlier position. All five returns after a save focused the same review in the saved section. Exact placement is limited by the remaining scroll range when a row moves. The script did not measure navigation by people.
