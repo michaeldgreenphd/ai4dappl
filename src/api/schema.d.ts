@@ -881,8 +881,17 @@ export interface components {
             both: number;
             /** First Only */
             first_only: number;
+            /**
+             * Interval Note
+             * @default
+             */
+            interval_note: string;
             /** Kappa */
             kappa: number | null;
+            /** Kappa High */
+            kappa_high?: number | null;
+            /** Kappa Low */
+            kappa_low?: number | null;
             /** Key */
             key: string;
             /** Layer Code */
