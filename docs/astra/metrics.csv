@@ -1112,3 +1112,11 @@ date,commit,metric,screen,value,method
 2026-12-11,245ff8c,scroll_y,agreement-320,1157,CSS pixels to center A8
 2026-12-11,245ff8c,scroll_y,agreement-768,393,CSS pixels to center A8
 2026-12-11,245ff8c,scroll_y,agreement-zoom,776,CSS pixels to center A8
+2026-12-11,32fb2f0,scroll_y,agreement-320,773,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-320,0,Visible A8 row and kappa header out of 2
+2026-12-11,32fb2f0,scroll_y,agreement-390,677,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-390,0,Visible A8 row and kappa header out of 2
+2026-12-11,32fb2f0,scroll_y,agreement-768,393,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-768,2,Visible A8 row and kappa header out of 2
+2026-12-11,32fb2f0,scroll_y,agreement-zoom,712,CSS pixels to center A8
+2026-12-11,32fb2f0,table_context,agreement-zoom,0,Visible A8 row and kappa header out of 2
