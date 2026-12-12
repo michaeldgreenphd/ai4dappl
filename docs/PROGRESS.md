@@ -137,4 +137,8 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
 
-F74 verification. At 32fb2f0 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+F74 verification. At 2aefbd6 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+
+### Return to the list or queue
+
+F85 addresses audit row 17. The browser keeps the previous position for one trip in the same tab. The link back keeps the current record identifiable after a reload. Demo tour state 57 checks that an uploaded conversation returns to the same filtered list, focused within one pixel of its earlier height. State 58 checks that review 8 receives focus in the saved section after leaving the waiting queue. Component tests cover filters and page together, reordered records, missing rows and invalid stored paths.

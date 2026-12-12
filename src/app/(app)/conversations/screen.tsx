@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
-import { RememberList } from "@/components/ListMemory";
+import { RecordLink, RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
@@ -187,7 +187,9 @@ export async function conversationsScreen(
                 {data.items.map((item) => (
                   <tr key={item.id}>
                     <th scope="row">
-                      <Link href={`/conversations/${item.id}`}>{item.title}</Link>
+                      <RecordLink name="conversations" id={item.id}>
+                        {item.title}
+                      </RecordLink>
                       {item.has_red_flag && (
                         <>
                           {" "}

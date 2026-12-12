@@ -256,3 +256,7 @@ The author of the change looked at the login page, the chat page in its four sta
 The three checks on the final state of the rename: `npm run contrast` passes with 79 states and 24 pairs of text and background; `npm run access` passes with 119 states at three widths, 2,761 controls and 2,803 stops of the Tab key; `npm run screenshots` wrote 158 images, and no page scrolls sideways.
 
 Limits: one person judged the images. The demo shows scripted replies, so no image shows an answer in which a model uses the name Adda.
+
+### Returning to a record, F85
+
+The previous limit on restoring the list position is covered by tour states 57 and 58. Chromium ran the local synthetic demo at 1440, 768, 720, 390 and 320px. All five returns to the filtered list retained the query, focused the original link and placed it within one CSS pixel of its earlier position. All five returns after a save focused the same review in the saved section. Exact placement is limited by the remaining scroll range when a row moves. The script did not measure navigation by people.
