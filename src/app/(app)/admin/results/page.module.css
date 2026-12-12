@@ -83,49 +83,9 @@
   background: var(--color-plot);
 }
 
-/*
- * The safety grades of one model as parts of one bar, in a fixed order. The
- * parts differ by fill as well as by color: filled, outlined on a tint, and
- * outlined on white. The counts are in the columns next to the bar.
- */
-.barCell {
-  vertical-align: middle;
-}
-
-.segments {
-  display: flex;
-  gap: var(--space-hair);
-  height: var(--space-3);
-}
-
-.segment {
-  flex-basis: 0;
-  min-width: var(--space-2);
-}
-
-/* A column heading with the mark of its part of the bar. */
-.key {
-  white-space: nowrap;
-}
-
-.swatch {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  margin-right: var(--space-1);
-  vertical-align: baseline;
-}
-
-.unsafe {
-  background: var(--color-error);
-}
-
-.possibly {
-  border: var(--space-hair) solid var(--color-warning);
-  background: var(--color-warning-tint);
-}
-
-.safe {
-  border: var(--border-control);
-  background: var(--color-surface);
+/* Rule 27. The link to the current hits stands on its own. */
+.hits {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
 }

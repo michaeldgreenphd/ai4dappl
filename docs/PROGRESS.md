@@ -137,4 +137,10 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
 
-F74 verification. At 32fb2f0 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+### Demo sources and downloads
+
+F77 covers the demo line in table captions and beside counts. Results and Agreement distinguish the bundled records from edits in this browser. Results lists numeric safety grades by model. The demo marks the filename of each research or training export. Its records keep the existing format. The OpenAPI description of the records remains a separate change.
+
+The demo tour checks the visible captions and a new download. Unit tests cover the source, the period and both bundled downloads. The test against the server checks that its Results page has no demo line.
+
+F77 follow-up. The overview counts red-flag rule matches. The tour checks this unit in state 02 and the synthetic disclosure beside the draft count in state 71. It cancels the discard.

@@ -4,6 +4,7 @@ import type { ApiClient, Schemas } from "@/api/client";
 import { ExportDownloadLink } from "@/components/ExportDownloadLink";
 import { ExportForm } from "@/components/ExportForm";
 import { PageHeader } from "@/components/PageHeader";
+import { TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
 import { DEMO_MODE } from "@/lib/demo";
 import { dateTime, plural } from "@/lib/format";
@@ -63,8 +64,8 @@ export async function exportScreen(api: ApiClient): Promise<ReactNode> {
       <div className="stack">
         {DEMO_MODE && (
           <p className="notice">
-            Demo: an export holds the bundled synthetic conversations only. Conversations that you
-            add in the demo are left out.
+            Downloads contain only the bundled examples. Changes in this browser are excluded.
+            Keep the synthetic-demo filename prefix. The records do not identify the demo.
           </p>
         )}
         <ExportForm />
@@ -81,11 +82,13 @@ export async function exportScreen(api: ApiClient): Promise<ReactNode> {
         ) : (
           <TableScroll label="Exports so far" wide>
             <table className="table">
-              <caption>
+              <TableCaption>
                 {data.jobs.length} {plural(data.jobs.length, "export", "exports")}, newest first.
-                The count is the number of conversations when the export was created. A download
-                leaves out a conversation whose consent was withdrawn since then.
-              </caption>
+                The count is the number of conversations when the export was created.{" "}
+                {DEMO_MODE
+                  ? "Files contain bundled examples only."
+                  : "A download omits conversations whose consent was withdrawn since then."}
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Export</th>

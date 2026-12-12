@@ -3,6 +3,8 @@
 import { type FormEvent, useState } from "react";
 
 import { api, errorMessage, type Schemas } from "@/api/client";
+import { DataSource } from "@/components/DataSource";
+import { DEMO_MODE } from "@/lib/demo";
 import { plural } from "@/lib/format";
 import { useRefresh } from "@/lib/refresh";
 
@@ -125,14 +127,16 @@ export function ExportForm() {
           />
           <span>Only conversations with at least one review</span>
         </label>
-        <label className="choice">
-          <input
-            type="checkbox"
-            checked={includeSeed}
-            onChange={(event) => setIncludeSeed(event.target.checked)}
-          />
-          <span>Include the synthetic seed conversations</span>
-        </label>
+        {!DEMO_MODE && (
+          <label className="choice">
+            <input
+              type="checkbox"
+              checked={includeSeed}
+              onChange={(event) => setIncludeSeed(event.target.checked)}
+            />
+            <span>Include the synthetic seed conversations</span>
+          </label>
+        )}
       </fieldset>
       {error !== null && (
         <p className="notice notice-error" role="alert">
@@ -141,6 +145,7 @@ export function ExportForm() {
       )}
       {created !== null && (
         <p className="notice notice-success" role="status">
+          <DataSource source="export" />
           <span className="notice-title">Created.</span> Export {created.id} was created with{" "}
           {created.record_count} {plural(created.record_count, "conversation", "conversations")}.{" "}
           {created.record_count > 0 && (

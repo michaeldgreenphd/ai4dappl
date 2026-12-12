@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
+import { TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
 import { plural } from "@/lib/format";
 
@@ -128,10 +129,10 @@ export async function taxonomyScreen(api: ApiClient): Promise<ReactNode> {
           <div className={styles.proposals}>
             <TableScroll label="Your proposals" wide>
               <table className="table">
-                <caption>
+                <TableCaption>
                   {proposals.data.length} {plural(proposals.data.length, "proposal", "proposals")}{" "}
                   that you sent, newest first.
-                </caption>
+                </TableCaption>
                 <thead>
                   <tr>
                     <th scope="col">Name</th>

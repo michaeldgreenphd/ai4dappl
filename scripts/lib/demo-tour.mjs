@@ -9,10 +9,20 @@
  * is synthetic. The walk changes only the demo data of its own browser
  * context.
  */
-export async function tour(page, base, visit, { narrow = false } = {}) {
+export async function tour(page, base, onVisit, { narrow = false } = {}) {
   const failures = [];
   page.on("dialog", (dialog) => dialog.accept());
 
+  // A page-level warning cannot identify a table when read on its own.
+  const visit = async (name) => {
+    const tables = page.locator("main table:visible");
+    const missing = await tables.evaluateAll((items) =>
+      items.filter((table) => !table.caption?.innerText.split("\n").includes("Synthetic demo data"))
+        .length,
+    );
+    if (missing) failures.push(`${name}: ${missing} tables lack the synthetic line`);
+    await onVisit(name);
+  };
   const open = async (path) => {
     await page.goto(base + path);
     await page.getByRole("heading", { level: 1 }).waitFor();
@@ -46,6 +56,7 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
   // The pages of an admin.
   await step("overview", async () => {
     await signIn("mentor", "Admin", "/admin/");
+    await page.getByText(/recorded \d+ rule match(es)? in live chat/).waitFor({ timeout: 3000 });
     await visit("02-admin-overview");
   });
   await step("upload", async () => {
@@ -125,6 +136,15 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
       .filter({ hasText: /Export \d+ was created/ })
       .waitFor();
     await visit("33-export-created");
+    const status = page.getByRole("status").filter({ hasText: /Export \d+ was created/ });
+    await status.getByText("Synthetic demo data", { exact: true }).waitFor();
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      status.getByRole("link").click(),
+    ]);
+    if (!file.suggestedFilename().startsWith("synthetic-demo-")) {
+      failures.push("The export filename does not identify the demo.");
+    }
   });
   await step("publish confirm", async () => {
     await open("/admin/taxonomy/");
@@ -146,6 +166,12 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByRole("button", { name: /^Publish version/ }).click();
     await page.getByRole("group", { name: "Confirm" }).waitFor();
     await visit("34-taxonomy-confirm");
+    await page.getByRole("button", { name: "Do not publish" }).click();
+    await page.getByRole("button", { name: "Discard the draft", exact: true }).click();
+    const confirm = page.getByRole("group", { name: "Confirm" });
+    await confirm.getByText("Synthetic demo data", { exact: true }).waitFor({ timeout: 3000 });
+    await visit("71-taxonomy-discard");
+    await confirm.getByRole("button", { name: "Keep the draft" }).click();
   });
   await step("conversation list on several pages", async () => {
     // The list shows 50 conversations on a page. The demo starts with 14, so

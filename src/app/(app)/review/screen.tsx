@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
+import { TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 
@@ -48,7 +49,7 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
           </p>
           <TableScroll label="Conversations waiting for your review" wide>
             <table className="table">
-              <caption>
+              <TableCaption>
                 {data.waiting_total}{" "}
                 {plural(data.waiting_total, "conversation is", "conversations are")} waiting for
                 your review.
@@ -57,7 +58,7 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
                   : ""}{" "}
                 Conversations that the red-flag check matched come first, then conversations that
                 already have one review.
-              </caption>
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Conversation</th>
@@ -105,10 +106,10 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
           <h2 id="done">Reviews that you have saved</h2>
           <TableScroll label="Reviews that you have saved">
             <table className={`table ${styles.doneTable}`}>
-              <caption>
+              <TableCaption>
                 {data.done.length} {plural(data.done.length, "review", "reviews")}, the newest
                 first. You can open a saved review and change it.
-              </caption>
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Conversation</th>

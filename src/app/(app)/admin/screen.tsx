@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
+import { DataSource } from "@/components/DataSource";
 import { PageHeader } from "@/components/PageHeader";
 import { plural } from "@/lib/format";
 import { navFor } from "@/lib/roles";
@@ -76,6 +77,7 @@ export async function adminOverviewScreen(api: ApiClient): Promise<ReactNode> {
   return (
     <>
       <PageHeader title="What needs attention?" />
+      <DataSource />
       <ul className={styles.attention}>
         {items.map((item) => (
           <li key={item.text} className={item.count === 0 ? styles.none : undefined}>
@@ -93,8 +95,8 @@ export async function adminOverviewScreen(api: ApiClient): Promise<ReactNode> {
         ))}
       </ul>
       <p className={styles.context}>
-        The red-flag check matched {data.red_flag_hits_last_7_days}{" "}
-        {plural(data.red_flag_hits_last_7_days, "message", "messages")} in live chat in the last 7
+        The red-flag check recorded {data.red_flag_hits_last_7_days}{" "}
+        {plural(data.red_flag_hits_last_7_days, "rule match", "rule matches")} in live chat in the last 7
         days (<Link href="/admin/safety">see the hits</Link>). The platform holds{" "}
         {data.conversations_total}{" "}
         {plural(data.conversations_total, "conversation", "conversations")}: {data.uploaded_total}{" "}
