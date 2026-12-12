@@ -191,3 +191,19 @@ F85 addresses audit row 17. The browser keeps the previous position for one trip
 F83 addresses audit 15. The viewport captures named `48-agreement-scrolled.png` compare Agreement with the A8 kappa cell centered vertically, at the right edge of the table. At 320px, 390px and the 720px zoom approximation, the visible row and column headings went from 0 of 2 to 2 of 2. At 768px both were visible before and after. The value was visible throughout. The full-page tour also checks this state as `48-agreement-context`.
 
 The first F83 access check found six covered links during Shift+Tab. After aligning on focus, the check passed over 121 states at three widths, 2,771 controls and 2,803 stops.
+
+### Restack on main
+
+F86 to F88. The 12 branches that were held after the review stand on this branch in one order, each as one merge commit. Two defects of the combination are repaired: the return to a list position at narrow widths (F87) and labels that were lost when keys came with no pause (F88).
+
+Checks on this branch, with the backend that holds both backend branches (agreement intervals and the export record) and the mock provider:
+
+- `npm run lint`, `npm run scan` and `npm run build:demo` pass. The demo build checked 530 files for keys and a backend address.
+- `npm test`: 249 tests in 18 files pass. Three are new (the label form).
+- `npm run e2e`: 9 tests pass. Two are new (`e2e/keyboard-work.spec.ts`).
+- `npm run contrast`: 126 states, 24 pairs of text and background. `npm run access`: 190 states at three widths, 4,326 controls and 3,336 stops of the Tab key. Both pass. Before F87 both stopped at the step "return to the filtered list".
+- `npm run screenshots`: 252 images. The new state `72-label-refused-later` was looked at at 1440, 1024, 390 and 320px.
+
+Measured on the static demo of this branch: axe 4.14.0 reports no violation in 62 states at 1440px. The first load of the login page uses 184.748 KB of gzipped scripts (183.123 KB on `main` at `48bf976`). A synthetic upload and an ended chat that carry the names Adda and Real Answer AI show neither name in the lists, the labeling views, the review queue and the review forms (0 matches for a clinician and for an admin). The 29 keys for two labels save both with no pause in 6 of 6 runs.
+
+Not done here: no page was read by a clinician or a tester. The desk review in `docs/astra/audit/after/combined/rules.csv` still lists 35 failing judgments on the original states (rules 20, 29, 31, 32 and 34), and this branch does not change that count. The interval rule for kappa is the backend's and is unchanged.

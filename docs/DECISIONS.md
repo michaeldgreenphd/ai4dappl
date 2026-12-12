@@ -418,3 +418,35 @@ Rule 28 also applies between browser events. In the first run, the column header
 Rule 20 calls for the same filters, order, page, scroll position and selected record after review. The existing list address retains the page and filters. Both lists have a fixed order. The return link adds the current numeric record ID as a fragment. This also identifies a review that moved from waiting to saved. A thicker underline and a tint mark the linked record after focus moves (rules 08 and 28).
 
 Keep the row’s height in the viewport and its table’s horizontal offset in memory for one trip. The tab’s storage still contains only the address with its filters and page. It receives no record ID, conversation text, labels or grades. After a reload or a direct visit the return link identifies the row without a saved offset. If the row no longer matches the filters, say so without focusing another record. A changed viewport, sticky heading or the end of a shorter list can limit the restored position.
+
+## F86. The 12 held branches are merged in one fixed order, on one branch
+
+The measurements in `HANDOFF.md` and `docs/astra/` describe a local composite (`afe986a`) that is in no branch. Each of the 12 branches passed CI alone. Merged one after another they conflicted in code, one component test failed, and the walk step "return to the filtered list" failed at narrow widths.
+
+This branch starts at the tokens branch and merges the others in this order: provenance, failure-map, export, blind-demo, upload, patient-chat, annotations, method, validation, queue, tables, handoff. Each branch is one merge commit, and its message names the files that conflicted and what each file keeps. The export branch supplies the generated client stamp and the fixtures, because its copies were made from the backend contract with both backend branches. One test changed: `tests/export.test.tsx` now looks for the link inside the error summary, because the export branch adds a second link to the page.
+
+The four append-only records (`docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/design-pass.md`, `docs/astra/metrics.csv`) hold the additions of each branch once. Decisions F74 to F85 stand in number order at the end. F81 and F84 stay where their branches put them. Six branches carried an older copy of the F74 verification line that cites a commit which is not in this repository (`2aefbd6`). The record keeps the copy of the tokens branch (`32fb2f0`). `docs/astra/metrics.csv` is the file of the handoff branch, which holds every row of the other branches.
+
+Limits: the figures in `HANDOFF.md` and `docs/astra/` stay as their author wrote them and describe `afe986a`, not this branch. The measurements of this branch are in `docs/PROGRESS.md` ("Restack on main"). Only the files that conflicted or that F87 and F88 change were read line by line here.
+
+## F87. A wide table is measured before the first paint
+
+On a screen narrower than the table, the conversation list and the review queue returned to a position below the saved one: 32px lower at 720px and 56px lower at 390px, which is the height of the hint "This table is wider than the screen". F85 restores the position in the first animation frame after the list appears. `useOverflow` learned that the table overflows from a passive effect, so the hint could arrive after that frame and move the rows. The order depended on timing. The queue branch alone passed, and together with the tables branch (F83) the step failed in `npm run contrast` and `npm run access`.
+
+`useOverflow` now measures in a layout effect. React renders the hint and the styles of the scroll area before the browser paints, so the frame in which the position is restored has the final layout. The evidence pane uses the same hook and gets its answer one frame earlier.
+
+Checked on the static demo at 1440, 720, 390 and 320px with three runs each: the record returns to the saved position within 1px in 12 of 12 runs. Before the change the step failed at 720, 390 and 320px.
+
+Limits: a layout change that arrives later (a web font that loads after the first frame, a resized window) can still move the rows after the position was restored. The Playwright test at 390px passes with and without the change in the development build of the full app. The walk on the static demo is the check that fails without it.
+
+## F88. A label is sent without holding the keyboard (changes F79)
+
+F79 returned the keyboard to the turn only after the backend confirmed a label, and the button of the form was disabled during the save. Keys typed during the save went to the wrong control. The recorded sequence of 29 keys for two labels on one turn saved one label or none when the keys came with no pause (0 of 3 runs on the combined demo). In one run the keys reached "Remove" and removed the label that had just been saved. With a pause of 20ms or more per key both labels were saved. With a real backend the save is a network round trip, so a fast labeler can meet the same gap.
+
+Sending a label now closes its form and returns the keyboard to the turn at once. The page says "Saving A3 on turn 2." A label appears in "Your labels" and beside its turn, and the page says "Saved", only after the backend confirmed it (section 8 of `AGENTS.md`, forms and states). Labels go to the backend one after another in the order sent.
+
+A label that the backend refuses gets its form back with its turns and the values that were entered, and the error summary takes the focus. When another form is open at that moment, a notice names the label that was not saved, and its form opens after the open form is sent or closed. Nothing that the labeler entered in either form is replaced. The frontend still sends a label as it is. The backend decides whether a direction is missing (hard rule 7).
+
+Considered and not done: keeping the keyboard in the form and replaying the keys after the answer. A page cannot replay the Tab key or the arrow keys of a radio group, so the result would differ from what the labeler typed.
+
+Limits: a refused label closes and reopens its form, which a person sees as a short flicker. A label that is still being saved when the tab closes may not reach the backend; the page said "Saving" and never "Saved" in that case. With no pause the sequence saved both labels in 6 of 6 runs on the static demo and in the Playwright test against the full app. No labeler has used the changed form.
