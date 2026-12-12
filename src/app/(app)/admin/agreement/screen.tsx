@@ -9,6 +9,7 @@ import { DEMO_MODE } from "@/lib/demo";
 import { percent, plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
 
+import { FailureMap } from "./FailureMap";
 import styles from "./page.module.css";
 
 /* Kappa with two decimals, or the words "Not defined". */
@@ -80,6 +81,8 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
           clinicians agree.
         </p>
       )}
+      <FailureMap data={data} />
+      <h2 id="paired-counts">Paired counts</h2>
       {n === 0 ? (
         <p className="notice">
           No conversation has two reviews yet, so there is nothing to compare. A conversation gets

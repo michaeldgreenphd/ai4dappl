@@ -116,6 +116,22 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
       await visit(name);
     });
   }
+  await step("failure map", async () => {
+    await open("/admin/agreement/");
+    const figures = page.getByRole("figure");
+    const widths = await figures.evaluateAll((items) =>
+      items.map((item) => item.querySelector('[aria-hidden="true"]').clientWidth),
+    );
+    if (widths.length !== 20 || new Set(widths).size !== 1) {
+      throw new Error("Missing category or differing plot widths");
+    }
+    if ((await figures.getByText("Synthetic demo data", { exact: true }).count()) !== 20) {
+      throw new Error("Each category needs its own source");
+    }
+    await visit("56-failure-map");
+    await page.getByRole("link", { name: "See counts and assumptions" }).click();
+    await page.waitForURL("**/#paired-counts");
+  });
   await step("results by category", async () => {
     await open("/admin/results/");
     await page.getByText("Show the categories for each model").click();
