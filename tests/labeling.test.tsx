@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -183,6 +183,97 @@ describe("labeling view", () => {
     expect(screen.getByText(/None yet/)).toBeInTheDocument();
     expect(screen.queryByRole("note")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Turn 2 is selected" })).toBeVisible();
+  });
+
+  it("returns to the turn when a label is sent and shows it as saved only after the answer", async () => {
+    const user = userEvent.setup();
+    const answer = Promise.withResolvers<{ data: ReturnType<typeof label> }>();
+    post.mockReturnValue(answer.promise);
+    renderView([]);
+    const second = screen.getByRole("button", { name: "Select turn 2" });
+    second.focus();
+    await user.keyboard("l{Enter}{Tab}{Tab}{ArrowDown}{ArrowDown}{Tab}{Tab}{Enter}");
+
+    // The backend has not answered. The keyboard is back on the turn already.
+    expect(post).toHaveBeenCalledTimes(1);
+    expect(second).toHaveFocus();
+    expect(screen.getByText("Saving A1 on turn 2.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Add label A1" })).not.toBeInTheDocument();
+    expect(screen.getByText(/None yet/)).toBeInTheDocument();
+    expect(screen.queryByRole("note")).not.toBeInTheDocument();
+
+    answer.resolve({ data: label() });
+    expect(await screen.findByText("Saved A1 on turn 2.")).toBeVisible();
+    expect(screen.getByRole("note", { name: "Your A1 label for turn 2" })).toBeVisible();
+    expect(screen.queryByText(/Saving/)).not.toBeInTheDocument();
+    expect(second).toHaveFocus();
+  });
+
+  it("saves two labels in the order sent when the keys of the second come before the first answer", async () => {
+    const user = userEvent.setup();
+    const first = Promise.withResolvers<{ data: ReturnType<typeof label> }>();
+    const later = Promise.withResolvers<{ data: ReturnType<typeof label> }>();
+    post.mockReturnValueOnce(first.promise).mockReturnValueOnce(later.promise);
+    renderView([]);
+    const second = screen.getByRole("button", { name: "Select turn 2" });
+    second.focus();
+    // A1 with severity 3, then B4 with severity 2, with no wait in between.
+    await user.keyboard("l{Enter}{Tab}{Tab}{ArrowDown}{ArrowDown}{Tab}{Tab}{Enter}");
+    await user.keyboard("lb{Enter}{Tab}{Tab}{ArrowDown}{Tab}{Tab}{Enter}");
+
+    // The second label waits for the answer to the first.
+    expect(post).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Saving A1 on turn 2 and B4 on turn 2.")).toBeVisible();
+    expect(second).toHaveFocus();
+
+    first.resolve({ data: label() });
+    await waitFor(() => expect(post).toHaveBeenCalledTimes(2));
+    expect(screen.getByText("Saved A1 on turn 2. Saving B4 on turn 2.")).toBeVisible();
+    later.resolve({
+      data: label({ id: 502, category_id: 14, category_code: "B4", category_name: "Contradiction missed", severity: 2 }),
+    });
+    expect(await screen.findByText("Saved B4 on turn 2.")).toBeVisible();
+    expect(screen.getAllByRole("note")).toHaveLength(2);
+    expect(post.mock.calls.map((call) => call[1].body)).toMatchObject([
+      { category_id: 1, turn_ids: [101], severity: 3 },
+      { category_id: 14, turn_ids: [101], severity: 2 },
+    ]);
+  });
+
+  it("gives a refused label its form back after the form that is open now", async () => {
+    const user = userEvent.setup();
+    const answer = Promise.withResolvers<{ error: { detail: string } }>();
+    post.mockReturnValueOnce(answer.promise);
+    renderView([]);
+
+    await user.click(screen.getByRole("button", { name: "Select turn 2" }));
+    await user.click(screen.getByRole("button", { name: /A3 Wrong level of care/ }));
+    await user.click(screen.getByRole("radio", { name: /^3/ }));
+    await user.click(screen.getByRole("button", { name: "Add label A3" }));
+    // The labeler starts another label before the backend refuses the first.
+    await user.click(screen.getByRole("button", { name: /B4 Contradiction/ }));
+    await user.click(screen.getByRole("radio", { name: /^2/ }));
+    answer.resolve({
+      error: { detail: "A3 (Wrong level of care) is a two-sided category. Choose a direction: over, under." },
+    });
+
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent("A3 on turn 2 was not saved.");
+    expect(notice).not.toHaveFocus();
+    expect(screen.getByRole("button", { name: "Add label B4" })).toBeVisible();
+    expect(screen.getByRole("radio", { name: /^2/ })).toBeChecked();
+
+    // Closing the open form brings the refused label back with what was entered.
+    await user.click(screen.getByRole("button", { name: /B4 Contradiction/ }));
+    const summary = await screen.findByRole("alert");
+    expect(summary).toHaveTextContent("Choose a direction: over, under.");
+    await waitFor(() => expect(summary).toHaveFocus());
+    expect(within(summary).getByRole("link")).toHaveAttribute("href", "#label-direction");
+    expect(screen.getByRole("button", { name: "Add label A3" })).toBeVisible();
+    expect(screen.getByRole("radio", { name: /^3/ })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Turn 2 is selected" })).toBeVisible();
+    expect(screen.getByText(/None yet/)).toBeInTheDocument();
+    expect(screen.queryByText(/was not saved\. The form/)).not.toBeInTheDocument();
   });
 
   it("offers no direction for a one-sided category and labels the whole conversation", async () => {

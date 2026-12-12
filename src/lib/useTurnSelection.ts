@@ -28,12 +28,22 @@ export function useTurnSelection() {
     categoryRef.current?.focus();
   }
 
-  /* Return to the turn only after the backend confirms this label. */
+  /*
+   * The label form calls this when it hands a label to the backend. The
+   * keyboard returns to the turn at once, so that keys typed while the backend
+   * answers go to the turn and not to a control that is about to disappear.
+   */
   function clear() {
     setSelected([]);
     origin.current?.focus();
     origin.current = null;
   }
 
-  return { selected, toggle, clear, categoryRef, chooseCategory };
+  /* The backend refused a label: select its turns again for the form that reopens. */
+  function restore(turnIds: number[]) {
+    origin.current = null;
+    setSelected(turnIds.slice(-MAX_TURNS_PER_LABEL));
+  }
+
+  return { selected, toggle, clear, restore, categoryRef, chooseCategory };
 }

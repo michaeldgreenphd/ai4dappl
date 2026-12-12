@@ -405,6 +405,34 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
     }
     await visit("49-annotated-conversation");
   });
+  await step("label refused during another form", async () => {
+    await open("/conversations/4/");
+    await page.getByRole("button", { name: /^A3 / }).click();
+    await page.getByRole("radio", { name: /^2/ }).check();
+    // Send A3 without a direction and open B1 in the same task. The refusal
+    // of the backend then arrives while the form of B1 is open.
+    await page.evaluate(() => {
+      const button = (start) =>
+        [...document.querySelectorAll("main button")].find((item) =>
+          item.textContent.trim().startsWith(start),
+        );
+      button("Add label A3").click();
+      button("B1").click();
+    });
+    await page
+      .getByRole("alert")
+      .filter({ hasText: "A3 on the whole conversation was not saved." })
+      .waitFor();
+    await page.getByRole("button", { name: "Add label B1" }).waitFor();
+    await visit("72-label-refused-later");
+    // Closing the open form brings the refused label back with its severity.
+    await page.getByRole("button", { name: /^B1 / }).click();
+    await page.locator('main [role="alert"]:focus').filter({ hasText: /direction/i }).waitFor();
+    await page.getByRole("button", { name: "Add label A3" }).waitFor();
+    if (!(await page.getByRole("radio", { name: /^2/ }).isChecked())) {
+      throw new Error("The refused label lost its severity");
+    }
+  });
   await step("annotated review", async () => {
     await open("/review/8/");
     await page.getByRole("button", { name: "Select turn 1", exact: true }).press("Space");

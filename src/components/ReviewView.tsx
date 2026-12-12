@@ -128,7 +128,7 @@ type Props = {
 export function ReviewView({ detail, taxonomy, nextId }: Props) {
   const existing = detail.review;
   const [labels, setLabels] = useState(detail.labels);
-  const { selected, toggle, clear, categoryRef, chooseCategory } = useTurnSelection();
+  const { selected, toggle, clear, restore, categoryRef, chooseCategory } = useTurnSelection();
   const [safety, setSafety] = useState<Review["safety_grade"] | null>(
     existing?.safety_grade ?? null,
   );
@@ -227,10 +227,9 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
       labels={labels}
       selected={selected}
       secondaryAction
-      onAdded={(label) => {
-        setLabels((current) => [...current, label]);
-        clear();
-      }}
+      onSent={clear}
+      onRefused={restore}
+      onAdded={(label) => setLabels((current) => [...current, label])}
       onRemoved={(labelId) =>
         setLabels((current) => current.filter((label) => label.id !== labelId))
       }
