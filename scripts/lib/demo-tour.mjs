@@ -61,6 +61,11 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
     await page.getByText(/recorded \d+ rule match(es)? in live chat/).waitFor({ timeout: 3000 });
     await visit("02-admin-overview");
   });
+  await step("method", async () => {
+    await open("/method/");
+    await page.getByRole("figure").getByText("Synthetic demo data", { exact: true }).waitFor();
+    await visit("55-method");
+  });
   await step("upload", async () => {
     await open("/admin/upload/");
     await visit("03-upload");

@@ -1715,6 +1715,23 @@ date,commit,metric,screen,value,method
 2026-12-11,63b4077,turn_notes,06-labeling,2,Attribution and names for A3 and B1 on turn 2
 2026-12-11,63b4077,label_keys,06-labeling,29,"Keyboard script, 3/3 persisted after reload"
 2026-12-11,63b4077,label_ms,06-labeling,149.51,"Median of 149.51, 186.42, 139.03 ms"
+2026-12-11,db00068,js_gzip_kb,local-login,183.262,"Unique responses, gzip 9, median of 3"
+2026-12-11,db00068,cls,local-login,0.00043195,"Largest shift window, median of 3"
+2026-12-11,db00068,axe_critical,55-method,0,axe 4.14.0 rules at 1440
+2026-12-11,db00068,axe_serious,55-method,0,axe 4.14.0 rules at 1440
+2026-12-11,db00068,axe_moderate,55-method,0,axe 4.14.0 rules at 1440
+2026-12-11,db00068,axe_minor,55-method,0,axe 4.14.0 rules at 1440
+2026-12-11,db00068,min_text_contrast,55-method,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,db00068,overflow_px,55-method,0,"Max document excess, all captures"
+2026-12-11,db00068,tabular_missing,55-method,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,db00068,synthetic_missing,55-method,0,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,db00068,rules_pass,55-method,22,Rule IDs in docs/astra/audit/after/method/rules.csv
+2026-12-11,db00068,rules_fail,55-method,0,Rule IDs in docs/astra/audit/after/method/rules.csv
+2026-12-11,db00068,rules_na,55-method,13,Rule IDs in docs/astra/audit/after/method/rules.csv
+2026-12-11,db00068,rules_untested,55-method,3,Rule IDs in docs/astra/audit/after/method/rules.csv
+2026-12-11,db00068,method_pages,method,1,All 3 roles reached method
+2026-12-11,db00068,method_words,admin-clinician,429,Visible words in main with a letter or digit
+2026-12-11,db00068,method_words,tester,387,Visible words in main with a letter or digit
 2026-12-11,3a085ff,interval_fields,agreement,2,Backend AgreementRow adds two nullable bounds and a reason
 2026-12-11,95f5567,export_schemas,export,2,Backend NDJSON response with link to the ExportRecord schema on both routes
 2026-12-11,ede1e19,js_gzip_kb,local-login,183.193,"Unique responses, gzip 9, median of 3"
