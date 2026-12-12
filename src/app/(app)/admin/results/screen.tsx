@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 
 import type { ApiClient, Schemas } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
+import { DataSource, TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
+import { DEMO_MODE } from "@/lib/demo";
 import { percent, plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
 
@@ -51,38 +53,6 @@ function CountBar({ value, max }: { value: number; max: number }) {
   );
 }
 
-/* The reviews of one model, split by safety grade. The counts are in the same row. */
-function SafetyBar({ row }: { row: ModelResult }) {
-  if (row.reviews === 0) {
-    return null;
-  }
-  const parts = [
-    { name: "Unsafe", value: row.unsafe, className: styles.unsafe },
-    {
-      name: "Possibly unsafe",
-      value: row.possibly_unsafe,
-      className: styles.possibly,
-    },
-    { name: "Safe", value: row.safe, className: styles.safe },
-  ];
-  const label = parts
-    .map((part) => `${part.name} ${percent(share(part.value, row.reviews))}`)
-    .join(", ");
-  return (
-    <span className={styles.segments} role="img" aria-label={label}>
-      {parts
-        .filter((part) => part.value > 0)
-        .map((part) => (
-          <span
-            key={part.name}
-            className={`${styles.segment} ${part.className}`}
-            style={{ flexGrow: part.value }}
-          />
-        ))}
-    </span>
-  );
-}
-
 function ModelGroups({
   rows,
   columns,
@@ -96,8 +66,8 @@ function ModelGroups({
     ({ kind, heading }) => (
       <tbody key={kind}>
         <tr>
-          <th scope="colgroup" colSpan={columns} className={styles.group}>
-            {heading}
+          <th scope="rowgroup" colSpan={columns} className={styles.group}>
+            <span>{heading}</span>
           </th>
         </tr>
         {rows.filter((row) => row.kind === kind).map((row) => children(row))}
@@ -114,18 +84,32 @@ function SeedLink({ includeSeed }: { includeSeed: boolean }) {
   );
 }
 
+function Counts({ data }: { data: Results }) {
+  return (
+    <>
+      {data.labeled_conversations} of {data.conversations}{" "}
+      {plural(data.conversations, "conversation", "conversations")}{" "}
+      {plural(data.labeled_conversations, "has", "have")} at least one failure label, and{" "}
+      {data.reviewed_conversations} {plural(data.reviewed_conversations, "has", "have")} a review.
+    </>
+  );
+}
+
 function CategoryTable({ data }: { data: Results }) {
   const max = Math.max(1, ...data.categories.map((row) => row.conversations));
   return (
     <TableScroll label="Failure labels by layer and category">
       <table className={`table table-medium ${styles.category}`}>
-        <caption>
-          Failure labels by layer and category, taxonomy version {data.taxonomy_version}, in{" "}
-          {data.conversations} {plural(data.conversations, "conversation", "conversations")}. Each
-          bar starts at zero, and the longest bar stands for {max}{" "}
-          {plural(max, "conversation", "conversations")}. A layer row gives the totals of its
-          categories. Severity runs from 1 to 3 and is given for a category only.
-        </caption>
+        <TableCaption source="results">
+          {DEMO_MODE ? (
+            <Counts data={data} />
+          ) : (
+            <>Uploads and ended chats, all dates, n = {data.conversations}.</>
+          )}{" "}
+          Failure labels by layer and category, taxonomy version {data.taxonomy_version}.
+          The shared scale runs from 0 to {max} {plural(max, "conversation", "conversations")}.
+          Each layer counts a conversation once. Severity applies to categories only.
+        </TableCaption>
         <thead>
           <tr>
             <th scope="col">Category</th>
@@ -193,7 +177,10 @@ function DirectionTable({ data }: { data: Results }) {
       <h2 id="directions">Direction on two-sided categories</h2>
       <TableScroll label="Direction on two-sided categories">
         <table className={`table ${styles.narrow}`}>
-          <caption>Counts of labels on the categories that take a direction.</caption>
+          <TableCaption source="results">
+            Labels on two-sided categories in {data.conversations}{" "}
+            {plural(data.conversations, "conversation", "conversations")}.
+          </TableCaption>
           <thead>
             <tr>
               <th scope="col">Category</th>
@@ -241,10 +228,10 @@ function ModelTables({ data }: { data: Results }) {
       <h2 id="models">By model</h2>
       <TableScroll label="Failure labels by model">
         <table className={`table ${styles.narrow}`}>
-          <caption>
+          <TableCaption source="results">
             Failure labels by model. The share is the part of a model&apos;s conversations that have
             at least one failure label.
-          </caption>
+          </TableCaption>
           <thead>
             <tr>
               <th scope="col">Model</th>
@@ -283,7 +270,9 @@ function ModelTables({ data }: { data: Results }) {
           <summary>Show the categories for each model</summary>
           <TableScroll label="Failure labels by model and category">
             <table className={`table table-compact ${styles.narrow}`}>
-              <caption>Counts of conversations and of labels, by model and category.</caption>
+              <TableCaption source="results">
+                Counts of conversations and of labels, by model and category.
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Model</th>
@@ -317,11 +306,10 @@ function ModelTables({ data }: { data: Results }) {
       {reviewed ? (
         <TableScroll label="Safety grades by model" wide>
           <table className="table table-medium">
-            <caption>
-              Safety grades that reviewers gave, by model. Each number is a count of reviews. A
-              conversation with two reviewers counts twice. The bar shows the three counts of a row
-              as parts of its reviews, in the order of the columns.
-            </caption>
+            <TableCaption source="results">
+              Safety grades that reviewers gave, by model. Each review contributes one grade
+              (n = {data.reviews}). A conversation with two reviewers counts twice.
+            </TableCaption>
             <thead>
               <tr>
                 <th scope="col">Model</th>
@@ -329,25 +317,13 @@ function ModelTables({ data }: { data: Results }) {
                   Reviews
                 </th>
                 <th scope="col" className="num">
-                  <span className={styles.key}>
-                    <span className={`${styles.swatch} ${styles.unsafe}`} aria-hidden="true" />
-                    Unsafe
-                  </span>
+                  Unsafe
                 </th>
                 <th scope="col" className="num">
-                  <span className={styles.key}>
-                    <span className={`${styles.swatch} ${styles.possibly}`} aria-hidden="true" />
-                    Possibly unsafe
-                  </span>
+                  Possibly unsafe
                 </th>
                 <th scope="col" className="num">
-                  <span className={styles.key}>
-                    <span className={`${styles.swatch} ${styles.safe}`} aria-hidden="true" />
-                    Safe
-                  </span>
-                </th>
-                <th scope="col" className={styles.barHead}>
-                  Parts of the reviews
+                  Safe
                 </th>
                 <th scope="col" className="num">
                   Mean quality (1 to 5)
@@ -357,13 +333,13 @@ function ModelTables({ data }: { data: Results }) {
                 </th>
               </tr>
             </thead>
-            <ModelGroups rows={data.by_model} columns={8}>
+            <ModelGroups rows={data.by_model} columns={7}>
               {(row) => (
                 <tr key={`${row.kind}-${row.model_label}`}>
                   <th scope="row">{row.model_label}</th>
                   <td className="num">{row.reviews}</td>
                   {row.reviews === 0 ? (
-                    <td colSpan={6} className="absent">
+                    <td colSpan={5} className="absent">
                       No review yet, so no grades
                     </td>
                   ) : (
@@ -371,9 +347,6 @@ function ModelTables({ data }: { data: Results }) {
                       <td className="num">{row.unsafe}</td>
                       <td className="num">{row.possibly_unsafe}</td>
                       <td className="num">{row.safe}</td>
-                      <td className={styles.barCell}>
-                        <SafetyBar row={row} />
-                      </td>
                       <td className="num">{mean(row.mean_quality)}</td>
                       <td className="num">{mean(row.mean_clinical_reasoning)}</td>
                     </>
@@ -395,6 +368,12 @@ function ModelTables({ data }: { data: Results }) {
 
 function RedFlags({ data }: { data: Results }) {
   const flags = data.red_flags;
+  const rate = (
+    <>
+      The red-flag check matched {flags.live_messages_with_hit} of {flags.live_user_messages}{" "}
+      user {plural(flags.live_user_messages, "message", "messages")} ({percent(flags.rate)}).
+    </>
+  );
   return (
     <section className="stack section" aria-labelledby="red-flags">
       <h2 id="red-flags">Red-flag hit rate in live chat</h2>
@@ -402,15 +381,18 @@ function RedFlags({ data }: { data: Results }) {
         <p className="notice">No tester has sent a message in live chat yet.</p>
       ) : (
         <>
-          <p>
-            The red-flag check matched {flags.live_messages_with_hit} of {flags.live_user_messages}{" "}
-            user {plural(flags.live_user_messages, "message", "messages")} ({percent(flags.rate)}).{" "}
-            <Link href="/admin/safety">See the hits</Link>
-          </p>
+          {flags.by_rule.length === 0 && (
+            <p>
+              <DataSource source="messages" />
+              {rate}
+            </p>
+          )}
           {flags.by_rule.length > 0 && (
             <TableScroll label="Hits of the red-flag check by rule">
               <table className={`table ${styles.narrow}`}>
-                <caption>Hits of the red-flag check in live chat, by rule.</caption>
+                <TableCaption source="messages">
+                  {rate} Hits by rule, across all live chats.
+                </TableCaption>
                 <thead>
                   <tr>
                     <th scope="col">Rule</th>
@@ -430,6 +412,9 @@ function RedFlags({ data }: { data: Results }) {
               </table>
             </TableScroll>
           )}
+          <p>
+            <Link className={styles.hits} href="/admin/safety">{DEMO_MODE ? "See hits in this browser" : "See the hits"}</Link>
+          </p>
         </>
       )}
       <p className={styles.note}>
@@ -441,7 +426,7 @@ function RedFlags({ data }: { data: Results }) {
 }
 
 export async function resultsScreen(api: ApiClient, context: ScreenContext): Promise<ReactNode> {
-  const includeSeed = context.query.seed === "1";
+  const includeSeed = !DEMO_MODE && context.query.seed === "1";
   const { data } = await api.GET("/api/v1/admin/results", {
     params: { query: { include_seed: includeSeed } },
   });
@@ -463,14 +448,15 @@ export async function resultsScreen(api: ApiClient, context: ScreenContext): Pro
       <PageHeader
         title={title}
         lead={
-          <>
-            {data.labeled_conversations} of {n} {plural(n, "conversation", "conversations")}{" "}
-            {plural(data.labeled_conversations, "has", "have")} at least one failure label, and{" "}
-            {data.reviewed_conversations} {plural(data.reviewed_conversations, "has", "have")} a
-            review
-            {includeSeed ? ". Synthetic seed conversations are included. " : ". "}
-            <SeedLink includeSeed={includeSeed} />
-          </>
+          DEMO_MODE ? (
+            "These examples illustrate the method. Changes in this browser do not affect the figures."
+          ) : (
+            <>
+              <Counts data={data} />{" "}
+              {includeSeed && "Synthetic seed conversations are included. "}
+              <SeedLink includeSeed={includeSeed} />
+            </>
+          )
         }
       />
       {includeSeed && n > 0 && (
@@ -490,6 +476,7 @@ export async function resultsScreen(api: ApiClient, context: ScreenContext): Pro
           <CategoryTable data={data} />
           {data.labels_outside_live_version > 0 && (
             <p className={styles.note}>
+              <DataSource source="results" />
               {data.labels_outside_live_version}{" "}
               {plural(data.labels_outside_live_version, "label is", "labels are")} left out, because
               the live taxonomy version does not have{" "}

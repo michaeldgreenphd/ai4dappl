@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Schemas } from "@/api/client";
 import { ProposalQueue } from "@/components/ProposalQueue";
+import * as demo from "@/lib/demo";
 
 const post = vi.fn();
 const remove = vi.fn();
@@ -97,6 +98,20 @@ beforeEach(() => {
 });
 
 describe("proposal queue: the texts of a category", () => {
+  it("keeps the synthetic source beside the discard count without deleting the draft", async () => {
+    const mode = vi.spyOn(demo, "DEMO_MODE", "get").mockReturnValue(true);
+    try {
+      render(<ProposalQueue pending={[]} versions={WITH_DRAFT} />);
+      await userEvent.click(screen.getByRole("button", { name: "Discard the draft" }));
+      const confirmation = screen.getByRole("group", { name: "Confirm" });
+      expect(within(confirmation).getByText("Synthetic demo data")).toBeVisible();
+      expect(confirmation).toHaveTextContent("1 category");
+      expect(remove).not.toHaveBeenCalled();
+    } finally {
+      mode.mockRestore();
+    }
+  });
+
   it("offers a field for each text that a proposal came without", () => {
     render(
       <ProposalQueue pending={[COMPLETE, WITHOUT_TEXTS, WITHOUT_EXAMPLE]} versions={NO_DRAFT} />,
@@ -175,6 +190,10 @@ describe("proposal queue: the texts of a category", () => {
 
     expect(post).toHaveBeenCalledTimes(1);
     expect(fields.getByRole("alert")).toHaveTextContent(`Not accepted. ${REFUSAL}`);
+    expect(fields.getByRole("alert")).toHaveFocus();
+    expect(within(fields.getByRole("alert")).getByRole("link")).toHaveAttribute("href", `#example-${WITHOUT_TEXTS.id}`);
+    expect(fields.getByLabelText("Example")).toHaveAccessibleDescription(/Do not paste real patient text. Write a synthetic example/);
+    expect(fields.getByLabelText("Good practice: what a clinician does instead")).not.toBeInvalid();
     expect(within(entry(COMPLETE)).queryByRole("alert")).toBeNull();
     expect(fields.getByLabelText("Good practice: what a clinician does instead")).toHaveValue(
       "Say when to check back.",

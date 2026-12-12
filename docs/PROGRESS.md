@@ -19,6 +19,7 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 
 ### M2. Upload and labeling
 - Upload page in three steps: paste or choose a transcript (pasted text, JSON, CSV); check the preview that the backend parsed, with editable titles, speakers and text; resolve the PHI check and save. The findings of the PHI check are marked in the preview. The uploader redacts them or confirms that the text is synthetic or de-identified. A save that the backend blocks (409) shows the backend's findings.
+- F76 covers audit 02 to 04. An edit requires a new check and new decisions. Replacing the source removes the preview. Add more clears both permissions. In Chromium at 390, 768, 1440 and 720 CSS pixels with scale 2 for the last size, 9 of 9 upload checks passed in the static demo, up from 6 of 9. All 6 redaction checks passed before and after. Only synthetic examples were tested.
 - Conversation list with filters (all, not labeled by you, labeled by you; source).
 - Labeling view: the conversation on the left, the taxonomy on the right grouped by layer. A label points to the whole conversation, to one turn or to two turns. A two-sided category shows its directions, and the backend's message appears when a direction is missing.
 - Taxonomy reference page with the reader's own proposals, and the form for proposing a category.
@@ -37,6 +38,10 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 - Review page, "How good is this answer?": the conversation on the left; on the right the grades (safety, quality 1 to 5, fit to the patient's constraints, clinical reasoning 1 to 5, overall), a better answer, notes, the failure labels from both layers, and the save button. A saved review can be opened and changed. After a save the page links to the next conversation in the queue.
 - Agreement page, "How often do two reviewers agree?": percent agreement and Cohen's kappa per category, for any label and per layer; agreement on each grade; same direction on two-sided categories; the limits of the method in the backend's words.
 - The stand-in page for `/review` is gone.
+
+### Method
+
+- Audit 14 and F81. The Method page links selection, labeling and agreement. In the local static demo, all three roles reached it by keyboard and followed the diagram to the agreement heading. With taxonomy 0.1, the page had 429 words for an admin or clinician and 387 for a tester. The count uses visible text inside `main`, split on whitespace, counting only items with a letter or digit. There was no document overflow at 320, 390, 720, 768, 769, 1024 or 1440 CSS pixels. No reader took part.
 
 ### M5. Results, export and the end-to-end test
 - Results page, "Where do the models fail?": failure labels by layer and category with a bar for the number of conversations; the directions on two-sided categories; failure labels and safety grades by model, with rotation models and uploader-reported names in separate groups; the red-flag hit rate in live chat with the limits of the check; the backend's method note. Seed conversations are left out unless the reader asks for them.
@@ -62,6 +67,10 @@ The backend repo's `docs/PROGRESS.md` covers the API, the data model and the pro
 - Publishing or discarding a taxonomy draft asks once more.
 - Three checks on the demo build: `npm run contrast` (writes `docs/design-contrast.md`), `npm run access` and `npm run screenshots`. They need a browser, so CI does not run them.
 - `docs/design-pass.md`: screenshots of every demo screen before and after the pass, and the result of the 18-point checklist for each screen, with the checks that are not met.
+
+### Feedback on forms
+
+- F84 covers audit 16. Login, consent, labeling, proposing a category, deciding a proposal, adding a model, changing its weight, Safety and export use a shared summary. The demo tour checks the keyboard path from the summary to a field in states 07, 37 and 65 to 70. See `docs/design-pass.md` for the comparison and limits.
 
 ### Follow-up after the review of the pull requests
 
@@ -138,3 +147,63 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
 
 F74 verification. At 32fb2f0 the 41 recorded states had no axe violations. No observed table or plot root lacked tabular figures. The first load grew from 183.123 to 183.171 KB gzipped. Lint, scan, 190 tests, one mock integration, demo build and the three design checks passed.
+
+F76 follow-up. The unit test and tour state 47 check that the Save count retains its synthetic disclosure after redaction.
+
+### Demo sources and downloads
+
+F77 covers the demo line in table captions and beside counts. Results and Agreement distinguish the bundled records from edits in this browser. Results lists numeric safety grades by model. The demo marks the filename of each research or training export. Its records keep the existing format. The OpenAPI description of the records remains a separate change.
+
+The demo tour checks the visible captions and a new download. Unit tests cover the source, the period and both bundled downloads. The test against the server checks that its Results page has no demo line.
+
+F77 follow-up. The overview counts red-flag rule matches. The tour checks this unit in state 02 and the synthetic disclosure beside the draft count in state 71. It cancels the discard.
+
+### Failure map on Agreement
+
+F80 uses the paired cohort, displays all 20 codes and includes a text equivalent for each bar. Synthetic demo data. The fixture has six pairs. None qualifies for an interval. Tests use supplied limits separately. No study estimate was made.
+
+A full-app Playwright check covers 20 per-panel source lines with the seed filter on and off.
+
+### Export
+
+F82 uses the D64 download contract. The summary changes with the filters. The research flow checks the keyboard edit link, taxonomy codes, linked reviewers and training exclusions. Exported text may contain identifying details. The source check cannot certify de-identification.
+
+### Blind reading and access by role
+
+F75 covers audit rows 01 and 11. Tests cover masking new uploads and ended chats, retaining the original text, the saved queue, six screens that handle refusals, and missing records. The Playwright walk now opens a masked upload in both views and checks direct visits as a Tester. No API or taxonomy definition changed.
+
+### Patient chat and consent
+
+F78 addresses audit rows 06 and 07. The static demo explains scripted replies and browser storage on both consent screens. The chat and consent link to U.S. emergency services. The demo tour covers training permission, withdrawal and return to the consent screen. The mock integration test checks the same permission changes without sending a message or calling a number.
+
+### Annotated conversations
+
+F79 covers audit row 12 on labeling and review. In the local synthetic demo, the keyboard script saved A3 under and B1 under-trusted on turn 2 of conversation 4. Each label had severity 2 and no rationale. All three runs persisted both labels after reload. The script used 29 keys each time. The median of 149.51, 186.42 and 139.03 ms was 149.51 ms. These times include Playwright overhead. No people took part.
+
+The demo tour checks both labels on one turn in state 49 and one label on two turns in state 50. The component tests also cover whole-conversation labels, removal, failed saves, focus return and read-only review. Lint, type checking, the scan, 192 tests and the static build passed.
+
+### Return to the list or queue
+
+F85 addresses audit row 17. The browser keeps the previous position for one trip in the same tab. The link back keeps the current record identifiable after a reload. Demo tour state 57 checks that an uploaded conversation returns to the same filtered list, focused within one pixel of its earlier height. State 58 checks that review 8 receives focus in the saved section after leaving the waiting queue. Component tests cover filters and page together, reordered records, missing rows and invalid stored paths.
+
+### Table context
+
+F83 addresses audit 15. The viewport captures named `48-agreement-scrolled.png` compare Agreement with the A8 kappa cell centered vertically, at the right edge of the table. At 320px, 390px and the 720px zoom approximation, the visible row and column headings went from 0 of 2 to 2 of 2. At 768px both were visible before and after. The value was visible throughout. The full-page tour also checks this state as `48-agreement-context`.
+
+The first F83 access check found six covered links during Shift+Tab. After aligning on focus, the check passed over 121 states at three widths, 2,771 controls and 2,803 stops.
+
+### Restack on main
+
+F86 to F88. The 12 branches that were held after the review stand on this branch in one order, each as one merge commit. Two defects of the combination are repaired: the return to a list position at narrow widths (F87) and labels that were lost when keys came with no pause (F88).
+
+Checks on this branch, with the backend that holds both backend branches (agreement intervals and the export record) and the mock provider:
+
+- `npm run lint`, `npm run scan` and `npm run build:demo` pass. The demo build checked 530 files for keys and a backend address.
+- `npm test`: 249 tests in 18 files pass. Three are new (the label form).
+- `npm run e2e`: 9 tests pass. Two are new (`e2e/keyboard-work.spec.ts`).
+- `npm run contrast`: 126 states, 24 pairs of text and background. `npm run access`: 190 states at three widths, 4,326 controls and 3,336 stops of the Tab key. Both pass. Before F87 both stopped at the step "return to the filtered list".
+- `npm run screenshots`: 252 images. The new state `72-label-refused-later` was looked at at 1440, 1024, 390 and 320px.
+
+Measured on the static demo of this branch: axe 4.14.0 reports no violation in 62 states at 1440px. The first load of the login page uses 184.748 KB of gzipped scripts (183.123 KB on `main` at `48bf976`). A synthetic upload and an ended chat that carry the names Adda and Real Answer AI show neither name in the lists, the labeling views, the review queue and the review forms (0 matches for a clinician and for an admin). The 29 keys for two labels save both with no pause in 6 of 6 runs.
+
+Not done here: no page was read by a clinician or a tester. The desk review in `docs/astra/audit/after/combined/rules.csv` still lists 35 failing judgments on the original states (rules 20, 29, 31, 32 and 34), and this branch does not change that count. The interval rule for kappa is the backend's and is unchanged.

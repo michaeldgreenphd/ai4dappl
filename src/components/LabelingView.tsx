@@ -18,7 +18,7 @@ type Props = {
 /* The conversation on the left, the labels and the taxonomy on the right. */
 export function LabelingView({ detail, taxonomy }: Props) {
   const [labels, setLabels] = useState(detail.labels);
-  const { selected, toggle, clear } = useTurnSelection();
+  const { selected, toggle, clear, restore, categoryRef, chooseCategory } = useTurnSelection();
 
   return (
     <div className={styles.split}>
@@ -28,19 +28,20 @@ export function LabelingView({ detail, taxonomy }: Props) {
           labels={labels}
           selected={selected}
           onToggle={toggle}
+          onLabel={chooseCategory}
         />
       </EvidencePane>
       <aside className={styles.side} aria-label="Labels">
         <LabelPanel
+          categoryRef={categoryRef}
           taxonomy={taxonomy}
           conversationId={detail.conversation.id}
           turns={detail.conversation.turns}
           labels={labels}
           selected={selected}
-          onAdded={(label) => {
-            setLabels((current) => [...current, label]);
-            clear();
-          }}
+          onSent={clear}
+          onRefused={restore}
+          onAdded={(label) => setLabels((current) => [...current, label])}
           onRemoved={(labelId) =>
             setLabels((current) => current.filter((label) => label.id !== labelId))
           }
