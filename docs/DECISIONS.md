@@ -365,6 +365,14 @@ Prefix demo downloads with `synthetic-demo-`. The backend defines the JSONL reco
 
 Under rules 23 and 33, repeat the synthetic disclosure inside the confirmation that counts draft categories. The overview reports rule matches over seven days. The backend counts each hit, so a single message can contribute more than one match.
 
+## F78. Explain the demo before consent and keep a route to care
+
+Audit 06, rules 10, 26, 33 and 34. The demo describes scripted replies and browser storage before the study text on both consent screens. The form names the version before the introduction and explains that demo choices apply only there. The introduction, sections and permissions still come from the backend. A change in version clears selections. Withdrawing research permission clears the training choice. A later edit clears the saved message so it cannot describe an unsaved choice.
+
+Audit 07, rules 10, 27 and 38. Chat and consent show a link to call 911 for a U.S. emergency and a line about contacting a clinician for medical care. The number comes from the study consent text. Tests inspect the link without placing a call. The backend still supplies emergency guidance above the answer. The controls for stopping and following a reply stay in place.
+
+Rules 01, 02, 09 and 36. Speaker names and turns share the 68ch reading column with the message field. A rule separates turns. The transcript preserves the original text and line breaks at the body size. No reading test with people has taken place.
+
 ## F80. Compare label frequencies only within the paired cohort
 
 For audit 13 and rules 21 to 24, ask how often either reviewer used each code. The length represents both plus first only plus second only, counted once per paired conversation. Use the same zero and endpoint for each panel. Keep the exact table and a direct link to it. A label frequency is not a rate of confirmed errors. Both bounds and the interval explanation come from the backend. If a bound is absent, show the reason. Do not compute agreement in the client. Rule 33 keeps the source on every panel.

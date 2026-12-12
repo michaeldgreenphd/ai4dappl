@@ -24,7 +24,7 @@ const BETTER_ANSWER = "Ask about fever and trouble swallowing before giving advi
 
 type ExportRecord = Schemas["ExportRecord"];
 
-async function signIn(browser: Browser, username: string, role: "Admin" | "Clinician") {
+async function signIn(browser: Browser, username: string, role: "Admin" | "Clinician" | "Tester") {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto("/login");
@@ -33,7 +33,8 @@ async function signIn(browser: Browser, username: string, role: "Admin" | "Clini
   await page.getByLabel("Password").fill("any-password");
   await page.getByRole("radio", { name: role }).check();
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(role === "Admin" ? "**/admin" : "**/review");
+  const landing = { Admin: "**/admin", Clinician: "**/review", Tester: "**/chat" };
+  await page.waitForURL(landing[role]);
   return page;
 }
 
@@ -252,4 +253,43 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   const trainingLines = await exportRecords(admin, "Training");
   const trainingTitles = trainingLines.map((line) => (JSON.parse(line) as ExportRecord).title);
   expect(trainingTitles).not.toContain(TITLE);
+});
+
+test("a tester can start without training and withdraw consent", async ({ browser }) => {
+  const page = await signIn(browser, `e2e-tester-${run}`, "Tester");
+  const research = page.getByRole("checkbox", { name: /used for research/i });
+  const training = page.getByRole("checkbox", { name: /train or improve/i });
+  const start = page.getByRole("button", { name: "Agree and start" });
+  const save = page.getByRole("button", { name: "Save my choices" });
+  const care = page.getByRole("link", { name: "Call 911 for a U.S. emergency" });
+  const composer = page.getByRole("textbox", { name: "Your message" });
+  await expect(start).toBeDisabled();
+  await expect(care).toHaveAttribute("href", "tel:911");
+  await expect(composer).toHaveCount(0);
+  await expect(training).toBeDisabled();
+  await research.check();
+  await expect(training).not.toBeChecked();
+  await start.click();
+  await expect(composer).toBeVisible();
+  await expect(page.getByText(/scripted replies/)).toHaveCount(0);
+  await expect(care).toHaveAttribute("href", "tel:911");
+  await page.getByRole("link", { name: "Change your consent choices" }).click();
+  await expect(research).toBeChecked();
+  await expect(training).not.toBeChecked();
+  await expect(care).toHaveAttribute("href", "tel:911");
+  await training.check();
+  await save.click();
+  await expect(page.getByText("Your choices were saved.")).toBeVisible();
+  await page.reload();
+  await expect(training).toBeChecked();
+  await research.uncheck();
+  await expect(training).not.toBeChecked();
+  await expect(training).toBeDisabled();
+  await save.click();
+  await expect(page.getByText("Your choices were saved.")).toBeVisible();
+  await page.getByRole("link", { name: "Back to the chat" }).click();
+  await expect(start).toBeDisabled();
+  await expect(research).not.toBeChecked();
+  await expect(composer).toHaveCount(0);
+  await page.context().close();
 });

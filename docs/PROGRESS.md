@@ -163,3 +163,7 @@ F82 uses the D64 download contract. The summary changes with the filters. The re
 ### Blind reading and access by role
 
 F75 covers audit rows 01 and 11. Tests cover masking new uploads and ended chats, retaining the original text, the saved queue, six screens that handle refusals, and missing records. The Playwright walk now opens a masked upload in both views and checks direct visits as a Tester. No API or taxonomy definition changed.
+
+### Patient chat and consent
+
+F78 addresses audit rows 06 and 07. The static demo explains scripted replies and browser storage on both consent screens. The chat and consent link to U.S. emergency services. The demo tour covers training permission, withdrawal and return to the consent screen. The mock integration test checks the same permission changes without sending a message or calling a number.
