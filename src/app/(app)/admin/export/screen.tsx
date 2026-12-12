@@ -59,7 +59,7 @@ export async function exportScreen(api: ApiClient): Promise<ReactNode> {
     <>
       <PageHeader
         title={title}
-        lead="An export is a file with one conversation per line: the messages, the labels, the reviews, the model and the consent. It contains no usernames."
+        lead="Choose a permitted use and the conversations to include. The file uses research IDs where available."
       />
       <div className="stack">
         {DEMO_MODE && (
@@ -70,9 +70,8 @@ export async function exportScreen(api: ApiClient): Promise<ReactNode> {
         )}
         <ExportForm />
         <p className={styles.note}>
-          An export names the model of every conversation. Do not share a file with a reviewer who
-          still has conversations to grade. The file is not redacted: read live chats before you
-          share them outside the research team.
+          Review live chats for identifying details before sharing outside the research team.
+          {!DEMO_MODE && "Download again before use to account for consent withdrawals."}
         </p>
       </div>
       <section className="stack section" aria-labelledby="earlier">

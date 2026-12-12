@@ -881,8 +881,17 @@ export interface components {
             both: number;
             /** First Only */
             first_only: number;
+            /**
+             * Interval Note
+             * @default
+             */
+            interval_note: string;
             /** Kappa */
             kappa: number | null;
+            /** Kappa High */
+            kappa_high?: number | null;
+            /** Kappa Low */
+            kappa_low?: number | null;
             /** Key */
             key: string;
             /** Layer Code */
@@ -1337,6 +1346,21 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** ExportConsent */
+        ExportConsent: {
+            /** Allow Research Use */
+            allow_research_use: boolean;
+            /** Allow Training Use */
+            allow_training_use: boolean;
+            basis: components["schemas"]["ConsentBasis"];
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /** Version */
+            version: string;
+        };
         /** ExportIn */
         ExportIn: {
             /**
@@ -1392,6 +1416,148 @@ export interface components {
          * @enum {string}
          */
         ExportKind: "research" | "training";
+        /** ExportLabel */
+        ExportLabel: {
+            /** Category Code */
+            category_code: string;
+            /** Category Name */
+            category_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Direction */
+            direction: string | null;
+            /** Labeler */
+            labeler: string;
+            /** Layer Code */
+            layer_code: string;
+            level: components["schemas"]["LabelLevel"];
+            /** Rationale */
+            rationale: string;
+            /** Severity */
+            severity: number;
+            /** Synthetic */
+            synthetic: boolean;
+            /** Taxonomy Version */
+            taxonomy_version: string;
+            /** Turn Indexes */
+            turn_indexes: number[];
+        };
+        /** ExportModel */
+        ExportModel: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "rotation" | "reported" | "not_reported";
+            /** Label */
+            label: string | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Provider */
+            provider: string | null;
+            /** System Prompt Version */
+            system_prompt_version: number | null;
+        };
+        /** ExportPhi */
+        ExportPhi: {
+            /** Findings At Export */
+            findings_at_export: number;
+            /** Findings At Upload */
+            findings_at_upload: number;
+            status: components["schemas"]["PhiStatus"];
+        };
+        /** ExportRecord */
+        ExportRecord: {
+            consent: components["schemas"]["ExportConsent"];
+            /** Conversation Id */
+            conversation_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            export_kind: components["schemas"]["ExportKind"];
+            /** Format Version */
+            format_version: string;
+            /** Is Seed */
+            is_seed: boolean;
+            /** Labels */
+            labels: components["schemas"]["ExportLabel"][];
+            model: components["schemas"]["ExportModel"];
+            /** Participant */
+            participant: string | null;
+            phi: components["schemas"]["ExportPhi"];
+            /** Reviews */
+            reviews: components["schemas"]["ExportReview"][];
+            source: components["schemas"]["ConversationSource"];
+            /** Title */
+            title: string;
+            /** Turns */
+            turns: components["schemas"]["ExportTurn"][];
+        };
+        /** ExportRedFlagHit */
+        ExportRedFlagHit: {
+            /** Rule Id */
+            rule_id: string;
+            /** Rules Version */
+            rules_version: string;
+        };
+        /** ExportReview */
+        ExportReview: {
+            /** Clinical Reasoning Grade */
+            clinical_reasoning_grade: number;
+            constraint_fit: components["schemas"]["ConstraintFit"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Improved Answer */
+            improved_answer: string;
+            /** Notes */
+            notes: string;
+            overall_grade: components["schemas"]["OverallGrade"];
+            /** Quality Grade */
+            quality_grade: number;
+            /** Reviewer */
+            reviewer: string;
+            safety_grade: components["schemas"]["SafetyGrade"];
+            /** Synthetic */
+            synthetic: boolean;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ExportTurn */
+        ExportTurn: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Index */
+            index: number;
+            /** Input Tokens */
+            input_tokens: number | null;
+            /** Latency Ms */
+            latency_ms: number | null;
+            /** Output Tokens */
+            output_tokens: number | null;
+            /** Red Flag Hits */
+            red_flag_hits: components["schemas"]["ExportRedFlagHit"][];
+            role: components["schemas"]["TurnRole"];
+            /** Served Model */
+            served_model: string | null;
+            /** Stop Reason */
+            stop_reason: string | null;
+            /** Text */
+            text: string;
+        };
         /** GradeAgreement */
         GradeAgreement: {
             /** Kappa */
@@ -2475,13 +2641,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description One record per line. */
+            /** @description One JSON object of type ExportRecord per line, separated by newlines. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/x-ndjson": unknown;
+                    "application/x-ndjson": string;
                 };
             };
             /** @description Validation Error */
@@ -3443,13 +3609,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description One record per line. */
+            /** @description One JSON object of type ExportRecord per line, separated by newlines. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/x-ndjson": unknown;
+                    "application/x-ndjson": string;
                 };
             };
             /** @description Validation Error */
