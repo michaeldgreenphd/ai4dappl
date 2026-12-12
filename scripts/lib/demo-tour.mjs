@@ -103,6 +103,19 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await step(name, async () => {
       await open(path);
       await visit(name);
+      if (name === "11-admin-agreement" && narrow) {
+        const area = page.getByRole("region", { name: "Agreement on failure labels" });
+        if (await area.isVisible()) {
+          await area.focus();
+          await page.keyboard.press("ArrowRight");
+          await page.waitForFunction((node) => node.scrollLeft > 0, await area.elementHandle());
+        }
+        const context = await agreementContext(page);
+        if (!context.row || !context.column || !context.value) {
+          throw new Error(`Scrolled agreement lost context: ${JSON.stringify(context)}`);
+        }
+        await visit("48-agreement-context");
+      }
     });
   }
   await step("results by category", async () => {
@@ -254,4 +267,39 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
   });
 
   return failures;
+}
+
+/* At the far side of the agreement table, the A8 value needs both labels.
+ * The viewport checks include occlusion by another cell. */
+export async function agreementContext(page) {
+  const row = page.getByRole("rowheader", { name: /^A8\b/ }).first();
+  await row.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  return row.evaluate(async (label) => {
+    const table = label.closest("table");
+    const area = table.parentElement;
+    const column = table.tHead.rows[0].lastElementChild;
+    const value = label.parentElement.lastElementChild;
+    value.scrollIntoView({ block: "center", inline: "end", behavior: "instant" });
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+
+    const box = area.getBoundingClientRect();
+    function visible(cell) {
+      const rect = cell.getBoundingClientRect();
+      return (
+        rect.left >= Math.max(0, box.left) - 1 &&
+        rect.right <= Math.min(innerWidth, box.right) + 1 &&
+        rect.top >= 0 &&
+        rect.bottom <= innerHeight &&
+        cell.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2))
+      );
+    }
+    return {
+      row: visible(label),
+      column: visible(column),
+      value: visible(value),
+      horizontal: area.scrollLeft,
+      vertical: window.scrollY,
+    };
+  });
 }

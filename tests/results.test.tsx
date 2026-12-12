@@ -214,12 +214,12 @@ describe("results page", () => {
     await renderPage(results);
 
     expect(
-      screen.getAllByRole("columnheader", {
+      screen.getAllByRole("rowheader", {
         name: "Live chat: the model that the rotation assigned",
       }),
     ).toHaveLength(2);
     expect(
-      screen.getAllByRole("columnheader", {
+      screen.getAllByRole("rowheader", {
         name: "Uploads: the model name that the uploader typed (not verified)",
       }),
     ).toHaveLength(2);
