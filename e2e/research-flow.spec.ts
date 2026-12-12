@@ -1,5 +1,7 @@
 import fs from "node:fs";
 
+import type { Schemas } from "../src/api/client";
+
 import { expect, test, type Browser, type Page } from "@playwright/test";
 
 /*
@@ -20,20 +22,7 @@ const TRANSCRIPT = [
 ].join("\n");
 const BETTER_ANSWER = "Ask about fever and trouble swallowing before giving advice.";
 
-type ExportRecord = {
-  title: string;
-  source: string;
-  consent: { allow_research_use: boolean; allow_training_use: boolean };
-  model: { kind: string; label: string | null };
-  turns: { role: string; text: string }[];
-  labels: {
-    labeler: string;
-    category_code: string;
-    direction: string | null;
-    taxonomy_version: string;
-  }[];
-  reviews: { reviewer: string; safety_grade: string; improved_answer: string }[];
-};
+type ExportRecord = Schemas["ExportRecord"];
 
 async function signIn(browser: Browser, username: string, role: "Admin" | "Clinician") {
   const context = await browser.newContext();
@@ -53,6 +42,11 @@ async function exportRecords(page: Page, kind: "Research" | "Training"): Promise
   await page.goto("/admin/export");
   await page.getByRole("radio", { name: new RegExp(`^${kind} export`) }).check();
   await page.getByRole("checkbox", { name: "Live chats that have ended" }).uncheck();
+  const summary = page.getByRole("region", { name: "Check the export" });
+  await expect(summary).toContainText("Uploaded conversations");
+  await expect(summary).not.toContainText("Live chats that have ended");
+  await summary.getByRole("link").press("Enter");
+  await expect(page.getByRole("radio", { name: new RegExp(`^${kind} export`) })).toBeFocused();
   await page.getByRole("button", { name: "Create the export" }).click();
   const status = page.getByRole("status");
   await expect(status).toContainText(/Export \d+ was created with \d+ conversations?\./);

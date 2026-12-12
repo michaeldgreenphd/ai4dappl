@@ -346,3 +346,7 @@ Keep one zero-based scale for category counts. List each safety grade above its 
 Prefix demo downloads with `synthetic-demo-`. The backend defines the JSONL record, so preserve its bytes and warn that a copy without the filename loses this disclosure. A synthetic demonstration of a reviewer is not evidence of clinical performance.
 
 Under rules 23 and 33, repeat the synthetic disclosure inside the confirmation that counts draft categories. The overview reports rule matches over seven days. The backend counts each hit, so a single message can contribute more than one match.
+
+## F82. Check the dataset scope and use the server record
+
+Rules 23, 32 and 33 and audit 05. Before export, restate permissions, review status and sources and link back to the chosen purpose. The generated ExportRecord now describes a line of the NDJSON file. Use it for the bundled demo filter and integration test. Do not change backend eligibility, infer a size before creation or add a field for demo data. Keep the synthetic filename. Validate actual downloads against the backend serialization model separately.

@@ -144,3 +144,7 @@ F77 covers the demo line in table captions and beside counts. Results and Agreem
 The demo tour checks the visible captions and a new download. Unit tests cover the source, the period and both bundled downloads. The test against the server checks that its Results page has no demo line.
 
 F77 follow-up. The overview counts red-flag rule matches. The tour checks this unit in state 02 and the synthetic disclosure beside the draft count in state 71. It cancels the discard.
+
+### Export
+
+F82 uses the D64 download contract. The summary changes with the filters. The research flow checks the keyboard edit link, taxonomy codes, linked reviewers and training exclusions. Exported text may contain identifying details. The source check cannot certify de-identification.
