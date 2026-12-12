@@ -15,8 +15,8 @@ type Finding = Schemas["PhiFinding"];
 type Resolution = Schemas["UploadIn"]["phi_resolution"];
 type Problem = { message: string; target: string; action: string };
 
-function DemoLine() {
-  return DEMO_MODE ? <span className={styles.demo}>Synthetic demo data</span> : null;
+function DemoLine({ id }: { id?: string }) {
+  return DEMO_MODE ? <span id={id} className={styles.demo}>Synthetic demo data</span> : null;
 }
 
 const FORMATS: { value: Format; label: string; hint: string }[] = [
@@ -661,7 +661,14 @@ export function UploadFlow() {
             </fieldset>
 
             <div>
-              <button type="button" className="button" disabled={busy || edited} onClick={save}>
+              <DemoLine id="save-source" />
+              <button
+                type="button"
+                className="button"
+                aria-describedby={DEMO_MODE ? "save-source" : undefined}
+                disabled={busy || edited}
+                onClick={save}
+              >
                 Save {conversations.length}{" "}
                 {plural(conversations.length, "conversation", "conversations")}
               </button>

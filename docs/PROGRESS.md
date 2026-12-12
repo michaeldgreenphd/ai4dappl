@@ -137,3 +137,5 @@ Nothing from the plan. The final report for both repos is `docs/REPORT.md` in th
 ### Audit and type tokens
 
 See `docs/astra/01-audit.md` for the observed failures and `docs/astra/02-plan.md` for the order of changes. F74 covers the shared type and landmark checks.
+
+F76 follow-up. The unit test and tour state 47 check that the Save count retains its synthetic disclosure after redaction.

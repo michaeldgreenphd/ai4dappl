@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Schemas } from "@/api/client";
 import { uploadScreen } from "@/app/(app)/admin/upload/screen";
 import { UploadFlow } from "@/components/UploadFlow";
+import * as demo from "@/lib/demo";
 
 const post = vi.fn();
 vi.mock("@/api/client", async (original) => ({
@@ -58,6 +59,17 @@ beforeEach(() => {
 });
 
 describe("upload preview", () => {
+  it("identifies the synthetic count next to Save after redaction", async () => {
+    const mode = vi.spyOn(demo, "DEMO_MODE", "get").mockReturnValue(true);
+    try {
+      await preview(redacted);
+      expect(save()).toHaveAccessibleDescription("Synthetic demo data");
+      expect(within(save().parentElement!).getByText("Synthetic demo data")).toBeVisible();
+    } finally {
+      mode.mockRestore();
+    }
+  });
+
   it("describes the limits before input and offers no save without a preview", async () => {
     render(await uploadScreen());
     expect(screen.getByText(/Use only synthetic or de-identified/)).toBeVisible();

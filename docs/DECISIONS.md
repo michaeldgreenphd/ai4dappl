@@ -344,3 +344,5 @@ An admin could save an old preview after replacing the transcript, reuse a decis
 The server still parses text, checks for protected health information (PHI), redacts matches and can block a save. No check establishes that a transcript is de-identified. The warning precedes entry. A service error and a refused save have separate instructions. Keyboard focus moves to the checked preview or the error summary (rules 28, 29 and 31). The transcript uses the body face and a 68ch limit (01, 02 and 04). Upload counts in the demo identify their source (23 and 33).
 
 The demo uses a limited check on synthetic text in the browser. In the study app, preview sends text to the server before saving. Remove identifying details before preview.
+
+Under rules 23 and 33, repeat the synthetic disclosure beside the final Save count. A long preview can leave the first disclosure outside the viewport. The same line describes the button for assistive technology.

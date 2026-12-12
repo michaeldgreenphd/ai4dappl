@@ -70,6 +70,12 @@ export async function tour(page, base, visit, { narrow = false } = {}) {
     await page.getByRole("button", { name: "Check again" }).click();
     await page.getByRole("button", { name: "Redact all 1" }).click();
     await page.getByText(/Redacted preview/).waitFor();
+    const save = page.getByRole("button", { name: "Save 1 conversation" });
+    const marked = await save.evaluate((button) =>
+      button.previousElementSibling?.innerText === "Synthetic demo data" &&
+      button.previousElementSibling.id === button.getAttribute("aria-describedby"),
+    );
+    if (!marked) failures.push("The Save count lacks its synthetic disclosure.");
     await visit("47-upload-redacted");
     await page.getByLabel("Transcript", { exact: true }).fill("User: A different synthetic question.");
     await page.getByRole("button", { name: "Preview" }).waitFor();
