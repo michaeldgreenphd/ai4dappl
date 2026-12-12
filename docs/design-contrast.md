@@ -2,7 +2,7 @@
 
 `npm run contrast` writes this file. Do not edit it by hand.
 
-The check opened 79 states of the demo screens at two widths (1440px and 390px) and read
+The check opened 81 states of the demo screens at two widths (1440px and 390px) and read
 every color from the computed styles of the page. The figures are the contrast ratios of
 WCAG 2.2. Level AA asks for 4.5 to 1 for text, 3 to 1 for large text (24px and larger), and
 3 to 1 for the boundary of a control, for a chart mark and for a focus ring.
@@ -21,22 +21,22 @@ A ratio is rounded down. Token names come from `src/styles/tokens.css`.
 | text-secondary (#53605a) | error-tint (#fcedec) | 16px | 5.79 to 1 | 4.5 to 1 | Pass | 25-chat, 31-chat-writing, 32-chat-stopped |
 | accent (#006b5e) | subtle (#f3f4f2) | 16px | 5.83 to 1 | 4.5 to 1 | Pass | 04-upload-blocked, 06-labeling, 07-labeling-error and 11 more |
 | text-secondary (#53605a) | success-tint (#eaf4ec) | 14px | 5.84 to 1 | 4.5 to 1 | Pass | 33-export-created |
-| text-secondary (#53605a) | subtle (#f3f4f2) | 14px, 16px strong | 5.96 to 1 | 4.5 to 1 | Pass | 03-upload, 06-labeling, 07-labeling-error and 12 more |
-| accent (#006b5e) | paper (#fafaf8) | 14px, 16px | 6.15 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
-| text-secondary (#53605a) | paper (#fafaf8) | 14px, 14px strong, 16px, 28px | 6.30 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
-| surface or on-accent (#ffffff) | accent (#006b5e) | 16px strong | 6.43 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 16 more |
-| accent (#006b5e) | surface or on-accent (#ffffff) | 16px | 6.43 to 1 | 4.5 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 35 more |
+| text-secondary (#53605a) | subtle (#f3f4f2) | 14px, 16px strong | 5.96 to 1 | 4.5 to 1 | Pass | 03-upload, 06-labeling, 07-labeling-error and 13 more |
+| accent (#006b5e) | paper (#fafaf8) | 14px, 16px | 6.15 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 38 more |
+| text-secondary (#53605a) | paper (#fafaf8) | 14px, 14px strong, 16px, 28px | 6.30 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 38 more |
+| surface or on-accent (#ffffff) | accent (#006b5e) | 16px strong | 6.43 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 17 more |
+| accent (#006b5e) | surface or on-accent (#ffffff) | 16px | 6.43 to 1 | 4.5 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 36 more |
 | error (#a32622) | error-tint (#fcedec) | 14px strong, 16px strong, 18px strong | 6.46 to 1 | 4.5 to 1 | Pass | 05-conversations, 17-review-queue, 18-review-saved and 9 more |
 | success (#24613b) | success-tint (#eaf4ec) | 16px strong | 6.54 to 1 | 4.5 to 1 | Pass | 30-review-completed, 33-export-created |
 | text-secondary (#53605a) | surface or on-accent (#ffffff) | 14px | 6.58 to 1 | 4.5 to 1 | Pass | 06-labeling, 18-review-saved, 20-review-form and 4 more |
 | error (#a32622) | paper (#fafaf8) | 16px strong | 7.03 to 1 | 4.5 to 1 | Pass | 21-review-missing, 22-review-focus |
-| text (#202624) | accent-tint (#e6f2ef) | 16px, 16px strong | 13.42 to 1 | 4.5 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 33 more |
+| text (#202624) | accent-tint (#e6f2ef) | 16px, 16px strong | 13.42 to 1 | 4.5 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 34 more |
 | text (#202624) | error-tint (#fcedec) | 16px | 13.53 to 1 | 4.5 to 1 | Pass | 04-upload-blocked, 07-labeling-error, 21-review-missing and 5 more |
 | text (#202624) | success-tint (#eaf4ec) | 14px strong, 16px | 13.67 to 1 | 4.5 to 1 | Pass | 30-review-completed, 33-export-created |
-| text (#202624) | subtle (#f3f4f2) | 16px, 16px strong | 13.95 to 1 | 4.5 to 1 | Pass | 04-upload-blocked, 06-labeling, 07-labeling-error and 18 more |
+| text (#202624) | subtle (#f3f4f2) | 14px strong, 16px, 16px strong | 13.95 to 1 | 4.5 to 1 | Pass | 04-upload-blocked, 06-labeling, 07-labeling-error and 19 more |
 | text (#202624) | warning-tint (#fff4d6) | 16px, 16px strong | 14.04 to 1 | 4.5 to 1 | Pass | 04-upload-blocked |
-| text (#202624) | paper (#fafaf8) | 14px, 14px strong, 16px, 16px strong, 18px strong, 22px strong, 28px strong | 14.73 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
-| text (#202624) | surface or on-accent (#ffffff) | 14px, 14px strong, 16px, 16px strong | 15.39 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 37 more |
+| text (#202624) | paper (#fafaf8) | 14px, 14px strong, 16px, 16px strong, 18px strong, 22px strong, 28px strong | 14.73 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 38 more |
+| text (#202624) | surface or on-accent (#ffffff) | 14px, 14px strong, 16px, 16px strong | 15.39 to 1 | 4.5 to 1 | Pass | 01-login, 01-login-focus, 02-admin-overview and 38 more |
 
 ## Controls, chart marks and the marks of the chosen item
 
@@ -45,29 +45,29 @@ to it. The better of the two figures is the one that counts.
 
 | What | Boundary | Fill | Next to it | Boundary ratio | Fill ratio | Result | Found on |
 |---|---|---|---|---|---|---|---|
-| button | control (#7a847e) | surface or on-accent (#ffffff) | subtle (#f3f4f2) | 3.50 to 1 | 1.10 to 1 | Pass | 34-taxonomy-confirm |
+| button | control (#7a847e) | surface or on-accent (#ffffff) | subtle (#f3f4f2) | 3.50 to 1 | 1.10 to 1 | Pass | 34-taxonomy-confirm, 71-taxonomy-discard |
 | select | control (#7a847e) | surface or on-accent (#ffffff) | subtle (#f3f4f2) | 3.50 to 1 | 1.10 to 1 | Pass | 04-upload-blocked |
 | button | control (#7a847e) | surface or on-accent (#ffffff) | warning-tint (#fff4d6) | 3.52 to 1 | 1.09 to 1 | Pass | 04-upload-blocked |
 | radio | control (#7a847e) | surface or on-accent (#ffffff) | warning-tint (#fff4d6) | 3.52 to 1 | 1.09 to 1 | Pass | 04-upload-blocked |
 | a | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 38-conversations-first-page, 39-conversations-last-page |
-| button | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 35 more |
+| button | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 36 more |
 | button | control (#7a847e) | subtle (#f3f4f2) | paper (#fafaf8) | 3.70 to 1 | 1.05 to 1 | Pass | 03-upload, 13-admin-safety, 23-chat-consent and 4 more |
 | checkbox | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 04-upload-blocked, 09-taxonomy-propose, 12-admin-models and 3 more |
 | checkbox | control (#7a847e) | subtle (#f3f4f2) | paper (#fafaf8) | 3.70 to 1 | 1.05 to 1 | Pass | 23-chat-consent |
-| input | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 6 more |
+| input | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 7 more |
 | radio | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 01-login, 01-login-focus, 03-upload and 10 more |
-| select | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 35 more |
+| select | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 36 more |
 | textarea | control (#7a847e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 3.70 to 1 | 1.04 to 1 | Pass | 03-upload, 04-upload-blocked, 07-labeling-error and 14 more |
 | select | control (#7a847e) | surface or on-accent (#ffffff) | surface or on-accent (#ffffff) | 3.86 to 1 | 1.00 to 1 | Pass | 04-upload-blocked |
 | chart mark or icon | none | plot (#58675f) | paper (#fafaf8) |  | 5.70 to 1 | Pass | 14-admin-results, 35-results-categories |
 | button | accent (#006b5e) | accent (#006b5e) | subtle (#f3f4f2) | 5.83 to 1 | 5.83 to 1 | Pass | 34-taxonomy-confirm |
 | a | accent (#006b5e) | accent (#006b5e) | paper (#fafaf8) | 6.15 to 1 | 6.15 to 1 | Pass | 17-review-queue, 19-review-queue-new |
-| button | accent (#006b5e) | accent (#006b5e) | paper (#fafaf8) | 6.15 to 1 | 6.15 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 14 more |
+| button | accent (#006b5e) | accent (#006b5e) | paper (#fafaf8) | 6.15 to 1 | 6.15 to 1 | Pass | 01-login, 01-login-focus, 04-upload-blocked and 15 more |
 | button | accent (#006b5e) | accent-tint (#e6f2ef) | paper (#fafaf8) | 6.15 to 1 | 1.09 to 1 | Pass | 07-labeling-error |
 | checkbox, chosen | accent (#006b5e) | accent (#006b5e) | paper (#fafaf8) | 6.15 to 1 | 6.15 to 1 | Pass | 04-upload-blocked, 15-admin-export, 33-export-created |
 | mark inside a chosen radio button or checkbox | accent (#006b5e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 6.15 to 1 | 1.04 to 1 | Pass | 01-login, 01-login-focus, 03-upload and 7 more |
 | mark inside a chosen radio button or checkbox | accent (#006b5e) | accent (#006b5e) | paper (#fafaf8) | 6.15 to 1 | 6.15 to 1 | Pass | 04-upload-blocked, 15-admin-export, 33-export-created |
-| mark of the chosen item | accent (#006b5e) | accent-tint (#e6f2ef) | paper (#fafaf8) | 6.15 to 1 | 1.09 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 33 more |
+| mark of the chosen item | accent (#006b5e) | accent-tint (#e6f2ef) | paper (#fafaf8) | 6.15 to 1 | 1.09 to 1 | Pass | 02-admin-overview, 03-upload, 04-upload-blocked and 34 more |
 | radio, chosen | accent (#006b5e) | surface or on-accent (#ffffff) | paper (#fafaf8) | 6.15 to 1 | 1.04 to 1 | Pass | 01-login, 01-login-focus, 03-upload and 7 more |
 | mark inside a chosen radio button or checkbox | none | accent (#006b5e) | surface or on-accent (#ffffff) |  | 6.43 to 1 | Pass | 01-login, 01-login-focus, 03-upload and 7 more |
 | mark inside a chosen radio button or checkbox | surface or on-accent (#ffffff) | none | accent (#006b5e) | 6.43 to 1 |  | Pass | 04-upload-blocked, 15-admin-export, 33-export-created |
