@@ -2,13 +2,17 @@ import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
+import { ReviewPermission } from "@/components/ReviewPermission";
 import { ProposeForm } from "@/components/ProposeForm";
 import type { ScreenContext } from "@/lib/screen";
 
 export async function proposeScreen(api: ApiClient, context: ScreenContext): Promise<ReactNode> {
   const query = context.query;
   const conversationId = Number(query.conversation);
-  const { data } = await api.GET("/api/v1/taxonomy");
+  const { data, response } = await api.GET("/api/v1/taxonomy");
+  if (response?.status === 403) {
+    return <ReviewPermission />;
+  }
 
   return (
     <>

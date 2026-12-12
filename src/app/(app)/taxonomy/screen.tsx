@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
 import { TableCaption } from "@/components/DataSource";
+import { ReviewPermission } from "@/components/ReviewPermission";
 import { TableScroll } from "@/components/TableScroll";
 import { plural } from "@/lib/format";
 
@@ -20,6 +21,9 @@ export async function taxonomyScreen(api: ApiClient): Promise<ReactNode> {
     api.GET("/api/v1/taxonomy"),
     api.GET("/api/v1/proposals"),
   ]);
+  if (taxonomy.response?.status === 403) {
+    return <ReviewPermission />;
+  }
   if (taxonomy.data === undefined) {
     return (
       <>

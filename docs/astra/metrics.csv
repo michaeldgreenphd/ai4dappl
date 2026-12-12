@@ -986,6 +986,73 @@ date,commit,metric,screen,value,method
 2026-12-11,32fb2f0,rules_fail,40-conversations-no-such-page,2,Rule IDs in docs/astra/audit/after/tokens/rules.csv
 2026-12-11,32fb2f0,rules_na,40-conversations-no-such-page,19,Rule IDs in docs/astra/audit/after/tokens/rules.csv
 2026-12-11,32fb2f0,rules_untested,40-conversations-no-such-page,1,Rule IDs in docs/astra/audit/after/tokens/rules.csv
+2026-12-11,bbd1fb7,js_gzip_kb,local-login,183.845,"Unique responses, gzip 9, median of 3"
+2026-12-11,bbd1fb7,cls,local-login,0.00043195,"Largest shift window, median of 3"
+2026-12-11,bbd1fb7,axe_critical,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_serious,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_moderate,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_minor,05-conversations,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,min_text_contrast,05-conversations,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,bbd1fb7,overflow_px,05-conversations,0,"Max document excess, all captures"
+2026-12-11,bbd1fb7,tabular_missing,05-conversations,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,bbd1fb7,synthetic_missing,05-conversations,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,bbd1fb7,rules_pass,05-conversations,21,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_fail,05-conversations,2,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_na,05-conversations,14,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_untested,05-conversations,1,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,axe_critical,06-labeling,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_serious,06-labeling,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_moderate,06-labeling,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_minor,06-labeling,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,min_text_contrast,06-labeling,5.83,"Computed RGB, floor 2 decimals"
+2026-12-11,bbd1fb7,overflow_px,06-labeling,0,"Max document excess, all captures"
+2026-12-11,bbd1fb7,tabular_missing,06-labeling,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,bbd1fb7,synthetic_missing,06-labeling,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,bbd1fb7,rules_pass,06-labeling,16,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_fail,06-labeling,3,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_na,06-labeling,16,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_untested,06-labeling,3,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,axe_critical,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_serious,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_moderate,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_minor,17-review-queue,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,min_text_contrast,17-review-queue,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,bbd1fb7,overflow_px,17-review-queue,0,"Max document excess, all captures"
+2026-12-11,bbd1fb7,tabular_missing,17-review-queue,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,bbd1fb7,synthetic_missing,17-review-queue,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,bbd1fb7,rules_pass,17-review-queue,23,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_fail,17-review-queue,2,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_na,17-review-queue,12,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_untested,17-review-queue,1,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,axe_critical,20-review-form,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_serious,20-review-form,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_moderate,20-review-form,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_minor,20-review-form,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,min_text_contrast,20-review-form,5.83,"Computed RGB, floor 2 decimals"
+2026-12-11,bbd1fb7,overflow_px,20-review-form,0,"Max document excess, all captures"
+2026-12-11,bbd1fb7,tabular_missing,20-review-form,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,bbd1fb7,synthetic_missing,20-review-form,1,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,bbd1fb7,rules_pass,20-review-form,17,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_fail,20-review-form,2,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_na,20-review-form,16,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,rules_untested,20-review-form,3,Rule IDs in docs/astra/audit/after/blind-demo/rules.csv
+2026-12-11,bbd1fb7,axe_critical,47-blind-upload,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_serious,47-blind-upload,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_moderate,47-blind-upload,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_minor,47-blind-upload,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,min_text_contrast,47-blind-upload,5.83,"Computed RGB, floor 2 decimals"
+2026-12-11,bbd1fb7,overflow_px,47-blind-upload,0,"Max document excess, all captures"
+2026-12-11,bbd1fb7,tabular_missing,47-blind-upload,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,bbd1fb7,axe_critical,48-review-permission,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_serious,48-review-permission,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_moderate,48-review-permission,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,axe_minor,48-review-permission,0,axe 4.14.0 rules at 1440
+2026-12-11,bbd1fb7,min_text_contrast,48-review-permission,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,bbd1fb7,overflow_px,48-review-permission,0,"Max document excess, all captures"
+2026-12-11,bbd1fb7,tabular_missing,48-review-permission,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,bbd1fb7,blind_leaks,blind-views,0,Visible assistant name matches in 8 main regions
+2026-12-11,bbd1fb7,flow_failures,blind-views,0,8 checks on 2 inputs
+2026-12-11,bbd1fb7,role_errors,tester,0,Demo tour checks direct permission refusal
 2026-12-11,b30be16,js_gzip_kb,local-login,183.175,"Unique responses, gzip 9, median of 3"
 2026-12-11,b30be16,cls,local-login,0.00043195,"Largest shift window, median of 3"
 2026-12-11,b30be16,axe_critical,02-admin-overview,0,axe 4.14.0 rules at 1440

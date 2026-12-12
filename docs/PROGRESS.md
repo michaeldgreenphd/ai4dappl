@@ -156,3 +156,7 @@ A full-app Playwright check covers 20 per-panel source lines with the seed filte
 ### Export
 
 F82 uses the D64 download contract. The summary changes with the filters. The research flow checks the keyboard edit link, taxonomy codes, linked reviewers and training exclusions. Exported text may contain identifying details. The source check cannot certify de-identification.
+
+### Blind reading and access by role
+
+F75 covers audit rows 01 and 11. Tests cover masking new uploads and ended chats, retaining the original text, the saved queue, six screens that handle refusals, and missing records. The Playwright walk now opens a masked upload in both views and checks direct visits as a Tester. No API or taxonomy definition changed.

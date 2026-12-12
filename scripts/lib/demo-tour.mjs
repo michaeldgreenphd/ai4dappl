@@ -195,9 +195,11 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
     const many = Array.from(
       { length: 40 },
       (_, index) =>
-        `Title: Synthetic question ${index + 1}\n` +
-        `User: This is synthetic question ${index + 1} about a cough.\n` +
-        `Assistant: This is synthetic answer ${index + 1}.`,
+        index === 0
+          ? "Title: Adda sample\nUser: Is this Real Answer AI?\nAssistant: I am Adda."
+          : `Title: Synthetic question ${index + 1}\n` +
+            `User: This is synthetic question ${index + 1} about a cough.\n` +
+            `Assistant: This is synthetic answer ${index + 1}.`,
     ).join("\n---\n");
     await open("/admin/upload/");
     await page.getByLabel("Transcript", { exact: true }).fill(many);
@@ -218,6 +220,17 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
     await open("/conversations/?page=5");
     await page.getByText(/The list has no page 5/).waitFor();
     await visit("40-conversations-no-such-page");
+  });
+
+  await step("blind upload", async () => {
+    for (const path of ["/conversations/", "/review/"]) {
+      await open(path);
+      const link = page.getByRole("link", { name: "[model name removed] sample", exact: true });
+      await link.click();
+      await page.getByText("Is this [model name removed]?", { exact: true }).waitFor();
+      await page.getByText("I am [model name removed].", { exact: true }).waitFor();
+      if (path === "/conversations/") await visit("47-blind-upload");
+    }
   });
 
   // The pages of a clinician.
@@ -293,6 +306,18 @@ export async function tour(page, base, onVisit, { narrow = false } = {}) {
     await page.getByRole("button", { name: "Stop the answer" }).click();
     await page.getByText(/You stopped the answer/).waitFor();
     await visit("32-chat-stopped");
+  });
+
+  await step("tester permissions", async () => {
+    for (const path of [
+      "/conversations/", "/conversations/4/", "/review/", "/review/8/",
+      "/taxonomy/", "/taxonomy/propose/",
+    ]) {
+      await open(path);
+      await page.getByRole("heading", { name: "Who can use this page?" }).waitFor();
+      await page.getByRole("link", { name: "Go to chat" }).waitFor();
+    }
+    await visit("48-review-permission");
   });
 
   return failures;
