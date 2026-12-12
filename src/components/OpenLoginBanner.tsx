@@ -9,5 +9,9 @@ export function OpenLoginBanner() {
   if (DEMO_MODE) {
     return <DemoBanner />;
   }
-  return <p className={styles.banner}>Demo login: anyone can sign in.</p>;
+  return (
+    <header className={styles.banner} aria-label="Login mode">
+      Demo login: anyone can sign in.
+    </header>
+  );
 }

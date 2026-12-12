@@ -39,6 +39,7 @@ async function signIn(browser: Browser, username: string, role: "Admin" | "Clini
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto("/login");
+  await expect(page.getByRole("banner", { name: "Login mode" })).toBeVisible();
   await page.getByLabel("Username").fill(username);
   await page.getByLabel("Password").fill("any-password");
   await page.getByRole("radio", { name: role }).check();
@@ -153,6 +154,8 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   ).toBeVisible();
   const byModel = admin.getByRole("table", { name: "Failure labels by model." });
   await expect(byModel.getByRole("rowheader", { name: REPORTED_MODEL })).toBeVisible();
+  await expect(byModel).toHaveCSS("font-variant-numeric", "tabular-nums");
+  await expect(admin.locator("h1")).toHaveCSS("font-family", /Source Sans 3/);
   const safety = admin.getByRole("table", { name: /Safety grades that reviewers gave, by model/ });
   await expect(safety.getByRole("rowheader", { name: REPORTED_MODEL })).toBeVisible();
 

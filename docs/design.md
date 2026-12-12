@@ -22,7 +22,7 @@ All tokens are CSS variables in one file, `src/styles/tokens.css`. No other file
 
 ## Font
 
-Source Sans 3 sets all interface text. Codes and ids (`A10`, `B1`) use the monospace font of the system. Numbers in tables use tabular figures.
+Source Sans 3 sets all interface text. Codes and ids (`A10`, `B1`) use the monospace font of the system. The `--figures-aligned` token applies to tables and figures, including captions and dates (rule 04).
 
 Reason: the research document proposes Source Sans 3, and its type scale and its checked colors assume it. It is a plain humanist sans serif that reads well at 16px. The earlier choice, Atkinson Hyperlegible Next, was replaced so that the tokens, the scale and the font come from one source. The research document itself says that a font change is optional and that hierarchy, size and line length matter more (section 2, "Where sources disagree", point 1).
 
@@ -44,7 +44,7 @@ A color never carries a meaning alone. Every status has words. The chosen item h
 
 `docs/design-contrast.md` lists every pair of text color and background color that the pages show, with its ratio. `npm run contrast` writes that file from the computed styles of the demo pages and fails when a pair is below WCAG 2.2 level AA.
 
-Result of the last run: 23 pairs of text and background on 71 states of the screens. The lowest ratio is 5.60 to 1, where 4.5 to 1 is needed. Every one of the 49 pairs of a text color with a background color in the token file reaches at least 5.60 to 1. The boundary of every control and every chart mark reaches at least 3.50 to 1, where 3 to 1 is needed. The focus ring has the text color and reaches at least 13.42 to 1.
+See [the generated contrast report](design-contrast.md) for the measured pairs. Rule 05 requires 4.5 to 1 even for the largest heading.
 
 The radio buttons and checkboxes are drawn by the stylesheet and not by the browser, so that their boundary has the same known contrast in every browser.
 

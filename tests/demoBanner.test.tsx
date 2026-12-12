@@ -26,6 +26,7 @@ afterEach(() => {
 describe("demo banner", () => {
   it("says that the data is synthetic and that anyone can sign in", () => {
     render(<DemoBanner />);
+    expect(screen.getByRole("banner", { name: "Demo information" })).toBeInTheDocument();
     expect(screen.getByText("Demo: synthetic data only.")).toBeInTheDocument();
     expect(screen.getByText(/Demo login: anyone can sign in\./)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reset demo data" })).toBeInTheDocument();
@@ -59,6 +60,7 @@ describe("demo banner", () => {
 describe("open login banner in the full application", () => {
   it("stays the one quiet line, without the demo note", () => {
     render(<OpenLoginBanner />);
+    expect(screen.getByRole("banner", { name: "Login mode" })).toBeInTheDocument();
     expect(screen.getByText("Demo login: anyone can sign in.")).toBeInTheDocument();
     expect(screen.queryByText(/synthetic data only/)).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();

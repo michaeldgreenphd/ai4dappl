@@ -47,6 +47,7 @@
   --leading-subheading: 1.625rem;
   --leading-section: 1.75rem;
   --leading-page: 2.125rem;
+  --figures-aligned: tabular-nums; /* dates and measures, including captions */
   --weight-regular: 400;
   --weight-strong: 600;
 

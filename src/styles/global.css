@@ -127,8 +127,11 @@ code,
   line-height: var(--leading-secondary);
 }
 
+table,
+figure,
+[role="img"],
 .numeric {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--figures-aligned);
 }
 
 /* One column of prose. */
@@ -466,7 +469,7 @@ code,
 
 .table .num {
   text-align: right;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--figures-aligned);
   white-space: nowrap;
 }
 
