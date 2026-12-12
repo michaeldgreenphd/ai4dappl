@@ -1353,3 +1353,32 @@ date,commit,metric,screen,value,method
 2026-12-11,47b10a0,flow_failures,export,0,19 functional checks
 2026-12-11,47b10a0,final_disclosure,71-taxonomy-discard,1,Confirmation count associated with the synthetic line
 2026-12-11,47b10a0,count_unit,02-admin-overview,1,"Rule matches counted, independent of message count"
+2026-12-11,5e631a6,js_gzip_kb,local-login,183.228,"Unique responses, gzip 9, median of 3"
+2026-12-11,5e631a6,cls,local-login,0.00043195,"Largest shift window, median of 3"
+2026-12-11,5e631a6,axe_critical,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,axe_serious,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,axe_moderate,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,axe_minor,11-admin-agreement,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,min_text_contrast,11-admin-agreement,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,5e631a6,overflow_px,11-admin-agreement,0,"Max document excess, all captures"
+2026-12-11,5e631a6,tabular_missing,11-admin-agreement,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,5e631a6,synthetic_missing,11-admin-agreement,0,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,5e631a6,rules_pass,11-admin-agreement,23,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,rules_fail,11-admin-agreement,2,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,rules_na,11-admin-agreement,10,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,rules_untested,11-admin-agreement,3,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,axe_critical,56-failure-map,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,axe_serious,56-failure-map,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,axe_moderate,56-failure-map,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,axe_minor,56-failure-map,0,axe 4.14.0 rules at 1440
+2026-12-11,5e631a6,min_text_contrast,56-failure-map,6.15,"Computed RGB, floor 2 decimals"
+2026-12-11,5e631a6,overflow_px,56-failure-map,0,"Max document excess, all captures"
+2026-12-11,5e631a6,tabular_missing,56-failure-map,0,"Table, figure or image roots without tabular-nums"
+2026-12-11,5e631a6,synthetic_missing,56-failure-map,0,"Screen with counts or count workflow, exact line absent from main"
+2026-12-11,5e631a6,rules_pass,56-failure-map,23,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,rules_fail,56-failure-map,2,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,rules_na,56-failure-map,10,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,rules_untested,56-failure-map,3,Rule IDs in docs/astra/audit/after/failure-map/rules.csv
+2026-12-11,5e631a6,map_categories,11-admin-agreement,20,Same scale and source on 20/20 panels
+2026-12-11,5e631a6,seed_filter,agreement,20,20 source lines per full-app seed setting
+2026-12-11,3a085ff,interval_fields,agreement,2,Backend AgreementRow adds two nullable bounds and a reason
