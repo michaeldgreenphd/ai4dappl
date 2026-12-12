@@ -1,8 +1,18 @@
-/* The pasted transcript is source text, so it is set in the code font. */
 .source {
-  font-family: var(--font-code);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
+  max-width: var(--width-reading);
+}
+
+.problem {
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}
+
+.demo {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  font-weight: var(--weight-regular);
 }
 
 .file {
@@ -42,6 +52,7 @@
 /* A finding in the title. The sentence says what it is. */
 .titleFinding {
   color: var(--color-warning);
+  overflow-wrap: anywhere;
 }
 
 /* The turns sit on one reading surface, separated by a rule. */

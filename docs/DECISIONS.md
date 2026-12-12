@@ -336,3 +336,13 @@ Limits: the replies of the demo are scripted, and the fixtures were captured wit
 ## F74. Apply the type rules to the whole table
 
 The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.
+
+## F76. Upload permissions apply to one checked preview
+
+An admin could save an old preview after replacing the transcript, reuse a decision about an identifier after editing a turn, or carry permissions into a separate upload (audit 02 to 04). Under rules 26, 29 and 32, changing the source, file or format now removes the preview. Editing or removing a record clears the decisions and requires a new check. The uploader reads the result again after redaction. Each new upload starts with both permissions off.
+
+The server still parses text, checks for protected health information (PHI), redacts matches and can block a save. No check establishes that a transcript is de-identified. The warning precedes entry. A service error and a refused save have separate instructions. Keyboard focus moves to the checked preview or the error summary (rules 28, 29 and 31). The transcript uses the body face and a 68ch limit (01, 02 and 04). Upload counts in the demo identify their source (23 and 33).
+
+The demo uses a limited check on synthetic text in the browser. In the study app, preview sends text to the server before saving. Remove identifying details before preview.
+
+Under rules 23 and 33, repeat the synthetic disclosure beside the final Save count. A long preview can leave the first disclosure outside the viewport. The same line describes the button for assistive technology.

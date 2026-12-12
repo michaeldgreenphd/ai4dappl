@@ -68,6 +68,51 @@ async function exportRecords(page: Page, kind: "Research" | "Training"): Promise
   return text.split("\n").filter((line) => line.trim() !== "");
 }
 
+test("upload decisions apply only to the preview that was checked", async ({ browser }) => {
+  const admin = await signIn(browser, ADMIN, "Admin");
+  await admin.goto("/admin/upload");
+  const source = admin.getByLabel("Transcript", { exact: true });
+  const preview = admin.getByRole("button", { name: "Preview" });
+  const save = admin.getByRole("button", { name: "Save 1 conversation" });
+  const research = admin.getByLabel(/may be used for research/);
+  const training = admin.getByLabel(/may also be included/);
+  const confirm = admin.getByLabel(/The text is synthetic/);
+
+  await source.fill(TRANSCRIPT);
+  await preview.click();
+  await research.check();
+  await training.check();
+  await source.fill("Title: Synthetic test\nUser: first@example.com\nAssistant: Test answer.");
+  await expect(save).toHaveCount(0);
+  await preview.click();
+  await expect(research).not.toBeChecked();
+  await expect(training).not.toBeChecked();
+  await research.check();
+  await confirm.check();
+  await admin.getByRole("button", { name: "Edit the text of turn 1" }).click();
+  await admin.getByLabel("Text of turn 1").fill("changed@example.com");
+  await admin.getByRole("button", { name: "Finish editing turn 1" }).click();
+  await expect(save).toBeDisabled();
+  await admin.getByRole("button", { name: "Check again" }).click();
+  await expect(confirm).not.toBeChecked();
+  await expect(research).not.toBeChecked();
+  await research.check();
+  await save.click();
+  await expect(admin.locator("main").getByRole("alert")).toBeFocused();
+  await admin.getByRole("button", { name: "Redact all 1" }).click();
+  await expect(admin.getByRole("article")).toContainText("[REDACTED EMAIL]");
+  await expect(admin.getByRole("article")).not.toContainText("changed@example.com");
+  await research.check();
+  await training.check();
+  await save.click();
+  await admin.getByRole("button", { name: "Add more" }).click();
+  await source.fill(TRANSCRIPT);
+  await preview.click();
+  await expect(research).not.toBeChecked();
+  await expect(training).not.toBeChecked();
+  await admin.context().close();
+});
+
 test("upload, label, review and export one conversation", async ({ browser }) => {
   const admin = await signIn(browser, ADMIN, "Admin");
   await expect(admin.getByText("Demo login: anyone can sign in.")).toBeVisible();
@@ -81,6 +126,7 @@ test("upload, label, review and export one conversation", async ({ browser }) =>
   ).toBeVisible();
   await admin.getByLabel("Title of conversation 1").fill(TITLE);
   await admin.getByLabel(/Chatbot named by the source/).fill(REPORTED_MODEL);
+  await admin.getByRole("button", { name: "Check again" }).click();
   await admin.getByLabel(/may be used for research/).check();
   await admin.getByRole("button", { name: "Save 1 conversation" }).click();
   await expect(admin.getByRole("status")).toContainText("1 conversation was added.");
