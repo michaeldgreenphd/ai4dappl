@@ -39,27 +39,3 @@
   margin-top: var(--space-4);
   color: var(--color-text-secondary);
 }
-
-.sections {
-  margin-top: var(--space-12);
-}
-
-.sectionsHeading {
-  font-size: var(--text-subheading);
-  line-height: var(--leading-subheading);
-}
-
-.sectionList {
-  display: flex;
-  flex-direction: column;
-  max-width: var(--width-reading);
-  margin-top: var(--space-2);
-}
-
-/* The link of a row is a target of full height. */
-.sectionList a {
-  display: inline-flex;
-  align-items: center;
-  min-width: var(--control-height);
-  min-height: var(--control-height);
-}

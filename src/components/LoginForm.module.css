@@ -8,7 +8,11 @@
   margin-top: var(--space-2);
 }
 
-/* The role picker of open login: three radio buttons in one row. */
+/*
+ * The role picker of open login: its name on one line, then the three radio
+ * buttons in one row. A name beside the buttons pushed the third button to a
+ * second line at the width of the form.
+ */
 .roles {
   display: flex;
   flex-wrap: wrap;
@@ -17,7 +21,6 @@
 }
 
 .rolesLegend {
-  float: left;
-  margin-right: var(--space-6);
+  margin-bottom: var(--space-1);
   color: var(--color-text-secondary);
 }

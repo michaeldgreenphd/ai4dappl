@@ -1,8 +1,6 @@
 /* Role names, the page each role lands on, and the navigation for each role. */
 import type { Role } from "@/api/client";
 
-import { ASSISTANT_NAME } from "./brand";
-
 export const ROLES: { value: Role; label: string }[] = [
   { value: "admin", label: "Admin" },
   { value: "clinician", label: "Clinician" },
@@ -23,28 +21,27 @@ export function homeFor(role: Role): string {
   return "/chat";
 }
 
-/* `about` is the one-line description shown on the admin overview. */
-export type NavItem = { href: string; label: string; about?: string };
+/*
+ * `group` names the task that a page belongs to. The sidebar shows the pages
+ * of one group together, under the name of the group.
+ */
+export type NavItem = { href: string; label: string; group?: string };
 
 const METHOD = { href: "/method", label: "Method" };
 
 const ADMIN_NAV: NavItem[] = [
   { href: "/admin", label: "Overview" },
-  { href: "/admin/upload", label: "Upload", about: "Add conversations from a transcript." },
-  { href: "/conversations", label: "Conversations", about: "Label conversations." },
-  { href: "/review", label: "Review", about: "Grade conversations without seeing the model." },
-  { href: "/admin/results", label: "Results", about: "See where the models fail." },
-  { href: "/admin/agreement", label: "Agreement", about: "See how often two reviewers agree." },
-  { href: "/admin/export", label: "Export", about: "Create and download a dataset." },
-  { href: "/admin/taxonomy", label: "Taxonomy", about: "Decide on proposals and versions." },
-  { href: "/admin/models", label: "Models", about: "Set which models answer chat messages." },
-  { href: "/admin/safety", label: "Safety", about: "See red-flag hits and the system prompt." },
-  {
-    href: "/chat",
-    label: "Chat",
-    about: `Ask ${ASSISTANT_NAME} a health question as a tester would.`,
-  },
-  { ...METHOD, about: "See how conversations enter review and how labels become agreement figures." },
+  { href: "/admin/upload", label: "Upload", group: "Collect" },
+  { href: "/chat", label: "Chat", group: "Collect" },
+  { href: "/conversations", label: "Conversations", group: "Label and review" },
+  { href: "/review", label: "Review", group: "Label and review" },
+  { href: "/admin/results", label: "Results", group: "Analyze" },
+  { href: "/admin/agreement", label: "Agreement", group: "Analyze" },
+  { href: "/admin/export", label: "Export", group: "Analyze" },
+  { href: "/admin/taxonomy", label: "Taxonomy", group: "Settings" },
+  { href: "/admin/models", label: "Models", group: "Settings" },
+  { href: "/admin/safety", label: "Safety", group: "Settings" },
+  METHOD,
 ];
 const CLINICIAN_NAV: NavItem[] = [
   { href: "/review", label: "Review" },

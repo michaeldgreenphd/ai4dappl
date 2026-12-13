@@ -452,3 +452,19 @@ Considered and not done: keeping the keyboard in the form and replaying the keys
 Limits: a refused label closes and reopens its form, which a person sees as a short flicker. A label that is still being saved when the tab closes may not reach the backend; the page said "Saving" and never "Saved" in that case. With no pause the sequence saved both labels in 6 of 6 runs on the static demo and in the Playwright test against the full app. No labeler has used the changed form.
 
 Confirmed on 2026-12-12: a researcher read the two options (this behavior, or keeping the keyboard in the form until the backend answers and losing keys typed in between) and chose this behavior.
+
+## F89. Group the admin pages, shorten the labeling hints and keep Save in view
+
+A desk review of `main` at `a9c2206` on 2026-12-13 measured repetition and scrolling in the static demo at 1440 and 390px. The researcher was offered these three changes as one set. No contract change.
+
+The admin sidebar listed 12 pages in one column, and the overview repeated 11 of them under "Go to", each with a line of description. Section 8 of `AGENTS.md` asks to show each fact once. The sidebar now shows four named groups: Collect (Upload, Chat), Label and review (Conversations, Review), Analyze (Results, Agreement, Export) and Settings (Taxonomy, Models, Safety). Overview stands first and Method last. The overview keeps its counts and their links and drops the list. A group is a nested list that its name labels (`aria-labelledby`). It is not a heading, so every page keeps one `h1` and its heading order. A clinician (4 pages) and a tester (2 pages) keep one list without groups.
+
+The labeling and review pages explained the choice of turns three times and the keys in two places: 91 words in five hints on the review form. The keys now stand in one line above the conversation, and the choice of turns appears once, beside the sentence that names the target of the label: 62 words in four hints. The sentence that names the target is unchanged and still announces each change.
+
+At 1440 by 900 pixels the button "Save the review" stood 3,106px down a page of 3,174px, below the 20 categories. A reviewer who added no label still scrolled past them to save. On a screen at least 60rem wide and 40rem tall, the button and the save state ("Your changes are not saved yet.", the refusal, the saved notice) now stay at the lower edge of the rubric column while the page scrolls (rule 20 of the research document asks to show save state). A scroll padding of 144px at the bottom of the page keeps a control that gets the focus above that area. A narrower or shorter screen keeps the button at the end of the form, because a fixed area would cover a large part of a small screen. The sentence about saving without labels moved to the end of "Failure labels".
+
+The login page put the name of the role picker beside the three roles, and "Tester" wrapped to a second line at the width of the form. The name now stands above the roles, which fit in one row at 1440 and at 320px.
+
+Considered and not done: folding the failure map of the Agreement page into the table of paired counts, which shows the same counts and kappa. That reverses part of F80 and was offered to the researcher as a separate choice. Showing the synthetic line once for the whole failure map: F80 keeps it on every panel on purpose.
+
+Limits: the names of the groups are a proposal, and nobody has tested them with an admin. In a window 768px tall the account menu now sits below the last link, and the sidebar scrolls to reach it. Before the change it fitted at that height. At 1440 by 900 it still fits. The full-page images of `npm run screenshots` cannot show the area that stays in view, so it was checked in a viewport of 1440 by 900 and 1024 by 768 pixels with a script that was run by hand. No reviewer has used the changed form.

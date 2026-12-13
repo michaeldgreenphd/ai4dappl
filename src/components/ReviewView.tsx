@@ -374,17 +374,16 @@ export function ReviewView({ detail, taxonomy, nextId }: Props) {
             <section className="stack" aria-labelledby="review-labels">
               <h2 id="review-labels">Failure labels</h2>
               <p className="hint">
-                Add a label for each failure that you see, from either layer. A label is saved when
-                you add it. Select one or two turns first to attach a label to them.
+                Add a label for each failure that you see. Each label is saved when you add it.
               </p>
               {panel}
-            </section>
-
-            <div className={styles.save}>
               <p className="hint">
                 Save the review when your labels are complete. A review without labels records that
                 you found no failure.
               </p>
+            </section>
+
+            <div className={styles.save}>
               {state === "failed" && (
                 <p className="notice notice-error" role="alert">
                   <span className="notice-title">Not saved.</span> {failure} Your grades are still

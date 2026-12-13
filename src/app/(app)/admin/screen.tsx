@@ -5,7 +5,6 @@ import type { ApiClient } from "@/api/client";
 import { DataSource } from "@/components/DataSource";
 import { PageHeader } from "@/components/PageHeader";
 import { plural } from "@/lib/format";
-import { navFor } from "@/lib/roles";
 
 import styles from "./page.module.css";
 
@@ -72,7 +71,6 @@ export async function adminOverviewScreen(api: ApiClient): Promise<ReactNode> {
       action: "Open the proposals",
     },
   ];
-  const sections = navFor("admin").filter((item) => item.href !== "/admin");
 
   return (
     <>
@@ -102,19 +100,6 @@ export async function adminOverviewScreen(api: ApiClient): Promise<ReactNode> {
         {plural(data.conversations_total, "conversation", "conversations")}: {data.uploaded_total}{" "}
         uploaded and {data.live_chat_total} from live chat.
       </p>
-      {sections.length > 0 && (
-        <nav className={styles.sections} aria-label="Admin pages">
-          <h2 className={styles.sectionsHeading}>Go to</h2>
-          <ul className={styles.sectionList}>
-            {sections.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-                {item.about !== undefined && <span className="muted"> {item.about}</span>}
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
     </>
   );
 }

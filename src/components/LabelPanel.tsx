@@ -240,7 +240,7 @@ export function LabelPanel({
           Your labels
         </h2>
         {labels.length === 0 ? (
-          <p className="muted">None yet. Select one or two turns, then choose a category below.</p>
+          <p className="muted">None yet.</p>
         ) : (
           <ul className={styles.labels}>
             {labels.map((label) => (
@@ -285,12 +285,9 @@ export function LabelPanel({
         )}
         <p aria-live="polite">
           The label will point to <strong>{describeTurns(selectedIndexes)}</strong>.{" "}
-          <span className="muted">A label can point to at most two turns.</span>
+          <span className="muted">Select one or two turns to change this.</span>
         </p>
         <p className="muted small">Taxonomy version {taxonomy.version}</p>
-        <p className="hint">
-          On a category, use Up or Down to move. Type a layer letter to reach its first category.
-        </p>
         {taxonomy.layers.map((layer) => (
           <div key={layer.code} className={styles.layer}>
             <h3 className={styles.layerName}>

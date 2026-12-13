@@ -8,6 +8,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ApiClient, Schemas } from "@/api/client";
+import { adminOverviewScreen } from "@/app/(app)/admin/screen";
 import { labelingScreen } from "@/app/(app)/conversations/[id]/screen";
 import { conversationsScreen, PAGE_SIZE } from "@/app/(app)/conversations/screen";
 import { reviewScreen } from "@/app/(app)/review/[id]/screen";
@@ -16,9 +17,12 @@ import { proposeScreen } from "@/app/(app)/taxonomy/propose/screen";
 import { taxonomyScreen } from "@/app/(app)/taxonomy/screen";
 import { KeyboardFocusInView } from "@/components/KeyboardFocusInView";
 import { BackLink, RememberList } from "@/components/ListMemory";
+import { NavLinks } from "@/components/NavLinks";
 import { ProposalQueue } from "@/components/ProposalQueue";
 import { ShellMenu } from "@/components/ShellMenu";
 import { TableScroll } from "@/components/TableScroll";
+import { ADMIN_FIXTURES } from "@/demo/fixturesAdmin";
+import { navFor } from "@/lib/roles";
 
 const post = vi.fn();
 let pathname = "/review";
@@ -253,6 +257,47 @@ describe("navigation button of a narrow screen", () => {
     );
     expect(button).toHaveAttribute("aria-expanded", "false");
     expect(menu).toHaveAttribute("data-open", "false");
+  });
+});
+
+describe("navigation by task", () => {
+  it("shows the admin pages in named groups, each page once", () => {
+    pathname = "/admin/agreement";
+    render(<NavLinks items={navFor("admin")} />);
+    const group = (name: string) =>
+      within(screen.getByRole("list", { name })).getAllByRole("link").map((link) => link.textContent);
+    expect(group("Collect")).toEqual(["Upload", "Chat"]);
+    expect(group("Label and review")).toEqual(["Conversations", "Review"]);
+    expect(group("Analyze")).toEqual(["Results", "Agreement", "Export"]);
+    expect(group("Settings")).toEqual(["Taxonomy", "Models", "Safety"]);
+    const links = screen.getAllByRole("link").map((link) => link.textContent);
+    expect(links).toHaveLength(12);
+    expect(new Set(links).size).toBe(12);
+    expect(links[0]).toBe("Overview");
+    expect(links.at(-1)).toBe("Method");
+    expect(screen.getByRole("link", { name: "Agreement" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getAllByRole("link", { current: "page" })).toHaveLength(1);
+  });
+
+  it("leaves the list of pages to the sidebar on the overview", async () => {
+    const api = { GET: async () => ({ data: ADMIN_FIXTURES.overview }) } as unknown as ApiClient;
+    render(await adminOverviewScreen(api));
+    expect(screen.queryByRole("navigation")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Go to" })).toBeNull();
+    // The links that remain lead to work that waits.
+    expect(screen.getByRole("link", { name: "Open the review queue" })).toHaveAttribute("href", "/review");
+  });
+
+  it("keeps a short navigation without groups", () => {
+    pathname = "/review";
+    render(<NavLinks items={navFor("clinician")} />);
+    expect(screen.getAllByRole("list")).toHaveLength(1);
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Review",
+      "Conversations",
+      "Taxonomy",
+      "Method",
+    ]);
   });
 });
 

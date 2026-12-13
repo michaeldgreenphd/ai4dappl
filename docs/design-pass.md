@@ -290,3 +290,9 @@ The local composite at `afe986a` uses synthetic fixtures only. [Matched measurem
 The walk has one new state, `72-label-refused-later`: the backend refused a label while the form of another category was open. At 1440, 1024, 390 and 320px the notice stands in "Add a label" above the line that names the turns, wraps inside its column and causes no sideways scroll. The notice has words and the color of an error, and it does not take the focus. The full-page images at 1440 and 1024px show the transcript apart from its heading, as noted above for scrolled states.
 
 One check is met in part. Rule 29 asks for a focused summary after a refused save. A label that is refused while another form is open gets a notice at once and its focused summary only after that form is sent or closed (F88). A person judged the four images once. No labeler has used the state.
+
+### Navigation groups, labeling hints and Save in view, F89
+
+No new state in the walk. The states that changed are `01-login`, `02-admin-overview`, `06-labeling`, `20-review-form` to `22-review-focus`, `29-review-unsaved`, `30-review-completed` and `28-menu-open`. They were looked at at 1440, 1024, 390 and 320px. The overview now fits one screen at 1440 by 900. The menu at 390px shows the group names above their links. No checklist result changed.
+
+The full-page images cannot show the save area that stays in view, because a full-page capture makes the window as tall as the page. A script that was run by hand took viewport images of the review form at 1440 by 900 and 1024 by 768 after a scroll of 900px. Text of the form passes under the area, which has the page background and a rule above it. In a window 768px tall the sidebar of an admin scrolls to reach the account menu.

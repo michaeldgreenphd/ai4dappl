@@ -58,8 +58,8 @@ export function Transcript({ turns, labels = [], selected = [], onToggle, onLabe
     <>
       {onLabel && (
         <p className={`hint ${styles.keys}`}>
-          On Select, use Up or Down to move between turns. Press L to include this turn and choose a
-          category.
+          Keys: on a turn, Up and Down move between turns, and L selects the turn and moves to the
+          categories. On a category, Up and Down move, and a layer letter jumps to that layer.
         </p>
       )}
       {whole.length > 0 && (
