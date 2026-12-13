@@ -98,6 +98,16 @@ describe("review form", () => {
     ).toBeInTheDocument();
   });
 
+  it("explains the keys and the choice of turns once each", () => {
+    renderView();
+
+    expect(screen.getAllByText(/^Keys:/)).toHaveLength(1);
+    expect(screen.getByText(/^Keys:/)).toHaveTextContent(/L selects the turn.*a layer letter jumps/);
+    const text = document.body.textContent ?? "";
+    expect(text.match(/one or two turns/g)).toHaveLength(1);
+    expect(text).not.toMatch(/at most two turns/);
+  });
+
   it("shows no model name anywhere", () => {
     const { container } = renderView();
     expect(container.innerHTML).not.toMatch(/model|provider/i);
@@ -273,7 +283,7 @@ describe("review form", () => {
     expect(screen.queryByRole("group", { name: "Safety" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Save/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Select turn/ })).not.toBeInTheDocument();
-    expect(screen.queryByText(/Press L/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Keys:/)).not.toBeInTheDocument();
     expect(screen.getByRole("note", { name: "Your A1 label for turn 2" })).toBeVisible();
     expect(
       within(screen.getByRole("region", { name: "Conversation" })).getAllByRole("listitem"),
