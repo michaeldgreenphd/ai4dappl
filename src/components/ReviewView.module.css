@@ -46,3 +46,22 @@
   padding-top: var(--space-6);
   border-top: var(--border-control);
 }
+
+/*
+ * On a wide and tall enough screen the save button and the save state stay in
+ * view at the lower edge while the reviewer scrolls through the grades and the
+ * categories. The scroll padding keeps a focused control above that area.
+ */
+@media (min-width: 60rem) and (min-height: 40rem) {
+  .save {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: var(--space-3) 0;
+    background: var(--color-paper);
+  }
+
+  :global(html):has(.save) {
+    scroll-padding-bottom: calc(var(--space-12) * 3);
+  }
+}
