@@ -65,6 +65,7 @@ The radio buttons and checkboxes are drawn by the stylesheet and not by the brow
 | `TableScroll` | keeps a wide table inside its own scroll area, with a hint and keyboard access, so that the page never scrolls sideways |
 | `EvidencePane` | keeps the conversation in view next to the rubric on a wide screen |
 | `RememberList`, `BackLink` | the link back from a record returns to the list with its filters |
+| `NavLinks` | the pages of a role in the sidebar; an admin's pages stand in four named groups (F89) |
 | `ShellMenu` | the navigation behind a "Menu" button at 48rem and below |
 | `KeyboardFocusInView` | brings a text field into view when the Tab key reaches it |
 | `Wordmark` | the product name in the sidebar and as the heading of the login page: the name in the strong weight, its last word in the regular weight and the secondary text color; type only, no logo |

@@ -144,8 +144,7 @@ describe("the assistant's name", () => {
     const api = { GET: vi.fn().mockResolvedValue({ data: [] }) } as never;
     render(await modelsScreen(api));
     expect(screen.getByText(/In the chat every model answers as Adda\./)).toBeInTheDocument();
-    const chatLink = navFor("admin").find((item) => item.href === "/chat");
-    expect(chatLink?.about).toBe("Ask Adda a health question as a tester would.");
+    expect(navFor("admin")).toContainEqual({ href: "/chat", label: "Chat", group: "Collect" });
     // A tester's navigation keeps the plain name of the page.
     expect(navFor("tester")).toEqual([
       { href: "/chat", label: "Chat" },
