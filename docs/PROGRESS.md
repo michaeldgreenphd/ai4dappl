@@ -207,3 +207,21 @@ Checks on this branch, with the backend that holds both backend branches (agreem
 Measured on the static demo of this branch: axe 4.14.0 reports no violation in 62 states at 1440px. The first load of the login page uses 184.748 KB of gzipped scripts (183.123 KB on `main` at `48bf976`). A synthetic upload and an ended chat that carry the names Adda and Real Answer AI show neither name in the lists, the labeling views, the review queue and the review forms (0 matches for a clinician and for an admin). The 29 keys for two labels save both with no pause in 6 of 6 runs.
 
 Not done here: no page was read by a clinician or a tester. The desk review in `docs/astra/audit/after/combined/rules.csv` still lists 35 failing judgments on the original states (rules 20, 29, 31, 32 and 34), and this branch does not change that count. The interval rule for kappa is the backend's and is unchanged.
+
+### Navigation groups, labeling hints and Save in view
+
+F89. Three changes from a desk review of `main` at `a9c2206`. No contract change.
+
+- The admin sidebar shows four named groups (Collect, Label and review, Analyze, Settings). The overview no longer repeats the pages under "Go to".
+- The labeling and review pages give the keys in one line and the choice of turns once: 62 words in four hints instead of 91 in five on the review form.
+- On a screen at least 60rem wide and 40rem tall, "Save the review" and the save state stay in view at the lower edge of the rubric. Before, the button stood 3,106px down a page of 3,174px at 1440 by 900.
+- The login page shows the three roles in one row.
+
+Checks on this branch, with the backend at `437db28` and the mock provider:
+
+- `npm run lint` passes. `npm test`: 253 tests in 18 files pass. Four are new: the groups of the admin navigation, a short navigation without groups, an overview without the list of pages, and the keys and the choice of turns explained once each.
+- `npm run e2e`: 9 tests pass.
+- `npm run build:demo` passes. `npm run contrast`: 126 states, 24 pairs of text and background, no change to `docs/design-contrast.md`. `npm run access`: 190 states at three widths, 4,293 controls and 3,270 stops of the Tab key. The 33 fewer controls are the 11 links of the removed list at three widths. Both pass.
+- `npm run screenshots`: 252 images. The login, overview, labeling, review form and menu states were looked at at 1440, 1024, 390 and 320px. A script that was run by hand scrolled the review form 900px: the button stayed in view at 1440 by 900 and 1024 by 768, and stayed at the end of the form at 390 by 844.
+
+Not done here: no admin or reviewer has used the changed screens.
