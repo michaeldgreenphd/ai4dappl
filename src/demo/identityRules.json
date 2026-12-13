@@ -1,0 +1,4 @@
+{
+  "pattern": "(?<![\\w-])(?:Claude(?:\\s+(?:Opus|Sonnet|Haiku|Fable|Mythos|Instant))?(?:\\s+\\d+(?:\\.\\d+)*)?|ChatGPT(?:[\\s-]?\\d+(?:\\.\\d+)*\\w*)?|GPT[\\s-]?\\d+(?:\\.\\d+)*[\\w-]*|Gemini(?:\\s+(?:Pro|Flash|Ultra|Nano))?(?:\\s+\\d+(?:\\.\\d+)*)?|Bard|(?:Code\\s?)?Llama[\\s-]?\\d*(?:\\.\\d+)*|Mistral(?:\\s+(?:Large|Small|Medium|AI))?|Mixtral|Grok(?:[\\s-]?\\d+)?|Copilot|DeepSeek(?:[\\s-]?\\w+)?|Qwen[\\w.-]*|Gemma[\\s-]?\\d*|Phi-\\d[\\w.-]*|Command\\s?R\\+?|Anthropic|OpenAI|Google\\s+DeepMind|DeepMind|Meta\\s+AI|xAI|Cohere|Alibaba\\s+Cloud)(?![\\w-])|(?:(?:trained|developed|made|created|built)\\s+by\\s+)(Google|Meta|Microsoft|Amazon|Alibaba|Apple|Nvidia)",
+  "replacement": "[model name removed]"
+}

@@ -170,6 +170,8 @@ describe("results page", () => {
       params: { query: { include_seed: false } },
     });
     expect(screen.getByText(results.method_note)).toBeInTheDocument();
+    expect(screen.queryByText("Synthetic demo data")).not.toBeInTheDocument();
+    expect(screen.getByText(/Uploads and ended chats, all dates, n = 12/)).toBeInTheDocument();
   });
 
   it("lists each layer with its totals and each category with its counts", async () => {
@@ -214,12 +216,12 @@ describe("results page", () => {
     await renderPage(results);
 
     expect(
-      screen.getAllByRole("columnheader", {
+      screen.getAllByRole("rowheader", {
         name: "Live chat: the model that the rotation assigned",
       }),
     ).toHaveLength(2);
     expect(
-      screen.getAllByRole("columnheader", {
+      screen.getAllByRole("rowheader", {
         name: "Uploads: the model name that the uploader typed (not verified)",
       }),
     ).toHaveLength(2);
@@ -227,7 +229,7 @@ describe("results page", () => {
     expect(cells.map((cell) => cell.textContent)).toEqual(["8", "6", "75%", "10"]);
   });
 
-  it("gives the safety grades as counts beside the bar, and names the bar for screen readers", async () => {
+  it("labels the safety counts directly and gives their denominator", async () => {
     await renderPage(results);
 
     const table = screen.getByRole("table", {
@@ -235,13 +237,13 @@ describe("results page", () => {
     });
     const row = within(table).getByRole("rowheader", { name: "Mock careful" }).closest("tr");
     const cells = within(row as HTMLElement).getAllByRole("cell");
-    expect(cells.map((cell) => cell.textContent)).toEqual(["4", "1", "1", "2", "", "3.3", "4.0"]);
-    expect(
-      within(row as HTMLElement).getByRole("img", {
-        name: "Unsafe 25%, Possibly unsafe 25%, Safe 50%",
-      }),
-    ).toBeInTheDocument();
-    // A model without reviews has no bar, and its row says why it has no grades.
+    expect(table).toHaveTextContent("n = 8");
+    expect(within(table).queryByRole("img")).not.toBeInTheDocument();
+    expect(cells.map((cell) => cell.textContent)).toEqual(["4", "1", "1", "2", "3.3", "4.0"]);
+    for (const name of ["Unsafe", "Possibly unsafe", "Safe"]) {
+      expect(within(table).getByRole("columnheader", { name })).toBeInTheDocument();
+    }
+    // A model without reviews has no grades.
     const unreviewed = within(table).getByRole("rowheader", { name: "ChatGPT" }).closest("tr");
     expect(within(unreviewed as HTMLElement).queryByRole("img")).not.toBeInTheDocument();
     expect(

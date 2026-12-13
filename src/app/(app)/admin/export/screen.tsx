@@ -4,6 +4,7 @@ import type { ApiClient, Schemas } from "@/api/client";
 import { ExportDownloadLink } from "@/components/ExportDownloadLink";
 import { ExportForm } from "@/components/ExportForm";
 import { PageHeader } from "@/components/PageHeader";
+import { TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
 import { DEMO_MODE } from "@/lib/demo";
 import { dateTime, plural } from "@/lib/format";
@@ -58,20 +59,19 @@ export async function exportScreen(api: ApiClient): Promise<ReactNode> {
     <>
       <PageHeader
         title={title}
-        lead="An export is a file with one conversation per line: the messages, the labels, the reviews, the model and the consent. It contains no usernames."
+        lead="Choose a permitted use and the conversations to include. The file uses research IDs where available."
       />
       <div className="stack">
         {DEMO_MODE && (
           <p className="notice">
-            Demo: an export holds the bundled synthetic conversations only. Conversations that you
-            add in the demo are left out.
+            Downloads contain only the bundled examples. Changes in this browser are excluded.
+            Keep the synthetic-demo filename prefix. The records do not identify the demo.
           </p>
         )}
         <ExportForm />
         <p className={styles.note}>
-          An export names the model of every conversation. Do not share a file with a reviewer who
-          still has conversations to grade. The file is not redacted: read live chats before you
-          share them outside the research team.
+          Review live chats for identifying details before sharing outside the research team.
+          {!DEMO_MODE && "Download again before use to account for consent withdrawals."}
         </p>
       </div>
       <section className="stack section" aria-labelledby="earlier">
@@ -81,11 +81,13 @@ export async function exportScreen(api: ApiClient): Promise<ReactNode> {
         ) : (
           <TableScroll label="Exports so far" wide>
             <table className="table">
-              <caption>
+              <TableCaption>
                 {data.jobs.length} {plural(data.jobs.length, "export", "exports")}, newest first.
-                The count is the number of conversations when the export was created. A download
-                leaves out a conversation whose consent was withdrawn since then.
-              </caption>
+                The count is the number of conversations when the export was created.{" "}
+                {DEMO_MODE
+                  ? "Files contain bundled examples only."
+                  : "A download omits conversations whose consent was withdrawn since then."}
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Export</th>

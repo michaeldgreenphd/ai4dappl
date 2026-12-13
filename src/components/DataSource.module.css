@@ -1,0 +1,10 @@
+.source {
+  display: block;
+  max-width: var(--width-reading);
+  margin-bottom: var(--space-1);
+}
+
+.source strong {
+  display: block;
+  color: var(--color-text);
+}

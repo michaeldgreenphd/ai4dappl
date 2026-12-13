@@ -1,18 +1,10 @@
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
+import { ChatHeader } from "@/components/ChatHeader";
 import { ChatView } from "@/components/ChatView";
 import { ConsentForm } from "@/components/ConsentForm";
-import { PageHeader } from "@/components/PageHeader";
-import { DEMO_MODE } from "@/lib/demo";
 import type { ScreenContext } from "@/lib/screen";
-
-/* Every chat screen carries this line (AGENTS.md). */
-const RESEARCH_NOTICE =
-  "This is a research tool, not a clinical service. In an emergency, call 911.";
-
-/* Shown by the demo build only, where the mock backend writes the replies. */
-const DEMO_NOTICE = "Demo: the replies on this page are scripted. No model is called.";
 
 export async function chatScreen(api: ApiClient, context: ScreenContext): Promise<ReactNode> {
   const { c } = context.query;
@@ -20,7 +12,7 @@ export async function chatScreen(api: ApiClient, context: ScreenContext): Promis
   if (consent.data === undefined) {
     return (
       <>
-        <PageHeader title="What is your health question?" lead={RESEARCH_NOTICE} />
+        <ChatHeader title="What is your health question?" />
         <p className="notice notice-error" role="alert">
           The chat could not be loaded. Reload the page to try again.
         </p>
@@ -33,8 +25,8 @@ export async function chatScreen(api: ApiClient, context: ScreenContext): Promis
   if (!consent.data.can_chat) {
     return (
       <>
-        <PageHeader title={consent.data.document.title} lead={consent.data.document.intro} />
-        <ConsentForm status={consent.data} mode="first" />
+        <ChatHeader title={consent.data.document.title} consent="first" />
+        <ConsentForm key={consent.data.document.version} status={consent.data} mode="first" />
       </>
     );
   }
@@ -53,8 +45,7 @@ export async function chatScreen(api: ApiClient, context: ScreenContext): Promis
 
   return (
     <>
-      <PageHeader title="What is your health question?" lead={RESEARCH_NOTICE} />
-      {DEMO_MODE && <p className="notice">{DEMO_NOTICE}</p>}
+      <ChatHeader title="What is your health question?" />
       {conversationId !== null && current === null && (
         <p className="notice">That conversation was not found. You can start a new one below.</p>
       )}

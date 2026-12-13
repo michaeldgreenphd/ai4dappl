@@ -5,6 +5,7 @@ import type { ApiClient } from "@/api/client";
 import { DownloadYaml } from "@/components/DownloadYaml";
 import { PageHeader } from "@/components/PageHeader";
 import { ProposalQueue } from "@/components/ProposalQueue";
+import { DataSource, TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 
@@ -38,6 +39,7 @@ export async function adminTaxonomyScreen(api: ApiClient): Promise<ReactNode> {
         title="Which category proposals need a decision?"
         lead={
           <>
+            <DataSource />
             {pending.data.length} {plural(pending.data.length, "proposal is", "proposals are")}{" "}
             waiting. Accepting a proposal adds it to a draft version. The live taxonomy changes only
             when you publish the draft. <Link href="/taxonomy">Read the live taxonomy</Link>
@@ -50,12 +52,12 @@ export async function adminTaxonomyScreen(api: ApiClient): Promise<ReactNode> {
         <h2 id="versions">Versions</h2>
         <TableScroll label="Taxonomy versions" wide>
           <table className="table">
-            <caption>
+            <TableCaption>
               {versions.data.versions.length}{" "}
               {plural(versions.data.versions.length, "version", "versions")}. A version that was
               made from proposals has no seed file in the backend repo yet. Download it and commit
               it there as taxonomy/v&lt;version&gt;.yaml.
-            </caption>
+            </TableCaption>
             <thead>
               <tr>
                 <th scope="col">Version</th>

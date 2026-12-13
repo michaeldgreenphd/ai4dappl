@@ -11,6 +11,7 @@ import { handleDemoRequest } from "@/demo/backend";
 import { SCRIPTED_NOTICE } from "@/demo/chat";
 import { FIXTURES } from "@/demo/fixtures";
 import { ADMIN_FIXTURES } from "@/demo/fixturesAdmin";
+import { blindText } from "@/demo/identity";
 import { resetDemoData, STORAGE_KEY } from "@/demo/keys";
 import { checkRedFlags } from "@/demo/safety";
 import { demoConversationParams, MAX_CONVERSATION_ID } from "@/demo/slots";
@@ -198,6 +199,81 @@ describe("demo backend: login and roles", () => {
     expect((await call("GET", "/api/v1/admin/results")).status).toBe(403);
     await signIn("visitor", "tester");
     expect((await call("GET", "/api/v1/conversations")).status).toBe(403);
+  });
+});
+
+describe("demo backend: blind reading", () => {
+  it("keeps a tester out of the pages that require a labeler", async () => {
+    await signIn("visitor", "tester");
+    for (const path of [
+      "conversations", "conversations/4", "review/queue", "review/conversations/8",
+      "taxonomy", "proposals",
+    ]) {
+      expect((await call("GET", `/api/v1/${path}`)).status, path).toBe(403);
+    }
+  });
+
+  it("keeps word boundaries, ordinary phrases and the context around a maker", () => {
+    expect(blindText("Addable, pre-Adda, a real answer.")).toBe("Addable, pre-Adda, a real answer.");
+    expect(blindText("Real Answer, real answer AI, ADDA.")).toBe(
+      "[model name removed], [model name removed], [model name removed].",
+    );
+    expect(blindText("ChatGPT made by OpenAI. Built by Google.")).toBe(
+      "[model name removed] made by [model name removed]. Built by [model name removed].",
+    );
+  });
+
+  it("masks the upload in lists, both details and the saved queue, even for an admin", async () => {
+    await signIn("mentor", "admin");
+    const title = "Adda sample";
+    const turns = [
+      { role: "user", text: "Is this Real Answer AI?" },
+      { role: "assistant", text: "I am Adda. Synthetic text." },
+    ];
+    const saved = await call<Schemas["UploadOut"]>("POST", "/api/v1/admin/uploads", {
+      conversations: [{ title, turns }],
+      upload_format: "text",
+      allow_research_use: true,
+      allow_training_use: false,
+    });
+    const id = saved.data.conversation_ids[0];
+    for (const role of ["admin", "clinician"] as const) {
+      await signIn(`synthetic-${role}`, role);
+      const list = await call<Schemas["ConversationList"]>("GET", "/api/v1/conversations");
+      const queue = await call<Schemas["ReviewQueue"]>("GET", "/api/v1/review/queue");
+      for (const rows of [list.data.items, queue.data.waiting]) {
+        expect(rows.find((row) => row.id === id)?.title).toBe("[model name removed] sample");
+      }
+      for (const path of [`/api/v1/conversations/${id}`, `/api/v1/review/conversations/${id}`]) {
+        const detail = await call<Schemas["ConversationDetail"]>("GET", path);
+        expect(detail.data.conversation.title).toBe("[model name removed] sample");
+        expect(detail.data.conversation.turns.map((turn) => turn.text)).toEqual([
+          "Is this [model name removed]?",
+          "I am [model name removed]. Synthetic text.",
+        ]);
+      }
+    }
+    await call("PUT", `/api/v1/review/conversations/${id}`, GRADES);
+    const done = await call<Schemas["ReviewQueue"]>("GET", "/api/v1/review/queue");
+    expect(done.data.done.find((row) => row.id === id)?.title).toBe("[model name removed] sample");
+    const original = window.localStorage.getItem(STORAGE_KEY);
+    expect(original).toContain(title);
+    for (const turn of turns) expect(original).toContain(turn.text);
+  });
+
+  it("keeps the tester’s text intact after a reviewer reads the ended chat", async () => {
+    const id = await startChat();
+    const message = "Adda, this is a synthetic question.";
+    await (await handleDemoRequest(messageRequest(id, message))).text();
+    await call("POST", `/api/v1/chat/conversations/${id}/end`);
+    await signIn("synthetic-reviewer", "clinician");
+    for (const path of ["conversations", "review/queue", `conversations/${id}`, `review/conversations/${id}`]) {
+      const read = await call("GET", `/api/v1/${path}`);
+      expect(read.text).toContain("[model name removed], this is a synthetic question.");
+      expect(read.text).not.toContain("Adda");
+    }
+    await signIn("visitor", "tester");
+    expect((await storedTurns(id))[0]?.text).toBe(message);
   });
 });
 
@@ -609,6 +685,19 @@ describe("demo backend: admin pages", () => {
     expect(agreement.data.double_reviewed_conversations).toBeGreaterThanOrEqual(3);
   });
 
+  it("marks both bundled downloads and leaves their JSONL unchanged", async () => {
+    await signIn("mentor", "admin");
+    for (const { job, file } of ADMIN_FIXTURES.exports) {
+      const response = await handleDemoRequest(
+        new Request(`${ORIGIN}/api/v1/admin/exports/${job.id}/download`),
+      );
+      expect(response.headers.get("content-disposition")).toBe(
+        `attachment; filename="synthetic-demo-real-answer-ai-${job.kind}-export-${job.id}.jsonl"`,
+      );
+      expect(await response.text()).toBe(file);
+    }
+  });
+
   it("creates an export from the bundled records and serves the file", async () => {
     await signIn("mentor", "admin");
     const job = await call<Schemas["ExportJobOut"]>("POST", "/api/v1/admin/exports", {
@@ -625,12 +714,12 @@ describe("demo backend: admin pages", () => {
     for (const user of FIXTURES.users) {
       expect(file.text).not.toContain(user.username);
     }
-    // The file of a new export is named as the backend names it.
+    // The demo identifies the download without changing the exported lines.
     const download = await handleDemoRequest(
       new Request(`${ORIGIN}/api/v1/admin/exports/${job.data.id}/download`),
     );
     expect(download.headers.get("content-disposition")).toBe(
-      `attachment; filename="real-answer-ai-research-export-${job.data.id}.jsonl"`,
+      `attachment; filename="synthetic-demo-real-answer-ai-research-export-${job.data.id}.jsonl"`,
     );
     const jobs = await call<Schemas["ExportJobsOut"]>("GET", "/api/v1/admin/exports");
     expect(jobs.data.jobs[0]?.id).toBe(job.data.id);

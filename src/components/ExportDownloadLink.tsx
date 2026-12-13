@@ -30,7 +30,7 @@ export function ExportDownloadLink({
       return;
     }
     const disposition = response.headers.get("content-disposition") ?? "";
-    const name = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? `export-${jobId}.jsonl`;
+    const name = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? `synthetic-demo-export-${jobId}.jsonl`;
     const url = URL.createObjectURL(await response.blob());
     const link = document.createElement("a");
     link.href = url;

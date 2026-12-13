@@ -2,17 +2,22 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { ApiClient } from "@/api/client";
-import { RememberList } from "@/components/ListMemory";
+import { RecordLink, RememberList } from "@/components/ListMemory";
 import { PageHeader } from "@/components/PageHeader";
+import { TableCaption } from "@/components/DataSource";
+import { ReviewPermission } from "@/components/ReviewPermission";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 
 import styles from "./page.module.css";
 
 export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
-  const { data } = await api.GET("/api/v1/review/queue", {
+  const { data, response } = await api.GET("/api/v1/review/queue", {
     params: { query: { limit: 100 } },
   });
+  if (response?.status === 403) {
+    return <ReviewPermission />;
+  }
   const header = (
     <PageHeader
       title="Which conversations are waiting for your review?"
@@ -48,7 +53,7 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
           </p>
           <TableScroll label="Conversations waiting for your review" wide>
             <table className="table">
-              <caption>
+              <TableCaption>
                 {data.waiting_total}{" "}
                 {plural(data.waiting_total, "conversation is", "conversations are")} waiting for
                 your review.
@@ -57,7 +62,7 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
                   : ""}{" "}
                 Conversations that the red-flag check matched come first, then conversations that
                 already have one review.
-              </caption>
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Conversation</th>
@@ -77,9 +82,9 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
                 {data.waiting.map((item) => (
                   <tr key={item.id}>
                     <th scope="row">
-                      <Link href={`/review/${item.id}`}>
+                      <RecordLink name="review" id={item.id}>
                         {item.title || `Conversation ${item.id}`}
-                      </Link>
+                      </RecordLink>
                       {item.has_red_flag && (
                         <>
                           {" "}
@@ -105,10 +110,10 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
           <h2 id="done">Reviews that you have saved</h2>
           <TableScroll label="Reviews that you have saved">
             <table className={`table ${styles.doneTable}`}>
-              <caption>
+              <TableCaption>
                 {data.done.length} {plural(data.done.length, "review", "reviews")}, the newest
                 first. You can open a saved review and change it.
-              </caption>
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Conversation</th>
@@ -122,9 +127,9 @@ export async function reviewQueueScreen(api: ApiClient): Promise<ReactNode> {
                 {data.done.map((item) => (
                   <tr key={item.id}>
                     <th scope="row">
-                      <Link href={`/review/${item.id}`}>
+                      <RecordLink name="review" id={item.id}>
                         {item.title || `Conversation ${item.id}`}
-                      </Link>
+                      </RecordLink>
                     </th>
                     <td className="num">{item.id}</td>
                     <td className="numeric">{dateTime(item.reviewed_at)}</td>

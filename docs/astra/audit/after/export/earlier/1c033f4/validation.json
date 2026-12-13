@@ -1,0 +1,17 @@
+{
+  "research": {
+    "validated": 14,
+    "labels": 25,
+    "reviews": 15
+  },
+  "reviewed": {
+    "validated": 9,
+    "labels": 25,
+    "reviews": 15
+  },
+  "training": {
+    "validated": 13,
+    "labels": 25,
+    "reviews": 15
+  }
+}

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ApiClient } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
 import { SystemPromptForm } from "@/components/SystemPromptForm";
+import { DataSource, TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
 import { dateTime, plural } from "@/lib/format";
 
@@ -49,10 +50,10 @@ export async function safetyScreen(api: ApiClient): Promise<ReactNode> {
       ) : (
         <TableScroll label="Recent red-flag hits" wide>
           <table className="table">
-            <caption>
+            <TableCaption>
               The {hits.data.length} most recent {plural(hits.data.length, "hit", "hits")}, newest
               first. The page shows 50 hits at most.
-            </caption>
+            </TableCaption>
             <thead>
               <tr>
                 <th scope="col">Conversation</th>
@@ -109,6 +110,7 @@ export async function safetyScreen(api: ApiClient): Promise<ReactNode> {
           </div>
         )}
         <SystemPromptForm key={active?.version ?? 0} current={active?.text ?? ""} />
+        {earlier.length > 0 && <DataSource />}
         {earlier.length > 0 && (
           <details className={styles.earlier}>
             <summary>

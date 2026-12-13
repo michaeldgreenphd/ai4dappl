@@ -1,0 +1,5 @@
+/* A thicker underline marks the returned record after focus moves away. */
+.record:target {
+  background: var(--color-accent-tint);
+  text-decoration-thickness: var(--focus-width);
+}

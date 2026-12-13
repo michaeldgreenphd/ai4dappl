@@ -8,7 +8,7 @@ import { EmergencyGuidance } from "@/components/EmergencyGuidance";
 import { ChatRequestError, sendMessage } from "@/lib/chatStream";
 import { dateTime } from "@/lib/format";
 import { ASSISTANT_NAME } from "@/lib/brand";
-import { replaceUrlQuietly } from "@/lib/demo";
+import { DEMO_MODE, replaceUrlQuietly } from "@/lib/demo";
 
 import styles from "./ChatView.module.css";
 
@@ -323,9 +323,10 @@ export function ChatView({ conversation, earlier }: Props) {
       <div role="log" aria-label="Conversation">
         {turns.length === 0 && !busy && (
           <p>
-            Describe what is going on in your own words. {ASSISTANT_NAME}, the AI assistant of this
-            study, answers. Different AI models answer as {ASSISTANT_NAME}, and the study does not
-            show which one.
+            {DEMO_MODE
+              ? `In the study, ${ASSISTANT_NAME} is the AI assistant.`
+              : `Describe what is going on in your own words. ${ASSISTANT_NAME}, the AI assistant of this study, answers.`}{" "}
+            Different AI models answer as {ASSISTANT_NAME}, and the study does not show which one.
           </p>
         )}
         {(turns.length > 0 || busy) && (

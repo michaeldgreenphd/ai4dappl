@@ -1,0 +1,154 @@
+{
+ "commit": "db00068",
+ "browser": "156.0.8078.4",
+ "axe": "4.14.0",
+ "screens": {
+  "55-method": {
+   "390": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ]
+   },
+   "768": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   },
+   "1440": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/400",
+     "14px/20px/600",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0,
+    "min": 6.15,
+    "pairs": [
+     "#006b5e/#ffffff",
+     "#202624/#fafaf8",
+     "#53605a/#fafaf8",
+     "#202624/#e6f2ef",
+     "#202624/#ffffff",
+     "#006b5e/#fafaf8"
+    ],
+    "violations": [],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "zoom-200-proxy": {
+    "overflow": 0,
+    "tables": 1,
+    "tabularMissing": 0,
+    "synthetic": true,
+    "sizes": [
+     "16px/24px/400",
+     "16px/24px/600",
+     "14px/20px/600",
+     "14px/20px/400",
+     "28px/34px/600",
+     "22px/28px/400",
+     "22px/28px/600"
+    ],
+    "h1": 1,
+    "title": "How do we measure failures in medical AI?",
+    "font": true,
+    "fonts": [
+     "Source Sans 3 Variable"
+    ],
+    "missingCaption": 0
+   }
+  }
+ },
+ "cold": [
+  {
+   "js": 183.262,
+   "files": 10,
+   "cls": 0.00043194992002636314,
+   "shifts": [
+    [
+     157.5,
+     0.00043194992002636314
+    ]
+   ]
+  },
+  {
+   "js": 183.262,
+   "files": 10,
+   "cls": 0.00043194992002636314,
+   "shifts": [
+    [
+     158.5,
+     0.00043194992002636314
+    ]
+   ]
+  },
+  {
+   "js": 183.262,
+   "files": 10,
+   "cls": 0.00043194992002636314,
+   "shifts": [
+    [
+     139.80000000074506,
+     0.00043194992002636314
+    ]
+   ]
+  }
+ ],
+ "failures": []
+}

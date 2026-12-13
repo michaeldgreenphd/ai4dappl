@@ -2,7 +2,10 @@
 
 import { type FormEvent, useState } from "react";
 
-import { api, errorMessage, type Schemas } from "@/api/client";
+import { api, type Schemas } from "@/api/client";
+import { DataSource } from "@/components/DataSource";
+import { DEMO_MODE } from "@/lib/demo";
+import { useFormFeedback } from "./FormFeedback";
 import { plural } from "@/lib/format";
 import { useRefresh } from "@/lib/refresh";
 
@@ -39,8 +42,9 @@ export function ExportForm() {
   const [sources, setSources] = useState<Source[]>(["uploaded", "live_chat"]);
   const [reviewedOnly, setReviewedOnly] = useState(false);
   const [includeSeed, setIncludeSeed] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const feedback = useFormFeedback();
   const [created, setCreated] = useState<Schemas["ExportJobOut"] | null>(null);
+  const selected = SOURCES.filter((item) => sources.includes(item.value));
   const [busy, setBusy] = useState(false);
 
   function toggleSource(source: Source) {
@@ -51,10 +55,11 @@ export function ExportForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
+    feedback.clear();
     setCreated(null);
+    const source = ["export-sources", "Choose at least one kind of conversation."] as const;
     if (sources.length === 0) {
-      setError("Choose at least one kind of conversation.");
+      feedback.report("The export was not created.", source);
       return;
     }
     setBusy(true);
@@ -68,18 +73,18 @@ export function ExportForm() {
         },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "The export was not created."));
+        feedback.refused(result, "The export was not created.", { sources: source });
         return;
       }
       if (result.data.status !== "completed") {
-        setError(result.data.error ?? "The export was not created.");
+        feedback.report(result.data.error ?? "The export was not created.");
         refresh();
         return;
       }
       setCreated(result.data);
       refresh();
     } catch {
-      setError("The export was not created because the backend cannot be reached.");
+      feedback.report("The export was not created because the backend cannot be reached. Try again later.");
     } finally {
       setBusy(false);
     }
@@ -87,6 +92,7 @@ export function ExportForm() {
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
+      {feedback.summary}
       <fieldset className={styles.group}>
         <legend className="label">Kind of export</legend>
         {KINDS.map((item) => (
@@ -94,6 +100,7 @@ export function ExportForm() {
             <input
               type="radio"
               name="kind"
+              id={`purpose-${item.value}`}
               value={item.value}
               checked={kind === item.value}
               onChange={() => setKind(item.value)}
@@ -105,8 +112,9 @@ export function ExportForm() {
           </label>
         ))}
       </fieldset>
-      <fieldset className={styles.group}>
+      <fieldset className={styles.group} id="export-sources" tabIndex={-1} {...feedback.field("export-sources")}>
         <legend className="label">Conversations</legend>
+        {feedback.note("export-sources")}
         {SOURCES.map((item) => (
           <label key={item.value} className="choice">
             <input
@@ -125,22 +133,35 @@ export function ExportForm() {
           />
           <span>Only conversations with at least one review</span>
         </label>
-        <label className="choice">
-          <input
-            type="checkbox"
-            checked={includeSeed}
-            onChange={(event) => setIncludeSeed(event.target.checked)}
-          />
-          <span>Include the synthetic seed conversations</span>
-        </label>
+        {!DEMO_MODE && (
+          <label className="choice">
+            <input
+              type="checkbox"
+              checked={includeSeed}
+              onChange={(event) => setIncludeSeed(event.target.checked)}
+            />
+            <span>Include the synthetic seed conversations</span>
+          </label>
+        )}
       </fieldset>
-      {error !== null && (
-        <p className="notice notice-error" role="alert">
-          {error}
+      <section aria-labelledby="check-export" className={styles.summary}>
+        <h2 id="check-export">Check the export</h2>
+        <p>
+          {kind === "research" ? "Research permission" : "Research and training permission"}
+          {" · "}{reviewedOnly ? "Reviewed only" : "With or without reviews"}
+          {!DEMO_MODE && (includeSeed ? " · Include seed records" : " · Exclude seed records")}
         </p>
-      )}
+        <p>{selected.map((item) => item.label).join(" and ") || "No source selected"}</p>
+        <p>
+          Each JSON line contains a conversation and its consent, model, turns, labels and reviews.
+          Labels include the taxonomy version, layer, code, direction and severity. The file can
+          identify models and contains the stored text. Keep it away from blinded reviewers.
+        </p>
+        <a href={`#purpose-${kind}`} className={styles.change}>Change export choices</a>
+      </section>
       {created !== null && (
         <p className="notice notice-success" role="status">
+          <DataSource source="export" />
           <span className="notice-title">Created.</span> Export {created.id} was created with{" "}
           {created.record_count} {plural(created.record_count, "conversation", "conversations")}.{" "}
           {created.record_count > 0 && (

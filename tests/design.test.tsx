@@ -3,13 +3,17 @@
  * table, the link back to a filtered list, the navigation button of a narrow
  * screen, and the step before an action that cannot be undone.
  */
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ApiClient, Schemas } from "@/api/client";
+import { labelingScreen } from "@/app/(app)/conversations/[id]/screen";
 import { conversationsScreen, PAGE_SIZE } from "@/app/(app)/conversations/screen";
+import { reviewScreen } from "@/app/(app)/review/[id]/screen";
 import { reviewQueueScreen } from "@/app/(app)/review/screen";
+import { proposeScreen } from "@/app/(app)/taxonomy/propose/screen";
+import { taxonomyScreen } from "@/app/(app)/taxonomy/screen";
 import { KeyboardFocusInView } from "@/components/KeyboardFocusInView";
 import { BackLink, RememberList } from "@/components/ListMemory";
 import { ProposalQueue } from "@/components/ProposalQueue";
@@ -76,8 +80,59 @@ describe("scroll area of a table", () => {
 
     const area = screen.getByRole("region", { name: "Synthetic rows" });
     expect(area).toHaveAttribute("tabindex", "0");
+    expect(area).toHaveAccessibleDescription(/use the arrow keys/);
     expect(within(area).getByRole("table")).toBeInTheDocument();
     expect(screen.getByText(/This table is wider than the screen/)).toBeInTheDocument();
+  });
+
+  it("moves the original column headings and stops at the table boundary", () => {
+    stubWidths(900, 320);
+    const { unmount } = render(
+      <TableScroll label="Synthetic scores" wide>
+        <table>
+          <caption>Scores by record</caption>
+          <thead>
+            <tr>
+              <th scope="col">Record</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <a href="#record">A8</a>
+              </th>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </TableScroll>,
+    );
+    const table = screen.getByRole("table") as HTMLTableElement;
+    const head = table.tHead!;
+    const top = vi.spyOn(table, "getBoundingClientRect");
+    Object.defineProperty(table, "offsetHeight", { value: 600 });
+    Object.defineProperty(head, "offsetTop", { value: 60 });
+    Object.defineProperty(head, "offsetHeight", { value: 48 });
+    function scrollToTop(y: number) {
+      top.mockReturnValue(new DOMRect(0, y, 900, 600));
+      window.dispatchEvent(new Event("scroll"));
+    }
+    scrollToTop(-40);
+    expect(head.style.transform).toBe("");
+    scrollToTop(-170);
+    expect(head.style.transform).toBe("translateY(110px)");
+    expect(screen.getAllByRole("columnheader")).toHaveLength(2);
+    expect(screen.getByRole("rowheader")).toHaveTextContent("A8");
+    scrollToTop(-1000);
+    expect(head.style.transform).toBe("translateY(492px)");
+    // Keyboard focus can move up a row before the browser emits scroll.
+    top.mockReturnValue(new DOMRect(0, -130, 900, 600));
+    screen.getByRole("link", { name: "A8" }).focus();
+    expect(head.style.transform).toBe("translateY(70px)");
+    unmount();
+    scrollToTop(-170);
+    expect(head.style.transform).toBe("");
   });
 
   it("adds no scroll area and no hint when the table fits", () => {
@@ -91,6 +146,11 @@ describe("scroll area of a table", () => {
 });
 
 describe("link back to a list", () => {
+  afterEach(() => {
+    window.history.replaceState(null, "", "/");
+    vi.restoreAllMocks();
+  });
+
   it("returns to the view of the list that was open, with its filters", () => {
     render(<RememberList name="conversations" href="/conversations?labeled=by_me" />);
     render(
@@ -120,6 +180,51 @@ describe("link back to a list", () => {
       </BackLink>,
     );
     expect(screen.getByRole("link")).toHaveAttribute("href", "/review");
+  });
+
+  it("adds the current record to the original filters and page", () => {
+    pathname = "/conversations/17/";
+    const list = "/conversations?labeled=by_me&source=uploaded&page=2";
+    render(<RememberList name="conversations" href={list} />);
+    render(<BackLink name="conversations" fallback="/conversations">Back</BackLink>);
+    expect(screen.getByRole("link")).toHaveAttribute("href", list + "#record-17");
+  });
+
+  it("rejects a stored prefix that points outside the queue and names the current review", () => {
+    pathname = "/review/18";
+    window.sessionStorage.setItem("afp-list-address", JSON.stringify({ review: "/review/99" }));
+    render(<BackLink name="review" fallback="/review">Back</BackLink>);
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/review#record-18");
+  });
+
+  it("returns to the same record and height after it moves in the list", async () => {
+    const scroll = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
+    const items = [listItem(7, "Synthetic A"), listItem(8, "Synthetic B")];
+    const filters = context({ source: "uploaded" });
+    const list = await conversationsScreen(client({ data: { items, total: 2 } }), filters);
+    const first = render(<div onClick={(event) => event.preventDefault()}>{list}</div>);
+    const link = screen.getByRole("link", { name: "Synthetic B" });
+    vi.spyOn(link, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 125, 80, 30));
+    fireEvent.click(link);
+    expect(window.sessionStorage.getItem("afp-list-address")).toBe(
+      JSON.stringify({ conversations: "/conversations?source=uploaded" }),
+    );
+    first.unmount();
+    window.history.replaceState(null, "", "/conversations/?source=uploaded#record-8");
+    const data = { items: [...items].reverse(), total: 2 };
+    render(await conversationsScreen(client({ data }), filters));
+    const returned = screen.getByRole("link", { name: "Synthetic B" });
+    vi.spyOn(returned, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 75, 80, 30));
+    await waitFor(() => expect(returned).toHaveFocus());
+    expect(scroll).toHaveBeenCalledWith(0, -50);
+  });
+
+  it("announces a missing record without focusing another row", async () => {
+    window.history.replaceState(null, "", "/conversations/?labeled=not_by_me#record-8");
+    const data = { items: [listItem(7, "Synthetic A")], total: 1 };
+    render(await conversationsScreen(client({ data }), context({ labeled: "not_by_me" })));
+    expect(await screen.findByRole("status")).toHaveTextContent("no longer on this page");
+    expect(screen.getByRole("link", { name: "Synthetic A" })).not.toHaveFocus();
   });
 });
 
@@ -220,6 +325,31 @@ const context = (query: Record<string, string>) => ({
 function client(answer: unknown): ApiClient {
   return { GET: vi.fn().mockResolvedValue(answer) } as unknown as ApiClient;
 }
+
+describe("permission to label and review", () => {
+  it("distinguishes a refusal from a missing record and gives a way back to chat", async () => {
+    const denied = client({ response: new Response(null, { status: 403 }) });
+    const record = { ...context({}), params: { id: "4" } };
+    for (const read of [
+      conversationsScreen, labelingScreen, reviewQueueScreen, reviewScreen, taxonomyScreen, proposeScreen,
+    ]) {
+      const { unmount } = render(await read(denied, record));
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Who can use this page?");
+      expect(screen.getByText(/Only clinicians and admins/)).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Go to chat" })).toHaveAttribute("href", "/chat");
+      expect(screen.queryByRole("textbox")).toBeNull();
+      unmount();
+    }
+  });
+
+  it("still reports an absent record to a labeler", async () => {
+    const absent = client({ response: new Response(null, { status: 404 }) });
+    const record = { ...context({}), params: { id: "40" } };
+    for (const read of [labelingScreen, reviewScreen]) {
+      await expect(read(absent, record)).rejects.toThrow("not found");
+    }
+  });
+});
 
 describe("conversation list", () => {
   it("states the count, the order and the active filters in the caption of the table", async () => {

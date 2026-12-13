@@ -155,7 +155,18 @@ The author of the pass looked at these images after the pass: at 1440px the logi
 4. **Check 15, states without an image.** The demo fixtures always hold data, so the walk never reaches an empty list, and the demo has no backend that can fail. The "Loading." line exists in the demo only and is on screen too briefly to capture. Rule 31 also asks for a view for a missing permission. The app has none: a person who opens a page of another role is sent to the first page of their own role.
 5. **Check 16, three saved states.** The walk does not send a proposal, change a model or save a system prompt version, and no component test covers the message after those saves.
 
-Rules of the research document that the pass does not meet, outside the checklist:
+### Follow-up on check 14
+
+Audit 16 and F84 cover nine forms. A local Chromium check compared the static demo before this change (application code at 2aefbd6) and after it at 390 and 1440 CSS pixels. Each width had the same results.
+
+| Check | Before | After |
+|---|---:|---:|
+| Refusals that focused the summary | 0 of 9 | 9 of 9 |
+| Links that moved focus on Enter to a field with a visible, associated instruction | 0 of 12 | 12 of 12 |
+
+The nine cases on eight forms were empty login, missing severity, missing direction, duplicate direction codes on a proposal, both missing texts on a decision, no export source, missing model fields, a nonnumeric weight and a missing note on Safety. For Safety, the script called the note field's native validity check without changing or submitting the prompt. Tests simulated the ninth form's refusal with a changed consent version. The demo cannot reproduce that server change. Unknown server messages may lack field locations. No screen reader or person took part.
+
+### Other limits of the design pass
 
 - Rule 16: the compact table has not been tested with users. It is used once, for counts.
 - Rule 18: no column can be sorted. The order of each list is fixed and stated.
@@ -256,3 +267,26 @@ The author of the change looked at the login page, the chat page in its four sta
 The three checks on the final state of the rename: `npm run contrast` passes with 79 states and 24 pairs of text and background; `npm run access` passes with 119 states at three widths, 2,761 controls and 2,803 stops of the Tab key; `npm run screenshots` wrote 158 images, and no page scrolls sideways.
 
 Limits: one person judged the images. The demo shows scripted replies, so no image shows an answer in which a model uses the name Adda.
+
+### Annotated conversations, F79
+
+The local demo tour recorded 166 screenshots at 1440, 1024, 390 and 320px with no page overflow. In states 49 and 50 the notes were beside the turns at 1440px and under the turns at the other three widths. The second turn retained the focus ring after adding the review label in state 50. Checklist item 14 remains open for the direction error in state 07. Audit row 16 tracks the missing linked summary. No screen reader or clinician evaluation was performed.
+
+### Returning to a record, F85
+
+The previous limit on restoring the list position is covered by tour states 57 and 58. Chromium ran the local synthetic demo at 1440, 768, 720, 390 and 320px. All five returns to the filtered list retained the query, focused the original link and placed it within one CSS pixel of its earlier position. All five returns after a save focused the same review in the saved section. Exact placement is limited by the remaining scroll range when a row moves. The script did not measure navigation by people.
+
+## Astra review
+
+The local composite at `afe986a` uses synthetic fixtures only. [Matched measurements](astra/screen-comparison.csv) pair every original screen with the same state. [Rule IDs](astra/audit/after/combined/rules.csv) identify passes, failures, exclusions and untested items. The 18 prompts in design-research section 5 are inspection questions. They are not a usability study.
+
+- Structure, spacing and type. The 248-image contact sheet covers 1440, 1024, 390 and 320. It shows the top of the captured states. Selected full-page views show turns, inline notes and chart panels. Full-page images of scrolled states can separate the sticky transcript from its heading. Check the live viewport to judge alignment. The 200% series is a reflow proxy.
+- Boundaries, contrast and interaction. The composite contrast script checked 124 states, 24 text and background pairs, 29 control or plot pairings and 7 focus backgrounds. The access script checked 4,209 controls and 3,209 Tab stops at three widths. The initial pinned headings covered six links on reverse Tab. The corrected build passed. At 320, keeping the headings in view increased scroll distance to A8 by 384 CSS pixels on the tables branch.
+- Scope and data. The bottom of the upload form and the proposal confirmation needed their own source labels. Both have a tour assertion. The empty upload form and cleared source have no count and no synthetic line in main. File renaming can remove the demo marker. The review labels name only the current reviewer. No other reviewer's identity is available there.
+- Remaining checks. A pass applies only to the sampled state. A failure may refer to the whole workflow. Rule 20 retains detail-page failures because direct visits, reloads and changed filters do not all restore an exact position. Rule 29 does not have linked recovery evidence for every refusal in chat, uploads and proposal administration. Rule 31 lacks distinct, verified recovery for every service and permission state. Rule 32 still lacks a complete editable review for taxonomy changes. The direction wording on the label error screen needs a separate plain-language check under rule 34. No speech output, participant interpretation or clinical outcomes were tested.
+
+### Restack, F86 to F88
+
+The walk has one new state, `72-label-refused-later`: the backend refused a label while the form of another category was open. At 1440, 1024, 390 and 320px the notice stands in "Add a label" above the line that names the turns, wraps inside its column and causes no sideways scroll. The notice has words and the color of an error, and it does not take the focus. The full-page images at 1440 and 1024px show the transcript apart from its heading, as noted above for scrolled states.
+
+One check is met in part. Rule 29 asks for a focused summary after a refused save. A label that is refused while another form is open gets a notice at once and its focused summary only after that form is sent or closed (F88). A person judged the four images once. No labeler has used the state.

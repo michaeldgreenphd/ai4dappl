@@ -89,6 +89,7 @@ describe("login form", () => {
   it("shows the message from the backend when the login is refused", async () => {
     post.mockResolvedValue({
       error: { detail: "Enter a username and a password to sign in." },
+      response: { status: 401 },
     });
     const user = userEvent.setup();
     render(<LoginForm showRolePicker />);
@@ -98,6 +99,23 @@ describe("login form", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Enter a username and a password to sign in.",
     );
+    expect(screen.getByRole("alert")).toHaveFocus();
+    expect(screen.getByLabelText("Username")).toHaveAccessibleDescription("Check your username.");
+    expect(screen.getByLabelText("Password")).toHaveAccessibleDescription("Check your password.");
+    expect(screen.getByRole("link", { name: "Check your password." })).toHaveAttribute("href", "#password");
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("distinguishes a service failure from a refused login and retains the entered values", async () => {
+    post.mockRejectedValueOnce(new Error("unavailable"));
+    render(<LoginForm showRolePicker={false} />);
+    await userEvent.type(screen.getByLabelText("Username"), "synthetic");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByRole("alert")).toHaveFocus();
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByLabelText("Username")).toHaveValue("synthetic");
+    expect(screen.getByLabelText("Username")).not.toBeInvalid();
+    expect(screen.queryByRole("radio")).toBeNull();
     expect(replace).not.toHaveBeenCalled();
   });
 });

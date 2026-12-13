@@ -1,0 +1,315 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "scale": 1
+  },
+  "checks": [
+    {
+      "task": "upload",
+      "name": "No address saved at preview",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "One finding in the preview",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "Unresolved identifier refused",
+      "ok": true
+    },
+    {
+      "task": "redaction",
+      "name": "Address removed from preview",
+      "ok": true
+    },
+    {
+      "task": "redaction",
+      "name": "Stored redacted conversation excludes address",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "Add more clears both permissions",
+      "ok": true
+    },
+    {
+      "task": "blind-upload",
+      "name": "queue hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "redaction",
+      "name": "queue hides reserved address",
+      "ok": true
+    },
+    {
+      "task": "blind-upload",
+      "name": "list hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "redaction",
+      "name": "list hides reserved address",
+      "ok": true
+    },
+    {
+      "task": "blind-upload",
+      "name": "review hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "redaction",
+      "name": "review hides reserved address",
+      "ok": true
+    },
+    {
+      "task": "blind-upload",
+      "name": "label hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "redaction",
+      "name": "label hides reserved address",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "Editing invalidates the earlier identifier attestation",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "Changing the source retires the old preview or blocks its save",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "Invalid JSON retained for correction",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "Corrected JSON yields two turns",
+      "ok": true
+    },
+    {
+      "task": "upload",
+      "name": "Unsupported CSV is explained",
+      "ok": true
+    },
+    {
+      "task": "chat",
+      "name": "Chat ends and composer closes",
+      "ok": true
+    },
+    {
+      "task": "blind-chat",
+      "name": "queue hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "blind-chat",
+      "name": "list hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "blind-chat",
+      "name": "review hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "blind-chat",
+      "name": "label hides assistant name",
+      "ok": false
+    },
+    {
+      "task": "export",
+      "name": "No source cannot create a job",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "research count and kind match",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "research permission matches",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "research taxonomy labels and turn links",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "research pseudonyms",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "research demo provenance in filename or machine-readable labels",
+      "ok": false
+    },
+    {
+      "task": "export",
+      "name": "Research data include labels",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "training count and kind match",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "training permission matches",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "training taxonomy labels and turn links",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "training pseudonyms",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "training demo provenance in filename or machine-readable labels",
+      "ok": false
+    },
+    {
+      "task": "export",
+      "name": "Training subset excludes participants",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "reviewed count and kind match",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "reviewed permission matches",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "reviewed taxonomy labels and turn links",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "reviewed pseudonyms",
+      "ok": true
+    },
+    {
+      "task": "export",
+      "name": "reviewed demo provenance in filename or machine-readable labels",
+      "ok": false
+    },
+    {
+      "task": "export",
+      "name": "Review and source filters",
+      "ok": true
+    },
+    {
+      "task": "safety",
+      "name": "Version 2 active and contains assistant name",
+      "ok": true
+    },
+    {
+      "task": "safety",
+      "name": "Unchanged prompt cannot be submitted",
+      "ok": true
+    },
+    {
+      "task": "safety",
+      "name": "Version 1 readable without edit",
+      "ok": true
+    },
+    {
+      "task": "safety",
+      "name": "Reading history leaves current text unchanged",
+      "ok": true
+    }
+  ],
+  "leaks": {
+    "upload-queue": 1,
+    "upload-list": 1,
+    "upload-review": 3,
+    "upload-label": 3,
+    "chat-queue": 1,
+    "chat-list": 1,
+    "chat-review": 2,
+    "chat-label": 2
+  },
+  "errors": [],
+  "requestsBlocked": [],
+  "files": [
+    "upload-refusal.png",
+    "upload-redacted.png",
+    "upload-independent.png",
+    "blind-upload-queue.png",
+    "blind-upload-list.png",
+    "blind-upload-review.png",
+    "blind-upload-label.png",
+    "upload-attested.png",
+    "upload-edited.png",
+    "upload-after-edit-save.png",
+    "upload-changed-source.png",
+    "upload-json-error.png",
+    "upload-csv.png",
+    "blind-chat-queue.png",
+    "blind-chat-list.png",
+    "blind-chat-review.png",
+    "blind-chat-label.png",
+    "export-no-source.png",
+    "export-research.png",
+    "export-training.png",
+    "export-reviewed.png",
+    "safety-history.png"
+  ],
+  "exports": {
+    "research": {
+      "count": 14,
+      "labels": 25,
+      "reviews": 15,
+      "filename": "real-answer-ai-research-export-3.jsonl",
+      "is_seed_true": 0,
+      "synthetic_labels": 0,
+      "synthetic_reviews": 0
+    },
+    "training": {
+      "count": 13,
+      "labels": 25,
+      "reviews": 15,
+      "filename": "real-answer-ai-training-export-4.jsonl",
+      "is_seed_true": 0,
+      "synthetic_labels": 0,
+      "synthetic_reviews": 0
+    },
+    "reviewed": {
+      "count": 9,
+      "labels": 25,
+      "reviews": 15,
+      "filename": "real-answer-ai-research-export-5.jsonl",
+      "is_seed_true": 0,
+      "synthetic_labels": 0,
+      "synthetic_reviews": 0
+    }
+  },
+  "summary": {
+    "checks": 47,
+    "failures": 11,
+    "leaks": 14,
+    "errors": 0
+  }
+}

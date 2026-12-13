@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Schemas } from "@/api/client";
+import ConsentPage from "@/app/(app)/chat/consent/page";
 import ChatPage from "@/app/(app)/chat/page";
 import { ChatView } from "@/components/ChatView";
 import { ConsentForm } from "@/components/ConsentForm";
@@ -10,11 +11,19 @@ import { ChatRequestError, parseEvents, type ChatEvent } from "@/lib/chatStream"
 
 import { turn } from "./fixtures";
 
+const build = vi.hoisted(() => ({ demo: false }));
 const post = vi.fn();
 const get = vi.fn();
 const serverGet = vi.fn();
 const refresh = vi.fn();
 const sendMessage = vi.fn();
+
+vi.mock("@/lib/demo", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/demo")>()),
+  get DEMO_MODE() {
+    return build.demo;
+  },
+}));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh }),
@@ -99,6 +108,7 @@ async function* untilStopped(list: ChatEvent[], signal: AbortSignal): AsyncGener
 }
 
 beforeEach(() => {
+  build.demo = false;
   post.mockReset();
   get.mockReset();
   serverGet.mockReset();
@@ -505,6 +515,27 @@ describe("chat view", () => {
 });
 
 describe("consent form", () => {
+  it.each(["first", "change"] as const)("keeps both choices after a version refusal in %s mode", async (mode) => {
+    post.mockResolvedValueOnce({
+      error: { detail: "Read the current version and answer again." },
+      response: { status: 409 },
+    });
+    render(<ConsentForm status={consentStatus(false)} mode={mode} />);
+    const research = screen.getByLabelText(consentDocument.research_use_statement);
+    const training = screen.getByLabelText(consentDocument.training_use_statement);
+    await userEvent.click(research);
+    await userEvent.click(training);
+    await userEvent.click(screen.getByRole("button", { name: /Agree and start|Save my choices/ }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveFocus();
+    expect(within(alert).getByRole("link")).toHaveAttribute("href", "#consent-text");
+    expect(document.querySelector("#consent-text")).toHaveAccessibleDescription(/Reload the page/);
+    expect(research).toBeChecked();
+    expect(training).toBeChecked();
+    expect(refresh).not.toHaveBeenCalled();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
   it("cannot be sent before research use is ticked", async () => {
     render(<ConsentForm status={consentStatus(false)} mode="first" />);
 
@@ -538,6 +569,40 @@ describe("consent form", () => {
     await waitFor(() => expect(refresh).toHaveBeenCalled());
   });
 
+  it("clears training on withdrawal and clears the save confirmation on the next edit", async () => {
+    post.mockResolvedValue({ data: consentStatus(false) });
+    const status = consentStatus(true);
+    if (status.recorded) status.recorded.allow_training_use = true;
+    render(<ConsentForm status={status} mode="change" />);
+    const research = screen.getByLabelText(consentDocument.research_use_statement);
+    const training = screen.getByLabelText(consentDocument.training_use_statement);
+    expect(training).toBeChecked();
+    await userEvent.click(research);
+    expect(training).toBeDisabled();
+    expect(training).not.toBeChecked();
+    await userEvent.click(screen.getByRole("button", { name: "Save my choices" }));
+    expect(post).toHaveBeenCalledWith("/api/v1/consent", {
+      body: { version: "1", allow_research_use: false, allow_training_use: false },
+    });
+    expect(await screen.findByRole("status")).toHaveTextContent("Your choices were saved.");
+    await userEvent.click(research);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(training).toBeEnabled();
+    expect(training).not.toBeChecked();
+  });
+
+  it("keeps choices visible after a failed save without opening the chat", async () => {
+    post.mockResolvedValue({ error: { detail: "Consent could not be recorded." } });
+    render(<ConsentForm status={consentStatus(false)} mode="first" />);
+    await userEvent.click(screen.getByLabelText(consentDocument.research_use_statement));
+    await userEvent.click(screen.getByRole("button", { name: "Agree and start" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Consent could not be recorded.");
+    expect(screen.getByLabelText(consentDocument.research_use_statement)).toBeChecked();
+    expect(screen.getByLabelText(consentDocument.training_use_statement)).not.toBeChecked();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(refresh).not.toHaveBeenCalled();
+  });
+
   it("shows the recorded choices when the user comes back to change them", () => {
     render(<ConsentForm status={consentStatus(true)} mode="change" />);
     expect(screen.getByLabelText(consentDocument.research_use_statement)).toBeChecked();
@@ -547,6 +612,71 @@ describe("consent form", () => {
 });
 
 describe("chat page", () => {
+  function expectCareLink() {
+    expect(screen.getByRole("link", { name: "Call 911 for a U.S. emergency" })).toHaveAttribute(
+      "href",
+      "tel:911",
+    );
+  }
+
+  it.each([
+    ["first consent", ChatPage, false],
+    ["change consent", ConsentPage, true],
+  ] as const)("explains the demo before the study document on %s", async (_, page, canChat) => {
+    build.demo = true;
+    serverGet.mockResolvedValue({ data: consentStatus(canChat) });
+    render(await page({}));
+    const version = screen.getByText("Study consent text version 1");
+    const notice = screen.getByText("This demo uses scripted replies.").parentElement!;
+    expect(notice).toHaveTextContent("Your messages and choices stay in this browser.");
+    expect(notice).toHaveTextContent("Use fictional examples only.");
+    expect(notice.compareDocumentPosition(version)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.getByText(consentDocument.intro)).toBeInTheDocument();
+    expect(screen.getByText("Your choices here apply only to the demo.")).toBeInTheDocument();
+    expectCareLink();
+  });
+
+  it.each([
+    ["chat", ChatPage],
+    ["change consent", ConsentPage],
+  ] as const)("retains the care link when %s fails to load", async (_, page) => {
+    serverGet.mockResolvedValue({ error: {} });
+    render(await page({}));
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByText(/This is a research tool, not a clinical service/)).toBeInTheDocument();
+    expectCareLink();
+  });
+
+  it("distinguishes scripted replies from the study on the demo chat", async () => {
+    build.demo = true;
+    serverGet.mockImplementation(async (path: string) =>
+      path === "/api/v1/consent/current" ? { data: consentStatus(true) } : { data: { items: [] } },
+    );
+    render(await ChatPage({}));
+    expect(screen.getByText("This demo uses scripted replies.")).toBeInTheDocument();
+    expect(screen.getByRole("log")).toHaveTextContent("In the study, Adda is the AI assistant.");
+    expectCareLink();
+  });
+
+  it("does not carry selections across versions of the consent text", async () => {
+    const status = consentStatus(true);
+    serverGet.mockResolvedValueOnce({ data: status });
+    const { rerender } = render(await ConsentPage({}));
+    await userEvent.click(screen.getByLabelText(consentDocument.training_use_statement));
+    serverGet.mockResolvedValueOnce({
+      data: {
+        ...status,
+        can_chat: false,
+        document: { ...consentDocument, version: "2" },
+      },
+    });
+    rerender(await ConsentPage({}));
+    expect(screen.getByText(/read version 2 and answer again/)).toBeInTheDocument();
+    expect(screen.getByLabelText(consentDocument.research_use_statement)).not.toBeChecked();
+    expect(screen.getByLabelText(consentDocument.training_use_statement)).not.toBeChecked();
+    expect(screen.getByLabelText(consentDocument.training_use_statement)).toBeDisabled();
+  });
+
   it("shows the consent screen, and no message field, before consent is recorded", async () => {
     serverGet.mockResolvedValue({ data: consentStatus(false) });
     render(await ChatPage({ searchParams: Promise.resolve({}) }));
@@ -563,11 +693,10 @@ describe("chat page", () => {
     );
     render(await ChatPage({ searchParams: Promise.resolve({}) }));
 
-    expect(
-      screen.getByText(
-        "This is a research tool, not a clinical service. In an emergency, call 911.",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/This is a research tool, not a clinical service/)).toBeInTheDocument();
+    expect(screen.getByText(/For medical care, contact a clinician/)).toBeInTheDocument();
+    expect(screen.queryByText(/scripted replies/)).not.toBeInTheDocument();
+    expectCareLink();
     expect(screen.getByLabelText("Your message")).toBeInTheDocument();
   });
 });

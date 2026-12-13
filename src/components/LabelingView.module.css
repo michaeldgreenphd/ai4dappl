@@ -5,7 +5,7 @@
 .split {
   display: grid;
   grid-template-columns:
-    minmax(var(--width-answer-min), var(--width-reading))
+    minmax(var(--width-answer-min), 1fr)
     minmax(var(--width-answer-min), var(--width-rubric));
   align-items: start;
   gap: var(--space-8);

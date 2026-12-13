@@ -167,6 +167,12 @@ The upload parser of the demo reads pasted text and JSON only, and its PHI check
 
 Both pages show the answers that the backend computed for the bundled conversations. The mock backend adds one sentence to the method note: the figures do not change when a visitor labels, reviews or uploads. Reason: recomputing kappa and the result tables in the browser would be a second copy of the statistics code (hard rule 7), and a wrong statistic in a demo is worse than a fixed one. The overview, the queues and the lists are counted from the demo data, because they are plain counts.
 
+## F81. Method connects case selection to agreement
+
+Audit 14 found no single page describing the route from consent to the agreement figures. Every signed-in role can read `/method`. The diagram links to three sections in reading order (rules 10 and 28). The text explains the sample, units, reviewer pairing, undefined estimates and the fixed demo figures in F39 (rules 23, 24 and 34). The sources are the backend's consent document, `app/review/queue.py`, `app/review/agreement.py` and the taxonomy.
+
+Everyone sees the two layers and examples of opposite mistakes. Only clinicians and admins can read the taxonomy endpoint in the full app. These roles also see the version, code, name and directions of the first two-sided category in each layer. These examples follow the current taxonomy. No reviewer, account or model identity appears in the text (rule 33). The 450-word budget is a check on length. We did not measure reading time or comprehension.
+
 ## F40. Model identity in the demo
 
 The uploads in the fixtures name made-up models ("Example Model A", "B", "C"), and the model table holds mock provider models only. Data that only an admin may see sits in `fixturesAdmin.ts`, which the mock backend loads inside admin routes only, so the pages of a clinician or a tester do not load it. A test checks that `fixtures.ts` holds no model label. Limit: the demo is not a blind review setting. Anyone can sign in as an admin, and anyone can read the files of a public site. The blind review rule is enforced by the backend, which the demo does not have.
@@ -255,6 +261,12 @@ A control that stands on its own is at least 44px by 44px. A link or button insi
 
 Each contact stands in its own column with its description next to it, and on a phone above it. The heading is a second-level heading. The text and the contacts still come from the backend unchanged, and the block still sits above the model's answer.
 
+## F84. Link a refused submission to the field that needs attention
+
+In audit 16, the reason for a refusal appeared once, without a link to its field. Under rules 26, 28 and 29, the form now moves keyboard focus to a summary and links each known problem to the control or group. A visible instruction beside the field joins any existing hint in `aria-describedby`. No new check runs while the person types.
+
+The server still decides whether to accept the submission. The form uses the field locations in validation responses and the browser's existing constraints. Login refusals link both credentials without indicating which was wrong. For some responses the server sends a sentence without a field location. The form recognizes the current wording for direction and proposal errors. If that wording changes the field links may disappear. A service failure or unrecognized refusal keeps the summary without assigning an error to a field (rule 31).
+
 ## F62. A text field reached with the Tab key is scrolled into view
 
 A browser scrolls to the caret of a text field, not to the field, so a tall field could stay mostly below the window at 200% zoom. `KeyboardFocusInView` scrolls the field into view after the Tab key only.
@@ -336,3 +348,107 @@ Limits: the replies of the demo are scripted, and the fixtures were captured wit
 ## F74. Apply the type rules to the whole table
 
 The primary face already ships with the site. Preserve the type pairs, spacing, teal and state colors in rules 01 to 09. Apply tabular figures to dates, headers and plots as well as numeric cells (04). Enforce 4.5 to 1 on headings (05). Give the open login line its own landmark because axe reported text outside a region on every captured screen.
+
+## F75. Mask the copy for blind reading and explain a role refusal
+
+Audit 01, rules 33 and 36. The static demo stored new uploads and chats as entered and returned their text to reviewers. Its mock backend now masks titles in both lists and masks titles and turns in both detail views. This applies to an admin reading the same views. The tester still sees their own message. The mock backend changes no stored text.
+
+The fixture script copies the backend's generic pattern and replacement into `src/demo/identityRules.json`. It stores no assignment of a model to a conversation there. The two names of the study come from `src/lib/brand.ts`. The finite pattern may miss names and mask unrelated words. JavaScript and Python can interpret some Unicode characters differently. Open login and local storage mean the demo cannot provide a blind study environment.
+
+Audit 11, rule 31. Use the response of the typed client in both builds. When the backend refuses access with 403, identify the roles that can use the page and link to chat. This keeps a refusal separate from a missing record. The demo now requires a labeler for the taxonomy, as the server does in `app/routers/taxonomy.py`. This also prevents a Tester from filling out a proposal that the backend will refuse.
+
+## F76. Upload permissions apply to one checked preview
+
+An admin could save an old preview after replacing the transcript, reuse a decision about an identifier after editing a turn, or carry permissions into a separate upload (audit 02 to 04). Under rules 26, 29 and 32, changing the source, file or format now removes the preview. Editing or removing a record clears the decisions and requires a new check. The uploader reads the result again after redaction. Each new upload starts with both permissions off.
+
+The server still parses text, checks for protected health information (PHI), redacts matches and can block a save. No check establishes that a transcript is de-identified. The warning precedes entry. A service error and a refused save have separate instructions. Keyboard focus moves to the checked preview or the error summary (rules 28, 29 and 31). The transcript uses the body face and a 68ch limit (01, 02 and 04). Upload counts in the demo identify their source (23 and 33).
+
+The demo uses a limited check on synthetic text in the browser. In the study app, preview sends text to the server before saving. Remove identifying details before preview.
+
+Under rules 23 and 33, repeat the synthetic disclosure beside the final Save count. A long preview can leave the first disclosure outside the viewport. The same line describes the button for assistive technology.
+
+## F77. Keep the source with each count
+
+Audit rows 05 and 10, rules 21 to 24 and 33. A table can be read apart from the banner. Put “Synthetic demo data” in the caption and beside counts outside tables. Distinguish records in this browser from the fixed figures for all dates at capture. The demo has no separate seed set to include, so omit that choice on Results, Agreement and Export. Keep the seed controls in the full application.
+
+Keep one zero-based scale for category counts. List each safety grade above its count. The keyed strip repeated the counts and required looking up the meaning of three marks.
+
+Prefix demo downloads with `synthetic-demo-`. The backend defines the JSONL record, so preserve its bytes and warn that a copy without the filename loses this disclosure. A synthetic demonstration of a reviewer is not evidence of clinical performance.
+
+Under rules 23 and 33, repeat the synthetic disclosure inside the confirmation that counts draft categories. The overview reports rule matches over seven days. The backend counts each hit, so a single message can contribute more than one match.
+
+## F78. Explain the demo before consent and keep a route to care
+
+Audit 06, rules 10, 26, 33 and 34. The demo describes scripted replies and browser storage before the study text on both consent screens. The form names the version before the introduction and explains that demo choices apply only there. The introduction, sections and permissions still come from the backend. A change in version clears selections. Withdrawing research permission clears the training choice. A later edit clears the saved message so it cannot describe an unsaved choice.
+
+Audit 07, rules 10, 27 and 38. Chat and consent show a link to call 911 for a U.S. emergency and a line about contacting a clinician for medical care. The number comes from the study consent text. Tests inspect the link without placing a call. The backend still supplies emergency guidance above the answer. The controls for stopping and following a reply stay in place.
+
+Rules 01, 02, 09 and 36. Speaker names and turns share the 68ch reading column with the message field. A rule separates turns. The transcript preserves the original text and line breaks at the body size. No reading test with people has taken place.
+
+## F79. Attach the reviewer’s notes to the source turns
+
+Rules 33 and 36 require attribution without exposing another reviewer or the model. The conversation and review endpoints return the signed-in reader’s labels. Each note says “You” and shows the supplied code, name, direction when present and severity. A label for two turns appears beside both and names both turns. The index retains one removal action and the rationale for each saved label. Whole-conversation notes have a separate heading. The original words and red flags stay in the transcript.
+
+The transcript reserves a 12rem margin when it has turn labels and at least 36rem of space beside the rubric. That leaves at least 20rem for source text after padding and the gap. Below that threshold notes follow the cited turn. The same order applies when the rubric stacks below the transcript. The text retains the 68ch limit.
+
+Rules 20 and 28 guide focus. Up and Down move among turn buttons. L on a turn includes it in the selection and focuses the open or first category. Up and Down on a category move among categories. Its layer letter reaches the first category in that layer. These keys have no effect in text fields. The shortcut returns focus to the originating turn only after a confirmed save. Ordinary Tab and button activation remain available.
+
+## F80. Compare label frequencies only within the paired cohort
+
+For audit 13 and rules 21 to 24, ask how often either reviewer used each code. The length represents both plus first only plus second only, counted once per paired conversation. Use the same zero and endpoint for each panel. Keep the exact table and a direct link to it. A label frequency is not a rate of confirmed errors. Both bounds and the interval explanation come from the backend. If a bound is absent, show the reason. Do not compute agreement in the client. Rule 33 keeps the source on every panel.
+
+On the full server each panel now also names the seed filter from the returned cohort (rule 23). A single notice before the map could be outside the viewport. The bundled disclosure stays on each demo panel.
+
+## F82. Check the dataset scope and use the server record
+
+Rules 23, 32 and 33 and audit 05. Before export, restate permissions, review status and sources and link back to the chosen purpose. The generated ExportRecord now describes a line of the NDJSON file. Use it for the bundled demo filter and integration test. Do not change backend eligibility, infer a size before creation or add a field for demo data. Keep the synthetic filename. Validate actual downloads against the backend serialization model separately.
+
+## F83. Retain the record and column on a wide table
+
+Audit 15, rules 14 to 17 and 28. A horizontally scrolling area changes where sticky headings stop. For that area only, move the original table head as the page scrolls and stop at the last row. A table that fits still uses the browser's sticky headings. Keep one native table and one vertical scrollbar. This preserves the caption, names, cell associations and tab order. The layer and source headings describe groups of rows in each table body, so they have row group scope.
+
+Reserve up to 40% of a narrow table for the record label. The two numeric columns at the end of the agreement table can share the remaining 60%. At 320px, a 192px label would leave 96px for both measurements. Use the same minimum before and after overflow detection. In the first test, changing the minimum after detection made the Models table alternate between 821 and 736px at a viewport width of 768px. Allow text labels to wrap. Keep room beside the pinned cells for the focus ring and describe the arrow keys from the scroll region.
+
+The trade is taller rows. With A8 centered at 390px, the page scrolled 837px instead of 677px. The check covers Chromium with synthetic records. It does not measure human reading speed, other browser engines or screen reader behavior.
+
+Rule 28 also applies between browser events. In the first run, the column header covered six links on backward Tab navigation. Moving up the list can scroll the page before the next scroll event. Align the header on focus inside the table as well as on scroll. Keep the browser's own focus order and scroll position.
+
+## F85. Return to the record in the list
+
+Rule 20 calls for the same filters, order, page, scroll position and selected record after review. The existing list address retains the page and filters. Both lists have a fixed order. The return link adds the current numeric record ID as a fragment. This also identifies a review that moved from waiting to saved. A thicker underline and a tint mark the linked record after focus moves (rules 08 and 28).
+
+Keep the row’s height in the viewport and its table’s horizontal offset in memory for one trip. The tab’s storage still contains only the address with its filters and page. It receives no record ID, conversation text, labels or grades. After a reload or a direct visit the return link identifies the row without a saved offset. If the row no longer matches the filters, say so without focusing another record. A changed viewport, sticky heading or the end of a shorter list can limit the restored position.
+
+## F86. The 12 held branches are merged in one fixed order, on one branch
+
+The measurements in `HANDOFF.md` and `docs/astra/` describe a local composite (`afe986a`) that is in no branch. Each of the 12 branches passed CI alone. Merged one after another they conflicted in code, one component test failed, and the walk step "return to the filtered list" failed at narrow widths.
+
+This branch starts at the tokens branch and merges the others in this order: provenance, failure-map, export, blind-demo, upload, patient-chat, annotations, method, validation, queue, tables, handoff. Each branch is one merge commit, and its message names the files that conflicted and what each file keeps. The export branch supplies the generated client stamp and the fixtures, because its copies were made from the backend contract with both backend branches. One test changed: `tests/export.test.tsx` now looks for the link inside the error summary, because the export branch adds a second link to the page.
+
+The four append-only records (`docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/design-pass.md`, `docs/astra/metrics.csv`) hold the additions of each branch once. Decisions F74 to F85 stand in number order at the end. F81 and F84 stay where their branches put them. Six branches carried an older copy of the F74 verification line that cites a commit which is not in this repository (`2aefbd6`). The record keeps the copy of the tokens branch (`32fb2f0`). `docs/astra/metrics.csv` is the file of the handoff branch, which holds every row of the other branches.
+
+Limits: the figures in `HANDOFF.md` and `docs/astra/` stay as their author wrote them and describe `afe986a`, not this branch. The measurements of this branch are in `docs/PROGRESS.md` ("Restack on main"). Only the files that conflicted or that F87 and F88 change were read line by line here.
+
+## F87. A wide table is measured before the first paint
+
+On a screen narrower than the table, the conversation list and the review queue returned to a position below the saved one: 32px lower at 720px and 56px lower at 390px, which is the height of the hint "This table is wider than the screen". F85 restores the position in the first animation frame after the list appears. `useOverflow` learned that the table overflows from a passive effect, so the hint could arrive after that frame and move the rows. The order depended on timing. The queue branch alone passed, and together with the tables branch (F83) the step failed in `npm run contrast` and `npm run access`.
+
+`useOverflow` now measures in a layout effect. React renders the hint and the styles of the scroll area before the browser paints, so the frame in which the position is restored has the final layout. The evidence pane uses the same hook and gets its answer one frame earlier.
+
+Checked on the static demo at 1440, 720, 390 and 320px with three runs each: the record returns to the saved position within 1px in 12 of 12 runs. Before the change the step failed at 720, 390 and 320px.
+
+Limits: a layout change that arrives later (a web font that loads after the first frame, a resized window) can still move the rows after the position was restored. The Playwright test at 390px passes with and without the change in the development build of the full app. The walk on the static demo is the check that fails without it.
+
+## F88. A label is sent without holding the keyboard (changes F79)
+
+F79 returned the keyboard to the turn only after the backend confirmed a label, and the button of the form was disabled during the save. Keys typed during the save went to the wrong control. The recorded sequence of 29 keys for two labels on one turn saved one label or none when the keys came with no pause (0 of 3 runs on the combined demo). In one run the keys reached "Remove" and removed the label that had just been saved. With a pause of 20ms or more per key both labels were saved. With a real backend the save is a network round trip, so a fast labeler can meet the same gap.
+
+Sending a label now closes its form and returns the keyboard to the turn at once. The page says "Saving A3 on turn 2." A label appears in "Your labels" and beside its turn, and the page says "Saved", only after the backend confirmed it (section 8 of `AGENTS.md`, forms and states). Labels go to the backend one after another in the order sent.
+
+A label that the backend refuses gets its form back with its turns and the values that were entered, and the error summary takes the focus. When another form is open at that moment, a notice names the label that was not saved, and its form opens after the open form is sent or closed. Nothing that the labeler entered in either form is replaced. The frontend still sends a label as it is. The backend decides whether a direction is missing (hard rule 7).
+
+Considered and not done: keeping the keyboard in the form and replaying the keys after the answer. A page cannot replay the Tab key or the arrow keys of a radio group, so the result would differ from what the labeler typed.
+
+Limits: a refused label closes and reopens its form, which a person sees as a short flicker. A label that is still being saved when the tab closes may not reach the backend; the page said "Saving" and never "Saved" in that case. With no pause the sequence saved both labels in 6 of 6 runs on the static demo and in the Playwright test against the full app. No labeler has used the changed form.
+
+Confirmed on 2026-12-12: a researcher read the two options (this behavior, or keeping the keyboard in the form until the backend answers and losing keys typed in between) and chose this behavior.

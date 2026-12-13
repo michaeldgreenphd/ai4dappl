@@ -2,11 +2,13 @@
 
 import { type FormEvent, useState } from "react";
 
-import { api, errorMessage, type Schemas } from "@/api/client";
+import { api, type Schemas } from "@/api/client";
 import { percent, plural } from "@/lib/format";
 import { useRefresh } from "@/lib/refresh";
 
 import styles from "./ModelRotation.module.css";
+import { TableCaption } from "@/components/DataSource";
+import { type Repair, useFormFeedback } from "./FormFeedback";
 import { TableScroll } from "./TableScroll";
 
 type Model = Schemas["ModelConfigOut"];
@@ -66,11 +68,11 @@ function status(model: Model): string {
 export function ModelRotation({ models }: { models: Model[] }) {
   const refresh = useRefresh();
   const [weights, setWeights] = useState<Record<number, string>>({});
-  const [error, setError] = useState<string | null>(null);
+  const feedback = useFormFeedback();
   const [busy, setBusy] = useState(false);
 
   async function change(model: Model, body: Schemas["ModelConfigPatch"], failure: string) {
-    setError(null);
+    feedback.clear();
     setBusy(true);
     try {
       const result = await api.PATCH("/api/v1/admin/models/{model_id}", {
@@ -78,7 +80,9 @@ export function ModelRotation({ models }: { models: Model[] }) {
         body,
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, failure));
+        feedback.refused(result, failure, {
+          weight: [`weight-${model.id}`, `Check the weight of ${model.label}.`],
+        });
         return;
       }
       setWeights((current) => {
@@ -88,7 +92,7 @@ export function ModelRotation({ models }: { models: Model[] }) {
       });
       refresh();
     } catch {
-      setError(`${failure} The backend cannot be reached.`);
+      feedback.report(`${failure} The backend cannot be reached. Try again later.`);
     } finally {
       setBusy(false);
     }
@@ -98,7 +102,9 @@ export function ModelRotation({ models }: { models: Model[] }) {
     event.preventDefault();
     const weight = Number(weights[model.id]);
     if (Number.isNaN(weight)) {
-      setError("A weight is a number, for example 1 or 2.5.");
+      feedback.report(`The weight of ${model.label} was not saved.`, [
+        `weight-${model.id}`, "Enter a number for the weight, for example 1 or 2.5.",
+      ]);
       return;
     }
     void change(model, { weight }, `The weight of ${model.label} was not saved.`);
@@ -114,18 +120,14 @@ export function ModelRotation({ models }: { models: Model[] }) {
           on and can be called.
         </p>
       )}
-      {error !== null && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
+      {feedback.summary}
       <TableScroll label="Models in the rotation" wide>
         <table className="table table-medium">
-          <caption>
+          <TableCaption>
             {models.length} {plural(models.length, "model", "models")}, {drawn.length} in the draw.
             A share is the weight of a model divided by the sum of the weights of the models in the
             draw. A conversation that has started keeps its model.
-          </caption>
+          </TableCaption>
           <thead>
             <tr>
               <th scope="col">Model</th>
@@ -157,12 +159,14 @@ export function ModelRotation({ models }: { models: Model[] }) {
                   </th>
                   <td className={styles.status}>{status(model)}</td>
                   <td>
+                    {feedback.note(`weight-${model.id}`)}
                     <form className={styles.weight} onSubmit={(event) => saveWeight(event, model)}>
                       <label className="visually-hidden" htmlFor={`weight-${model.id}`}>
                         Weight of {model.label}
                       </label>
                       <input
                         id={`weight-${model.id}`}
+                        {...feedback.field(`weight-${model.id}`)}
                         className={`input ${styles.weightInput}`}
                         inputMode="decimal"
                         value={draft ?? String(model.weight)}
@@ -221,7 +225,7 @@ export function AddModelForm() {
   const [baseUrl, setBaseUrl] = useState("");
   const [weight, setWeight] = useState("1");
   const [active, setActive] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const feedback = useFormFeedback();
   const [added, setAdded] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const hint = PROVIDERS.find((item) => item.value === provider)?.modelHint ?? "";
@@ -230,7 +234,7 @@ export function AddModelForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
+    feedback.clear();
     setAdded(null);
     setBusy(true);
     try {
@@ -246,7 +250,17 @@ export function AddModelForm() {
         },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "The model was not added."));
+        const fields: Record<string, Repair> = {
+          provider: ["model-provider", "Check the provider."],
+          label: ["model-label", "Check the name on this page."],
+          model_name: ["model-name", "Check the model."],
+          weight: ["model-weight", "Check the weight."],
+        };
+        if (takesKey) fields.api_key_env = ["model-key-env", "Check the variable name."];
+        if (takesUrl) fields.base_url = ["model-base-url", "Check the base URL."];
+        feedback.refused(result, "The model was not added.", fields,
+          (message) => /already named/i.test(message)
+            ? [["model-label", "Choose a name that is not in use."]] : []);
         return;
       }
       setAdded(result.data.label);
@@ -258,23 +272,30 @@ export function AddModelForm() {
       setActive(false);
       refresh();
     } catch {
-      setError("The model was not added because the backend cannot be reached.");
+      feedback.report("The model was not added because the backend cannot be reached. Try again later.");
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <form className={styles.add} onSubmit={onSubmit}>
+    <form className={styles.add} onSubmit={onSubmit} onInvalid={feedback.invalid}>
+      {feedback.summary}
       <div className="field">
         <label className="label" htmlFor="model-provider">
           Provider
         </label>
+        {feedback.note("model-provider")}
         <select
           id="model-provider"
+          {...feedback.field("model-provider")}
           className="select"
           value={provider}
-          onChange={(event) => setProvider(event.target.value as Provider)}
+          disabled={busy}
+          onChange={(event) => {
+            feedback.clear();
+            setProvider(event.target.value as Provider);
+          }}
         >
           {PROVIDERS.map((item) => (
             <option key={item.value} value={item.value}>
@@ -290,12 +311,13 @@ export function AddModelForm() {
         <span className="hint" id="model-label-hint">
           Only admins see this name.
         </span>
+        {feedback.note("model-label")}
         <input
           id="model-label"
+          {...feedback.field("model-label", "model-label-hint")}
           className="input"
           required
           maxLength={120}
-          aria-describedby="model-label-hint"
           value={label}
           onChange={(event) => setLabel(event.target.value)}
         />
@@ -307,12 +329,13 @@ export function AddModelForm() {
         <span className="hint" id="model-name-hint">
           {hint}
         </span>
+        {feedback.note("model-name")}
         <input
           id="model-name"
+          {...feedback.field("model-name", "model-name-hint")}
           className="input"
           required
           maxLength={200}
-          aria-describedby="model-name-hint"
           value={modelName}
           onChange={(event) => setModelName(event.target.value)}
         />
@@ -326,13 +349,14 @@ export function AddModelForm() {
             Enter the name of the variable on the server, for example ANTHROPIC_API_KEY. Do not
             enter the key itself.
           </span>
+          {feedback.note("model-key-env")}
           <input
             id="model-key-env"
+            {...feedback.field("model-key-env", "model-key-env-hint")}
             className="input"
             pattern="[A-Z][A-Z0-9_]*"
             maxLength={100}
             autoComplete="off"
-            aria-describedby="model-key-env-hint"
             value={keyEnv}
             onChange={(event) => setKeyEnv(event.target.value)}
           />
@@ -346,12 +370,13 @@ export function AddModelForm() {
           <span className="hint" id="model-base-url-hint">
             For example http://localhost:11434/v1 for Ollama.
           </span>
+          {feedback.note("model-base-url")}
           <input
             id="model-base-url"
+            {...feedback.field("model-base-url", "model-base-url-hint")}
             className="input"
             type="url"
             maxLength={500}
-            aria-describedby="model-base-url-hint"
             value={baseUrl}
             onChange={(event) => setBaseUrl(event.target.value)}
           />
@@ -361,8 +386,10 @@ export function AddModelForm() {
         <label className="label" htmlFor="model-weight">
           Weight
         </label>
+        {feedback.note("model-weight")}
         <input
           id="model-weight"
+          {...feedback.field("model-weight")}
           className={`input ${styles.weightInput}`}
           inputMode="decimal"
           required
@@ -378,11 +405,6 @@ export function AddModelForm() {
         />
         <span>Switch it on now</span>
       </label>
-      {error !== null && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
       {added !== null && (
         <p className="notice notice-success" role="status">
           <span className="notice-title">Added.</span> {added} was added.

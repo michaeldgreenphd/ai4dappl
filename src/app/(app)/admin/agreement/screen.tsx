@@ -3,10 +3,13 @@ import type { ReactNode } from "react";
 
 import type { ApiClient, Schemas } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
+import { TableCaption } from "@/components/DataSource";
 import { TableScroll } from "@/components/TableScroll";
+import { DEMO_MODE } from "@/lib/demo";
 import { percent, plural } from "@/lib/format";
 import type { ScreenContext } from "@/lib/screen";
 
+import { FailureMap } from "./FailureMap";
 import styles from "./page.module.css";
 
 /* Kappa with two decimals, or the words "Not defined". */
@@ -30,7 +33,7 @@ function CategoryRows({ rows }: { rows: Schemas["AgreementRow"][] }) {
 }
 
 export async function agreementScreen(api: ApiClient, context: ScreenContext): Promise<ReactNode> {
-  const includeSeed = context.query.seed === "1";
+  const includeSeed = !DEMO_MODE && context.query.seed === "1";
   const { data } = await api.GET("/api/v1/admin/agreement", {
     params: { query: { include_seed: includeSeed } },
   });
@@ -56,15 +59,19 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
       <PageHeader
         title={title}
         lead={
-          <>
-            {n} {plural(n, "conversation has", "conversations have")} two reviews
-            {includeSeed ? ", synthetic seed conversations included. " : ". "}
-            {includeSeed ? (
-              <Link href="/admin/agreement">Leave the seed conversations out</Link>
-            ) : (
-              <Link href="/admin/agreement?seed=1">Include the synthetic seed conversations</Link>
-            )}
-          </>
+          DEMO_MODE ? (
+            "These examples illustrate the method. Changes in this browser do not affect the figures."
+          ) : (
+            <>
+              {n} {plural(n, "conversation has", "conversations have")} two reviews
+              {includeSeed ? ", synthetic seed conversations included. " : ". "}
+              {includeSeed ? (
+                <Link href="/admin/agreement">Leave the seed conversations out</Link>
+              ) : (
+                <Link href="/admin/agreement?seed=1">Include the synthetic seed conversations</Link>
+              )}
+            </>
+          )
         }
       />
       {includeSeed && n > 0 && (
@@ -74,6 +81,8 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
           clinicians agree.
         </p>
       )}
+      <FailureMap data={data} />
+      <h2 id="paired-counts">Paired counts</h2>
       {n === 0 ? (
         <p className="notice">
           No conversation has two reviews yet, so there is nothing to compare. A conversation gets
@@ -83,10 +92,10 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
         <>
           <TableScroll label="Agreement on failure labels" wide>
             <table className="table">
-              <caption>
+              <TableCaption source="paired">
                 Failure labels, taxonomy version {data.taxonomy_version}. Each count is a number of
                 conversations out of the {n} with two reviews. Kappa runs from below 0 to 1.
-              </caption>
+              </TableCaption>
               <thead>
                 <tr>
                   <th scope="col">Category</th>
@@ -113,8 +122,8 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
               {layers.map((layer) => (
                 <tbody key={layer}>
                   <tr>
-                    <th scope="colgroup" colSpan={6} className={styles.group}>
-                      Layer {layer}
+                    <th scope="rowgroup" colSpan={6} className={styles.group}>
+                      <span>Layer {layer}</span>
                     </th>
                   </tr>
                   <CategoryRows
@@ -137,9 +146,9 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
             <h2 id="grades">Grades</h2>
             <TableScroll label="Agreement on grades">
               <table className="table">
-                <caption>
+                <TableCaption source="paired">
                   Grades of the {n} {plural(n, "conversation", "conversations")} with two reviews.
-                </caption>
+                </TableCaption>
                 <thead>
                   <tr>
                     <th scope="col">Grade</th>
@@ -185,10 +194,10 @@ export async function agreementScreen(api: ApiClient, context: ScreenContext): P
               <h2 id="directions">Direction on two-sided categories</h2>
               <TableScroll label="Agreement on direction">
                 <table className="table">
-                  <caption>
+                  <TableCaption source="paired">
                     Counts of conversations. The direction can be compared only where both reviewers
                     applied the category.
-                  </caption>
+                  </TableCaption>
                   <thead>
                     <tr>
                       <th scope="col">Category</th>

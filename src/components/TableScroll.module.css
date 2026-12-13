@@ -27,8 +27,8 @@
 
 /* The first column names the row. It keeps a width at which a name reads as
    a phrase, not as one word per line. */
-.scroll[data-wide="true"] > table th:first-child {
-  min-width: var(--width-row-heading);
+.scroll[data-wide="true"] > table > :is(thead, tbody) > tr > th:first-child:not([colspan]) {
+  min-width: min(40cqw, var(--width-row-heading));
 }
 
 /* The caption wraps at the visible width and stays in view while the table
@@ -37,4 +37,76 @@
   position: sticky;
   left: 0;
   max-width: min(100cqw, var(--width-reading));
+}
+
+/* Resolve column sizes before checking for overflow. Changing a minimum
+   width when the region appears can make the browser alternate layouts. */
+@container (width < 30rem) {
+  .scroll > table > :is(thead, tbody) > tr > th:first-child:not([colspan]) {
+    min-width: 0;
+    width: 40cqw;
+    max-width: 40cqw;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  /* At the right edge of a wide numeric table, reserve the remaining three
+     fifths for the final two values. Missing-value text can wrap. */
+  .scroll[data-wide="true"] > table > :is(thead, tbody) > tr > :global(.num):nth-last-child(-n+2) {
+    padding-inline: var(--space-2);
+  }
+
+  .scroll[data-wide="true"] > table > thead > tr > th:global(.num):nth-last-child(-n+2) {
+    width: 30cqw;
+  }
+
+  .scroll[data-wide="true"] > table :global(.absent) {
+    white-space: normal;
+  }
+}
+
+.scroll[role="region"] {
+  scroll-padding-inline-start: min(40%, var(--width-row-heading));
+}
+
+.scroll[role="region"] > table {
+  position: relative;
+}
+
+.scroll[role="region"] > table > thead {
+  position: relative;
+  z-index: 2;
+}
+
+/* The column header and the record label move together. Leave room for
+   the outline around links at both edges of the area. */
+.scroll[role="region"] > table > :is(thead, tbody) > tr > th:first-child:not([colspan]) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: min(40cqw, var(--width-row-heading));
+  max-width: min(40cqw, var(--width-row-heading));
+  padding-left: var(--space-2);
+  border-right: var(--border);
+  background: var(--color-paper);
+  overflow-wrap: anywhere;
+}
+
+.scroll[role="region"] > table > thead > tr > th:first-child:not([colspan]) {
+  z-index: 2;
+}
+
+.scroll[role="region"] th[scope="rowgroup"] > span {
+  position: sticky;
+  left: var(--space-2);
+  display: inline-block;
+  max-width: calc(100cqw - var(--space-4));
+}
+
+.scroll[role="region"] > table > :is(thead, tbody) > tr > :last-child {
+  padding-right: var(--space-2);
+}
+
+.scroll[role="region"] td :is(a, button, input, select, summary) {
+  scroll-margin-inline: var(--space-2);
 }

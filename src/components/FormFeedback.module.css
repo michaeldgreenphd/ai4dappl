@@ -1,0 +1,10 @@
+.summary {
+  max-width: var(--width-reading);
+  overflow-wrap: anywhere;
+}
+
+.repair {
+  display: block;
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}

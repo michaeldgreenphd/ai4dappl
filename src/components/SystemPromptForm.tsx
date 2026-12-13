@@ -2,10 +2,11 @@
 
 import { type FormEvent, useState } from "react";
 
-import { api, errorMessage } from "@/api/client";
+import { api } from "@/api/client";
 import { useRefresh } from "@/lib/refresh";
 
 import styles from "./SystemPromptForm.module.css";
+import { useFormFeedback } from "./FormFeedback";
 
 /*
  * Adds a system prompt version. The backend never edits a stored version: it
@@ -15,14 +16,14 @@ export function SystemPromptForm({ current }: { current: string }) {
   const refresh = useRefresh();
   const [text, setText] = useState(current);
   const [note, setNote] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const feedback = useFormFeedback();
   const [saved, setSaved] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const unchanged = text.trim() === current.trim();
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
+    feedback.clear();
     setSaved(null);
     setBusy(true);
     try {
@@ -30,21 +31,26 @@ export function SystemPromptForm({ current }: { current: string }) {
         body: { text, note },
       });
       if (result.data === undefined) {
-        setError(errorMessage(result.error, "The new version was not saved."));
+        const prompt = ["prompt-text", "Check the text of the new version."] as const;
+        feedback.refused(result, "The new version was not saved.", {
+          text: prompt,
+          note: ["prompt-note", "Check the reason for the change."],
+        }, (message) => /write the system prompt/i.test(message) ? [prompt] : []);
         return;
       }
       setSaved(result.data.version);
       setNote("");
       refresh();
     } catch {
-      setError("The new version was not saved because the backend cannot be reached.");
+      feedback.report("The new version was not saved because the backend cannot be reached. Try again later.");
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit}>
+    <form className={styles.form} onSubmit={onSubmit} onInvalid={feedback.invalid}>
+      {feedback.summary}
       <div className="field">
         <label className="label" htmlFor="prompt-text">
           Text of the new version
@@ -52,12 +58,13 @@ export function SystemPromptForm({ current }: { current: string }) {
         <span className="hint" id="prompt-text-hint">
           The form starts with the text in use. Every model in the rotation receives the same text.
         </span>
+        {feedback.note("prompt-text")}
         <textarea
           id="prompt-text"
+          {...feedback.field("prompt-text", "prompt-text-hint")}
           className="textarea"
           rows={12}
           required
-          aria-describedby="prompt-text-hint"
           value={text}
           onChange={(event) => setText(event.target.value)}
         />
@@ -66,8 +73,10 @@ export function SystemPromptForm({ current }: { current: string }) {
         <label className="label" htmlFor="prompt-note">
           What changed and why
         </label>
+        {feedback.note("prompt-note")}
         <input
           id="prompt-note"
+          {...feedback.field("prompt-note")}
           className="input"
           required
           maxLength={500}
@@ -75,11 +84,6 @@ export function SystemPromptForm({ current }: { current: string }) {
           onChange={(event) => setNote(event.target.value)}
         />
       </div>
-      {error !== null && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
       {saved !== null && (
         <p className="notice notice-success" role="status">
           <span className="notice-title">Saved.</span> Version {saved} was saved. New conversations
